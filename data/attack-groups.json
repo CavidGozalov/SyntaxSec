@@ -1,19 +1,7 @@
 {
-    "topics":  [
-                   {
-                       "slug":  "mitre-groups",
-                       "icon":  "ðŸ•µï¸",
-                       "track":  null,
-                       "sort_order":  12,
-                       "name_en":  "ATT\u0026CK Threat Groups",
-                       "name_az":  "",
-                       "description_en":  "Known threat actor groups tracked by MITRE ATT\u0026CK, with the techniques they are known to use.",
-                       "description_az":  "MITRE ATT\u0026CK tÉ™rÉ™findÉ™n izlÉ™nÉ™n mÉ™lum tÉ™hdid qruplarÄ± vÉ™ onlarÄ±n istifadÉ™ etdiyi texnikalar."
-                   }
-               ],
     "terms":  [
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0082",
                       "term_en":  "APT38",
                       "term_az":  "",
@@ -25,7 +13,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0119",
                       "term_en":  "Indrik Spider",
                       "term_az":  "",
@@ -37,7 +25,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0055",
                       "term_en":  "NEODYMIUM",
                       "term_az":  "",
@@ -49,7 +37,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1043",
                       "term_en":  "BlackByte",
                       "term_az":  "",
@@ -61,7 +49,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0066",
                       "term_en":  "Elderwood",
                       "term_az":  "",
@@ -73,7 +61,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1008",
                       "term_en":  "SideCopy",
                       "term_az":  "",
@@ -85,7 +73,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0093",
                       "term_en":  "GALLIUM",
                       "term_az":  "",
@@ -97,7 +85,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0025",
                       "term_en":  "APT17",
                       "term_az":  "",
@@ -109,7 +97,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0022",
                       "term_en":  "APT3",
                       "term_az":  "",
@@ -121,7 +109,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1020",
                       "term_en":  "Mustard Tempest",
                       "term_az":  "",
@@ -133,7 +121,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0036",
                       "term_en":  "GCMAN",
                       "term_az":  "",
@@ -145,7 +133,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0094",
                       "term_en":  "Kimsuky",
                       "term_az":  "",
@@ -157,7 +145,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1011",
                       "term_en":  "EXOTIC LILY",
                       "term_az":  "",
@@ -169,7 +157,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1037",
                       "term_en":  "TA577",
                       "term_az":  "",
@@ -181,7 +169,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1049",
                       "term_en":  "AppleJeus",
                       "term_az":  "",
@@ -193,7 +181,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0018",
                       "term_en":  "admin@338",
                       "term_az":  "",
@@ -205,7 +193,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1017",
                       "term_en":  "Volt Typhoon",
                       "term_az":  "",
@@ -217,7 +205,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0040",
                       "term_en":  "Patchwork",
                       "term_az":  "",
@@ -229,7 +217,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0096",
                       "term_en":  "APT41",
                       "term_az":  "",
@@ -241,7 +229,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1045",
                       "term_en":  "Salt Typhoon",
                       "term_az":  "",
@@ -253,7 +241,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0035",
                       "term_en":  "Dragonfly",
                       "term_az":  "",
@@ -265,7 +253,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0120",
                       "term_en":  "Evilnum",
                       "term_az":  "",
@@ -277,7 +265,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0078",
                       "term_en":  "Gorgon Group",
                       "term_az":  "",
@@ -289,7 +277,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0045",
                       "term_en":  "menuPass",
                       "term_az":  "",
@@ -301,7 +289,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0050",
                       "term_en":  "APT32",
                       "term_az":  "",
@@ -313,7 +301,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0125",
                       "term_en":  "HAFNIUM",
                       "term_az":  "",
@@ -325,7 +313,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0069",
                       "term_en":  "MuddyWater",
                       "term_az":  "",
@@ -337,7 +325,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0041",
                       "term_en":  "Strider",
                       "term_az":  "",
@@ -349,7 +337,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0019",
                       "term_en":  "Naikon",
                       "term_az":  "",
@@ -361,7 +349,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0037",
                       "term_en":  "FIN6",
                       "term_az":  "",
@@ -373,7 +361,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1042",
                       "term_en":  "RedEcho",
                       "term_az":  "",
@@ -385,7 +373,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0047",
                       "term_en":  "Gamaredon Group",
                       "term_az":  "",
@@ -397,7 +385,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0002",
                       "term_en":  "Moafee",
                       "term_az":  "",
@@ -409,7 +397,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0084",
                       "term_en":  "Gallmaker",
                       "term_az":  "",
@@ -421,7 +409,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1046",
                       "term_en":  "Storm-1811",
                       "term_az":  "",
@@ -433,7 +421,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0077",
                       "term_en":  "Leafminer",
                       "term_az":  "",
@@ -445,7 +433,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0139",
                       "term_en":  "TeamTNT",
                       "term_az":  "",
@@ -457,7 +445,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0046",
                       "term_en":  "FIN7",
                       "term_az":  "",
@@ -469,7 +457,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0034",
                       "term_en":  "Sandworm Team",
                       "term_az":  "",
@@ -481,7 +469,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0095",
                       "term_en":  "Machete",
                       "term_az":  "",
@@ -493,7 +481,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0026",
                       "term_en":  "APT18",
                       "term_az":  "",
@@ -505,7 +493,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0138",
                       "term_en":  "Andariel",
                       "term_az":  "",
@@ -517,7 +505,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1012",
                       "term_en":  "CURIUM",
                       "term_az":  "",
@@ -529,7 +517,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0121",
                       "term_en":  "Sidewinder",
                       "term_az":  "",
@@ -541,7 +529,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0129",
                       "term_en":  "Mustang Panda",
                       "term_az":  "",
@@ -553,7 +541,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0128",
                       "term_en":  "ZIRCONIUM",
                       "term_az":  "",
@@ -565,7 +553,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0106",
                       "term_en":  "Rocke",
                       "term_az":  "",
@@ -577,7 +565,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1015",
                       "term_en":  "Scattered Spider",
                       "term_az":  "",
@@ -589,7 +577,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0087",
                       "term_en":  "APT39",
                       "term_az":  "",
@@ -601,7 +589,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1048",
                       "term_en":  "UNC3886",
                       "term_az":  "",
@@ -613,7 +601,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1052",
                       "term_en":  "Contagious Interview",
                       "term_az":  "",
@@ -625,7 +613,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1018",
                       "term_en":  "TA2541",
                       "term_az":  "",
@@ -637,7 +625,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1024",
                       "term_en":  "Akira",
                       "term_az":  "",
@@ -649,7 +637,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0067",
                       "term_en":  "APT37",
                       "term_az":  "",
@@ -661,7 +649,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1009",
                       "term_en":  "Moses Staff",
                       "term_az":  "",
@@ -673,7 +661,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0049",
                       "term_en":  "OilRig",
                       "term_az":  "",
@@ -685,7 +673,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0124",
                       "term_en":  "Windigo",
                       "term_az":  "",
@@ -697,7 +685,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0126",
                       "term_en":  "Higaisa",
                       "term_az":  "",
@@ -709,7 +697,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0008",
                       "term_en":  "Carbanak",
                       "term_az":  "",
@@ -721,7 +709,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0081",
                       "term_en":  "Tropic Trooper",
                       "term_az":  "",
@@ -733,7 +721,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0071",
                       "term_en":  "Orangeworm",
                       "term_az":  "",
@@ -745,7 +733,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1041",
                       "term_en":  "Sea Turtle",
                       "term_az":  "",
@@ -757,7 +745,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0039",
                       "term_en":  "Suckfly",
                       "term_az":  "",
@@ -769,7 +757,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0024",
                       "term_en":  "Putter Panda",
                       "term_az":  "",
@@ -781,7 +769,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1005",
                       "term_en":  "POLONIUM",
                       "term_az":  "",
@@ -793,7 +781,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0062",
                       "term_en":  "TA459",
                       "term_az":  "",
@@ -805,7 +793,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0143",
                       "term_en":  "Aquatic Panda",
                       "term_az":  "",
@@ -817,7 +805,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1007",
                       "term_en":  "Aoqin Dragon",
                       "term_az":  "",
@@ -829,7 +817,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0137",
                       "term_en":  "Ferocious Kitten",
                       "term_az":  "",
@@ -841,7 +829,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0089",
                       "term_en":  "The White Company",
                       "term_az":  "",
@@ -853,7 +841,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0004",
                       "term_en":  "Ke3chang",
                       "term_az":  "",
@@ -865,7 +853,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1031",
                       "term_en":  "Saint Bear",
                       "term_az":  "",
@@ -877,7 +865,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0006",
                       "term_en":  "APT1",
                       "term_az":  "",
@@ -889,7 +877,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0079",
                       "term_en":  "DarkHydrus",
                       "term_az":  "",
@@ -901,7 +889,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0142",
                       "term_en":  "Confucius",
                       "term_az":  "",
@@ -913,7 +901,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0098",
                       "term_en":  "BlackTech",
                       "term_az":  "",
@@ -925,7 +913,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0065",
                       "term_en":  "Leviathan",
                       "term_az":  "",
@@ -937,7 +925,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1019",
                       "term_en":  "MoustachedBouncer",
                       "term_az":  "",
@@ -949,7 +937,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0043",
                       "term_en":  "Group5",
                       "term_az":  "",
@@ -961,7 +949,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0108",
                       "term_en":  "Blue Mockingbird",
                       "term_az":  "",
@@ -973,7 +961,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1035",
                       "term_en":  "Winter Vivern",
                       "term_az":  "",
@@ -985,7 +973,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0083",
                       "term_en":  "SilverTerrier",
                       "term_az":  "",
@@ -997,7 +985,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0010",
                       "term_en":  "Turla",
                       "term_az":  "",
@@ -1009,7 +997,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1053",
                       "term_en":  "Storm-0501",
                       "term_az":  "",
@@ -1021,7 +1009,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0033",
                       "term_en":  "Poseidon Group",
                       "term_az":  "",
@@ -1033,7 +1021,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0092",
                       "term_en":  "TA505",
                       "term_az":  "",
@@ -1045,7 +1033,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1002",
                       "term_en":  "BITTER",
                       "term_az":  "",
@@ -1057,7 +1045,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0105",
                       "term_en":  "DarkVishnya",
                       "term_az":  "",
@@ -1069,7 +1057,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1039",
                       "term_en":  "RedCurl",
                       "term_az":  "",
@@ -1081,7 +1069,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1028",
                       "term_en":  "APT-C-23",
                       "term_az":  "",
@@ -1093,7 +1081,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0053",
                       "term_en":  "FIN5",
                       "term_az":  "",
@@ -1105,7 +1093,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0103",
                       "term_en":  "Mofang",
                       "term_az":  "",
@@ -1117,7 +1105,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0030",
                       "term_en":  "Lotus Blossom",
                       "term_az":  "",
@@ -1129,7 +1117,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0038",
                       "term_en":  "Stealth Falcon",
                       "term_az":  "",
@@ -1141,7 +1129,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0016",
                       "term_en":  "APT29",
                       "term_az":  "",
@@ -1153,7 +1141,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0070",
                       "term_en":  "Dark Caracal",
                       "term_az":  "",
@@ -1165,7 +1153,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1021",
                       "term_en":  "Cinnamon Tempest",
                       "term_az":  "",
@@ -1177,7 +1165,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0114",
                       "term_en":  "Chimera",
                       "term_az":  "",
@@ -1189,7 +1177,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1054",
                       "term_en":  "MirrorFace",
                       "term_az":  "",
@@ -1201,7 +1189,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0003",
                       "term_en":  "Cleaver",
                       "term_az":  "",
@@ -1213,7 +1201,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0122",
                       "term_en":  "Silent Librarian",
                       "term_az":  "",
@@ -1225,7 +1213,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1051",
                       "term_en":  "Medusa Group",
                       "term_az":  "",
@@ -1237,7 +1225,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0060",
                       "term_en":  "BRONZE BUTLER",
                       "term_az":  "",
@@ -1249,7 +1237,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0127",
                       "term_en":  "TA551",
                       "term_az":  "",
@@ -1261,7 +1249,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0088",
                       "term_en":  "TEMP.Veles",
                       "term_az":  "",
@@ -1273,7 +1261,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0020",
                       "term_en":  "Equation",
                       "term_az":  "",
@@ -1285,7 +1273,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0135",
                       "term_en":  "BackdoorDiplomacy",
                       "term_az":  "",
@@ -1297,7 +1285,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1033",
                       "term_en":  "Star Blizzard",
                       "term_az":  "",
@@ -1309,7 +1297,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0012",
                       "term_en":  "Darkhotel",
                       "term_az":  "",
@@ -1321,7 +1309,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0001",
                       "term_en":  "Axiom",
                       "term_az":  "",
@@ -1333,7 +1321,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1038",
                       "term_en":  "TA578",
                       "term_az":  "",
@@ -1345,7 +1333,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0009",
                       "term_en":  "Deep Panda",
                       "term_az":  "",
@@ -1357,7 +1345,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1003",
                       "term_en":  "Ember Bear",
                       "term_az":  "",
@@ -1369,7 +1357,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0140",
                       "term_en":  "LazyScripter",
                       "term_az":  "",
@@ -1381,7 +1369,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0112",
                       "term_en":  "Windshift",
                       "term_az":  "",
@@ -1393,7 +1381,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0123",
                       "term_en":  "Volatile Cedar",
                       "term_az":  "",
@@ -1405,7 +1393,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1022",
                       "term_en":  "ToddyCat",
                       "term_az":  "",
@@ -1417,7 +1405,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0107",
                       "term_en":  "Whitefly",
                       "term_az":  "",
@@ -1429,7 +1417,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1014",
                       "term_en":  "LuminousMoth",
                       "term_az":  "",
@@ -1441,7 +1429,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1030",
                       "term_en":  "Agrius",
                       "term_az":  "",
@@ -1453,7 +1441,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1050",
                       "term_en":  "Water Galura",
                       "term_az":  "",
@@ -1465,7 +1453,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0007",
                       "term_en":  "APT28",
                       "term_az":  "",
@@ -1477,7 +1465,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1026",
                       "term_en":  "Malteiro",
                       "term_az":  "",
@@ -1489,7 +1477,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1013",
                       "term_en":  "Metador",
                       "term_az":  "",
@@ -1501,7 +1489,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1044",
                       "term_en":  "APT42",
                       "term_az":  "",
@@ -1513,7 +1501,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1023",
                       "term_en":  "APT5",
                       "term_az":  "",
@@ -1525,7 +1513,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0117",
                       "term_en":  "Fox Kitten",
                       "term_az":  "",
@@ -1537,7 +1525,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0048",
                       "term_en":  "RTM",
                       "term_az":  "",
@@ -1549,7 +1537,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0005",
                       "term_en":  "APT12",
                       "term_az":  "",
@@ -1561,7 +1549,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0099",
                       "term_en":  "APT-C-36",
                       "term_az":  "",
@@ -1573,7 +1561,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0029",
                       "term_en":  "Scarlet Mimic",
                       "term_az":  "",
@@ -1585,7 +1573,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0044",
                       "term_en":  "Winnti Group",
                       "term_az":  "",
@@ -1597,7 +1585,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0131",
                       "term_en":  "Tonto Team",
                       "term_az":  "",
@@ -1609,7 +1597,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0115",
                       "term_en":  "GOLD SOUTHFIELD",
                       "term_az":  "",
@@ -1621,7 +1609,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0032",
                       "term_en":  "Lazarus Group",
                       "term_az":  "",
@@ -1633,7 +1621,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1032",
                       "term_en":  "INC Ransom",
                       "term_az":  "",
@@ -1645,7 +1633,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1006",
                       "term_en":  "Earth Lusca",
                       "term_az":  "",
@@ -1657,7 +1645,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0085",
                       "term_en":  "FIN4",
                       "term_az":  "",
@@ -1669,7 +1657,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0091",
                       "term_en":  "Silence",
                       "term_az":  "",
@@ -1681,7 +1669,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0054",
                       "term_en":  "Sowbug",
                       "term_az":  "",
@@ -1693,7 +1681,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0028",
                       "term_en":  "Threat Group-1314",
                       "term_az":  "",
@@ -1705,7 +1693,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0076",
                       "term_en":  "Thrip",
                       "term_az":  "",
@@ -1717,7 +1705,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0023",
                       "term_en":  "APT16",
                       "term_az":  "",
@@ -1729,7 +1717,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1004",
                       "term_en":  "LAPSUS$",
                       "term_az":  "",
@@ -1741,7 +1729,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0063",
                       "term_en":  "BlackOasis",
                       "term_az":  "",
@@ -1753,7 +1741,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0080",
                       "term_en":  "Cobalt Group",
                       "term_az":  "",
@@ -1765,7 +1753,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0052",
                       "term_en":  "CopyKittens",
                       "term_az":  "",
@@ -1777,7 +1765,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0102",
                       "term_en":  "Wizard Spider",
                       "term_az":  "",
@@ -1789,7 +1777,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0021",
                       "term_en":  "Molerats",
                       "term_az":  "",
@@ -1801,7 +1789,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1047",
                       "term_en":  "Velvet Ant",
                       "term_az":  "",
@@ -1813,7 +1801,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0134",
                       "term_en":  "Transparent Tribe",
                       "term_az":  "",
@@ -1825,7 +1813,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0136",
                       "term_en":  "IndigoZebra",
                       "term_az":  "",
@@ -1837,7 +1825,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1036",
                       "term_en":  "Moonstone Sleet",
                       "term_az":  "",
@@ -1849,7 +1837,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0100",
                       "term_en":  "Inception",
                       "term_az":  "",
@@ -1861,7 +1849,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1055",
                       "term_en":  "VOID MANTICORE",
                       "term_az":  "",
@@ -1873,7 +1861,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1040",
                       "term_en":  "Play",
                       "term_az":  "",
@@ -1885,7 +1873,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0056",
                       "term_en":  "PROMETHIUM",
                       "term_az":  "",
@@ -1897,7 +1885,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0013",
                       "term_en":  "APT30",
                       "term_az":  "",
@@ -1909,7 +1897,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1001",
                       "term_en":  "HEXANE",
                       "term_az":  "",
@@ -1921,7 +1909,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0017",
                       "term_en":  "DragonOK",
                       "term_az":  "",
@@ -1933,7 +1921,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1034",
                       "term_en":  "Daggerfly",
                       "term_az":  "",
@@ -1945,7 +1933,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0075",
                       "term_en":  "Rancor",
                       "term_az":  "",
@@ -1957,7 +1945,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0090",
                       "term_en":  "WIRTE",
                       "term_az":  "",
@@ -1969,7 +1957,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0068",
                       "term_en":  "PLATINUM",
                       "term_az":  "",
@@ -1981,7 +1969,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0059",
                       "term_en":  "Magic Hound",
                       "term_az":  "",
@@ -1993,7 +1981,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0130",
                       "term_en":  "Ajax Security Team",
                       "term_az":  "",
@@ -2005,7 +1993,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0027",
                       "term_en":  "Threat Group-3390",
                       "term_az":  "",
@@ -2017,7 +2005,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0064",
                       "term_en":  "APT33",
                       "term_az":  "",
@@ -2029,7 +2017,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0051",
                       "term_en":  "FIN10",
                       "term_az":  "",
@@ -2041,7 +2029,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0061",
                       "term_en":  "FIN8",
                       "term_az":  "",
@@ -2053,7 +2041,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1016",
                       "term_en":  "FIN13",
                       "term_az":  "",
@@ -2065,7 +2053,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0073",
                       "term_en":  "APT19",
                       "term_az":  "",
@@ -2077,7 +2065,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0011",
                       "term_en":  "PittyTiger",
                       "term_az":  "",
@@ -2089,7 +2077,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g0133",
                       "term_en":  "Nomadic Octopus",
                       "term_az":  "",
@@ -2101,7 +2089,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1056",
                       "term_en":  "TeamPCP",
                       "term_az":  "",
@@ -2113,7 +2101,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1057",
                       "term_en":  "ShinyHunters",
                       "term_az":  "",
@@ -2125,7 +2113,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1058",
                       "term_en":  "The Gentlemen",
                       "term_az":  "",
@@ -2137,7 +2125,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-groups",
+                      "topic":  "threat-actors",
                       "slug":  "attack-g1059",
                       "term_en":  "NIMBUS MANTICORE",
                       "term_az":  "",

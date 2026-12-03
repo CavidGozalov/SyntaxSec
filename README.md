@@ -12,7 +12,9 @@ Interactive cybersecurity & IT learning platform — HTML, CSS, vanilla JavaScri
    `python -m http.server 5500` or the VS Code *Live Server* extension.
 4. **Register** on `index.html`, then make yourself the admin in the SQL Editor:
    `update public.profiles set role = 'admin' where email = 'YOUR_EMAIL_HERE';`
-5. Log in, open **Admin → Bulk import → Load starter content** to fill the library (6 topics, 27 terms, 4 posts).
+5. Log in, open **Admin → Bulk import → Load starter content** to fill the library (13 main topics, 27 terms, 4 posts).
+6. Optional: import the MITRE ATT&CK terms (1,785) with **Admin → Bulk import**, one file at a time:
+   `data/attack-tactics.json`, `attack-techniques.json`, `attack-groups.json`, `attack-software.json`, `attack-mitigations.json`.
 
 ## Files
 
@@ -32,10 +34,17 @@ Interactive cybersecurity & IT learning platform — HTML, CSS, vanilla JavaScri
 | `js/auth.js` | Session, profile, page guards. `SS.REQUIRE_LOGIN = false` opens the tools to visitors |
 | `js/app.js` | Navbar, footer, helpers, data layer (`SS.db`) |
 | `script.js` | Theme toggle and button feedback |
+| `data/topics.json` | **The master list of main topics.** Every imported term must belong to one of them |
+| `data/attack-*.json` | MITRE ATT&CK terms, already sorted into the main topics |
 | `data/*.json` | Starter content and offline fallback; `breach-list.json` is the local common-password list |
 
 ## Notes
 
+- Topics: the site uses a fixed set of main topics (`data/topics.json`). Bulk import refuses terms whose topic does not
+  exist yet, so typos never create near-duplicate topics. To add a main topic, add it to `data/topics.json` and import
+  that file, or create it in Admin → Topics. A topic can only be deleted once it has no terms (deleting a topic would
+  delete its terms too).
+- Big topics (over 60 terms) get a filter box, A–Z buttons and a "Show all" button on the Learn page.
 - Roadmaps: a topic joins a roadmap through its **Roadmap** field in Admin → Topics.
 - Term and blog content supports light Markdown: `## heading`, `- list`, `**bold**`, `` `code` ``, `[link](https://…)`.
 - If the database is unreachable or the tables do not exist yet, the Learn hub and Blog show the bundled sample

@@ -10,7 +10,8 @@
       "learn.noResults": "No term matches “{q}”. Try a shorter word or check the spelling.",
       "learn.noTopics": "No topics yet. The administrator can add topics and terms from the Admin page.",
       "learn.noTerms": "This topic has no terms yet.", "learn.pick": "Tap a term above to read its short explanation.",
-      "learn.meta": "{topics} topics · {terms} terms", "learn.found": "{n} found", "learn.noSummary": "No short explanation has been written for this term yet."
+      "learn.meta": "{topics} topics · {terms} terms", "learn.found": "{n} found", "learn.noSummary": "No short explanation has been written for this term yet.",
+      "learn.filterPh": "Filter {n} terms…", "learn.showAll": "Show all {n} terms", "learn.all": "All", "learn.noMatch": "No term in this topic matches."
     },
     az: {
       "learn.title": "Öyrən", "learn.h1": "Təhlükəsizliyin lüğətini öyrən",
@@ -19,11 +20,14 @@
       "learn.noResults": "“{q}” sorğusuna uyğun termin tapılmadı. Daha qısa söz yoxla və ya yazılışı yoxla.",
       "learn.noTopics": "Hələ mövzu yoxdur. Administrator mövzu və terminləri Admin səhifəsindən əlavə edə bilər.",
       "learn.noTerms": "Bu mövzuda hələ termin yoxdur.", "learn.pick": "Qısa izahı oxumaq üçün yuxarıdakı terminə toxun.",
-      "learn.meta": "{topics} mövzu · {terms} termin", "learn.found": "{n} nəticə", "learn.noSummary": "Bu termin üçün hələ qısa izah yazılmayıb."
+      "learn.meta": "{topics} mövzu · {terms} termin", "learn.found": "{n} nəticə", "learn.noSummary": "Bu termin üçün hələ qısa izah yazılmayıb.",
+      "learn.filterPh": "{n} termin arasında süz…", "learn.showAll": "Bütün {n} termini göstər", "learn.all": "Hamısı", "learn.noMatch": "Bu mövzuda uyğun termin yoxdur."
     }
   });
 
-  var state = { topics: [], terms: [], progress: new Map(), open: new Set(), active: {}, q: "" };
+  /* tf: per-topic filter text, letter: per-topic A–Z choice, more: topics showing every term. */
+  var state = { topics: [], terms: [], progress: new Map(), open: new Set(), active: {}, q: "", tf: {}, letter: {}, more: new Set() };
+  var BIG = 60; /* topics with more terms get a filter box and A–Z, and show this many at first */
   var elTopics = document.getElementById("topics"), elResults = document.getElementById("results");
   var input = document.getElementById("q");
 
@@ -53,10 +57,61 @@
       (p.mastered ? '<span class="mark">✓</span>' : p.bookmarked ? '<span class="mark">🔖</span>' : "") + SS.esc(SS.L(term, "term")) + "</button>";
   }
 
+  function letterOf(term) {
+    var c = String(SS.L(term, "term") || "").trim().charAt(0).toLocaleUpperCase(SS.lang === "az" ? "az" : "en");
+    return /\p{L}/u.test(c) ? c : "#";
+  }
+
+  /* The chips a topic shows right now, after its filter, letter and "show all" choices. */
+  function visibleTerms(topic, terms) {
+    var q = fold(state.tf[topic.id] || "").trim(), letter = state.letter[topic.id];
+    var list = terms.filter(function (t) {
+      if (letter && letterOf(t) !== letter) return false;
+      return !q || fold(SS.L(t, "term")).indexOf(q) !== -1 || fold(t.term_en).indexOf(q) !== -1;
+    });
+    var limit = !q && !letter && !state.more.has(topic.id) && list.length > BIG;
+    return { shown: limit ? list.slice(0, BIG) : list, hidden: limit ? list.length - BIG : 0, total: list.length };
+  }
+
+  function toolsHtml(topic, terms) {
+    if (terms.length <= BIG) return "";
+    var current = state.letter[topic.id] || "";
+    var letters = terms.map(letterOf).filter(function (l, i, all) { return all.indexOf(l) === i; })
+      .sort(function (a, b) { return a === "#" ? 1 : b === "#" ? -1 : a.localeCompare(b, SS.lang); });
+    var btn = function (value, label) {
+      return '<button type="button" class="letter" data-letter="' + SS.esc(value) + '" aria-pressed="' + (current === value) + '">' + SS.esc(label) + "</button>";
+    };
+    return '<div class="topic-tools">' +
+      '<input type="search" class="topic-filter" data-topic-filter autocomplete="off" value="' + SS.esc(state.tf[topic.id] || "") + '" placeholder="' +
+        SS.esc(SS.t("learn.filterPh", { n: terms.length })) + '" aria-label="' + SS.esc(SS.t("learn.filterPh", { n: terms.length })) + '">' +
+      '<div class="letters" role="group">' + btn("", SS.t("learn.all")) + letters.map(function (l) { return btn(l, l); }).join("") + "</div>" +
+    "</div>";
+  }
+
+  function chipsAreaHtml(topic, terms) {
+    var vis = visibleTerms(topic, terms);
+    var active = terms.find(function (t) { return t.id === state.active[topic.id]; });
+    return (vis.shown.length
+        ? '<div class="chips">' + vis.shown.map(function (t) { return chipHtml(t, topic.id); }).join("") + "</div>"
+        : '<p class="dim small" style="margin:0">' + SS.esc(SS.t("learn.noMatch")) + "</p>") +
+      '<div class="explain-slot">' + (active ? explainHtml(active, false) : '<p class="dim small" style="margin:14px 0 0">' + SS.esc(SS.t("learn.pick")) + "</p>") + "</div>" +
+      (vis.hidden ? '<button type="button" class="btn sm soft show-more" data-more>' + SS.esc(SS.t("learn.showAll", { n: vis.total })) + "</button>" : "");
+  }
+
+  /* Redraw one topic's chips without touching its filter box (keeps typing focus). */
+  function refreshTopic(box) {
+    var id = box.getAttribute("data-topic"), topic = state.topics.find(function (t) { return t.id === id; });
+    var area = SS.$(".chips-area", box);
+    if (!topic || !area) return;
+    area.innerHTML = chipsAreaHtml(topic, termsOf(id));
+    var current = state.letter[id] || "";
+    SS.$$("[data-letter]", box).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-letter") === current)); });
+    placeExplain(box);
+  }
+
   function topicHtml(topic) {
     var terms = termsOf(topic.id), open = state.open.has(topic.id);
     var done = terms.filter(function (t) { return prog(t.id).mastered; }).length;
-    var active = terms.find(function (t) { return t.id === state.active[topic.id]; });
     var desc = SS.L(topic, "description");
     return '<div class="topic' + (open ? " open" : "") + '" data-topic="' + SS.esc(topic.id) + '" id="topic-' + SS.esc(topic.slug || topic.id) + '">' +
       '<button type="button" class="topic-head" aria-expanded="' + open + '">' +
@@ -67,8 +122,7 @@
       "</button>" +
       '<div class="topic-body"><div><div class="topic-inner">' +
         (terms.length
-          ? '<div class="chips">' + terms.map(function (t) { return chipHtml(t, topic.id); }).join("") + "</div>" +
-            '<div class="explain-slot">' + (active ? explainHtml(active, false) : '<p class="dim small" style="margin:14px 0 0">' + SS.esc(SS.t("learn.pick")) + "</p>") + "</div>"
+          ? toolsHtml(topic, terms) + '<div class="chips-area">' + chipsAreaHtml(topic, terms) + "</div>"
           : '<p class="dim" style="margin:0">' + SS.esc(SS.t("learn.noTerms")) + "</p>") +
       "</div></div></div></div>";
   }
@@ -132,6 +186,20 @@
       if (open) state.open.add(id); else state.open.delete(id);
       return;
     }
+    var letterBtn = e.target.closest("[data-letter]");
+    if (letterBtn) {
+      var lBox = letterBtn.closest(".topic"), lId = lBox.getAttribute("data-topic"), wanted = letterBtn.getAttribute("data-letter");
+      state.letter[lId] = !wanted || state.letter[lId] === wanted ? null : wanted;
+      refreshTopic(lBox);
+      return;
+    }
+    var moreBtn = e.target.closest("[data-more]");
+    if (moreBtn) {
+      var mBox = moreBtn.closest(".topic");
+      state.more.add(mBox.getAttribute("data-topic"));
+      refreshTopic(mBox);
+      return;
+    }
     var chip = e.target.closest("[data-term-chip]");
     if (chip) {
       var topicBox = chip.closest(".topic"), topicId = topicBox.getAttribute("data-topic"), termId = chip.getAttribute("data-term-chip");
@@ -144,6 +212,14 @@
       placeExplain(topicBox);
       if (!same) slot.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
+  });
+
+  elTopics.addEventListener("input", function (e) {
+    var field = e.target.closest("[data-topic-filter]");
+    if (!field) return;
+    var box = field.closest(".topic");
+    state.tf[box.getAttribute("data-topic")] = field.value;
+    refreshTopic(box);
   });
 
   /* Chip rows change when the window width changes, so re-place the open cards. */

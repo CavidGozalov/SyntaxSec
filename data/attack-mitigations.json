@@ -1,19 +1,7 @@
 {
-    "topics":  [
-                   {
-                       "slug":  "mitre-mitigations",
-                       "icon":  "ðŸ›¡ï¸",
-                       "track":  null,
-                       "sort_order":  14,
-                       "name_en":  "ATT\u0026CK Mitigations",
-                       "name_az":  "",
-                       "description_en":  "Security controls that prevent or reduce ATT\u0026CK techniques.",
-                       "description_az":  "ATT\u0026CK texnikalarÄ±nÄ±n qarÅŸÄ±sÄ±nÄ± alan vÉ™ ya tÉ™sirini azaldan tÉ™hlÃ¼kÉ™sizlik tÉ™dbirlÉ™ri."
-                   }
-               ],
     "terms":  [
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1031",
                       "term_en":  "Network Intrusion Prevention",
                       "term_az":  "",
@@ -25,7 +13,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1016",
                       "term_en":  "Vulnerability Scanning",
                       "term_az":  "",
@@ -37,7 +25,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1035",
                       "term_en":  "Limit Access to Resource Over Network",
                       "term_az":  "",
@@ -49,7 +37,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1029",
                       "term_en":  "Remote Data Storage",
                       "term_az":  "",
@@ -61,7 +49,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1037",
                       "term_en":  "Filter Network Traffic",
                       "term_az":  "",
@@ -73,7 +61,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1021",
                       "term_en":  "Restrict Web-Based Content",
                       "term_az":  "",
@@ -85,7 +73,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1033",
                       "term_en":  "Limit Software Installation",
                       "term_az":  "",
@@ -97,7 +85,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1013",
                       "term_en":  "Application Developer Guidance",
                       "term_az":  "",
@@ -109,7 +97,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1034",
                       "term_en":  "Limit Hardware Installation",
                       "term_az":  "",
@@ -121,7 +109,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1017",
                       "term_en":  "User Training",
                       "term_az":  "",
@@ -133,7 +121,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1052",
                       "term_en":  "User Account Control",
                       "term_az":  "",
@@ -145,7 +133,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1028",
                       "term_en":  "Operating System Configuration",
                       "term_az":  "",
@@ -157,7 +145,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1053",
                       "term_en":  "Data Backup",
                       "term_az":  "",
@@ -169,7 +157,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1038",
                       "term_en":  "Execution Prevention",
                       "term_az":  "",
@@ -181,7 +169,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1043",
                       "term_en":  "Credential Access Protection",
                       "term_az":  "",
@@ -193,7 +181,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1045",
                       "term_en":  "Code Signing",
                       "term_az":  "",
@@ -205,7 +193,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1039",
                       "term_en":  "Environment Variable Permissions",
                       "term_az":  "",
@@ -217,7 +205,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1057",
                       "term_en":  "Data Loss Prevention",
                       "term_az":  "",
@@ -229,7 +217,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1025",
                       "term_en":  "Privileged Process Integrity",
                       "term_az":  "",
@@ -241,7 +229,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1055",
                       "term_en":  "Do Not Mitigate",
                       "term_az":  "",
@@ -253,7 +241,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1056",
                       "term_en":  "Pre-compromise",
                       "term_az":  "",
@@ -265,7 +253,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1020",
                       "term_en":  "SSL/TLS Inspection",
                       "term_az":  "",
@@ -277,7 +265,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1046",
                       "term_en":  "Boot Integrity",
                       "term_az":  "",
@@ -289,7 +277,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1060",
                       "term_en":  "Out-of-Band Communications Channel",
                       "term_az":  "",
@@ -301,7 +289,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1030",
                       "term_en":  "Network Segmentation",
                       "term_az":  "",
@@ -313,7 +301,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1019",
                       "term_en":  "Threat Intelligence Program",
                       "term_az":  "",
@@ -325,7 +313,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1027",
                       "term_en":  "Password Policies",
                       "term_az":  "",
@@ -337,7 +325,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1040",
                       "term_en":  "Behavior Prevention on Endpoint",
                       "term_az":  "",
@@ -349,7 +337,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1018",
                       "term_en":  "User Account Management",
                       "term_az":  "",
@@ -361,7 +349,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1022",
                       "term_en":  "Restrict File and Directory Permissions",
                       "term_az":  "",
@@ -373,7 +361,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1026",
                       "term_en":  "Privileged Account Management",
                       "term_az":  "",
@@ -385,7 +373,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1024",
                       "term_en":  "Restrict Registry Permissions",
                       "term_az":  "",
@@ -397,7 +385,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1049",
                       "term_en":  "Antivirus/Antimalware",
                       "term_az":  "",
@@ -409,7 +397,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1032",
                       "term_en":  "Multi-factor Authentication",
                       "term_az":  "",
@@ -421,7 +409,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1054",
                       "term_en":  "Software Configuration",
                       "term_az":  "",
@@ -433,7 +421,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1048",
                       "term_en":  "Application Isolation and Sandboxing",
                       "term_az":  "",
@@ -445,7 +433,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1047",
                       "term_en":  "Audit",
                       "term_az":  "",
@@ -457,7 +445,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1050",
                       "term_en":  "Exploit Protection",
                       "term_az":  "",
@@ -469,7 +457,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1015",
                       "term_en":  "Active Directory Configuration",
                       "term_az":  "",
@@ -481,7 +469,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1051",
                       "term_en":  "Update Software",
                       "term_az":  "",
@@ -493,7 +481,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1044",
                       "term_en":  "Restrict Library Loading",
                       "term_az":  "",
@@ -505,7 +493,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1042",
                       "term_en":  "Disable or Remove Feature or Program",
                       "term_az":  "",
@@ -517,7 +505,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1036",
                       "term_en":  "Account Use Policies",
                       "term_az":  "",
@@ -529,7 +517,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-mitigations",
+                      "topic":  "security-controls",
                       "slug":  "attack-m1041",
                       "term_en":  "Encrypt Sensitive Information",
                       "term_az":  "",

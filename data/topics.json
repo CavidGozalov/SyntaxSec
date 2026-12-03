@@ -1,0 +1,134 @@
+{
+  "topics": [
+    {
+      "slug": "passwords-auth",
+      "icon": "🔑",
+      "track": "digital-hygiene",
+      "sort_order": 1,
+      "name_en": "Passwords & Authentication",
+      "name_az": "Parollar və Autentifikasiya",
+      "description_en": "How accounts are broken into and how to lock them properly.",
+      "description_az": "Hesablar necə ələ keçirilir və onları necə düzgün qorumaq olar."
+    },
+    {
+      "slug": "social-engineering",
+      "icon": "🎣",
+      "track": "digital-hygiene",
+      "sort_order": 2,
+      "name_en": "Social Engineering",
+      "name_az": "Sosial Mühəndislik",
+      "description_en": "Attacks that target people instead of machines.",
+      "description_az": "Maşınları yox, insanları hədəf alan hücumlar."
+    },
+    {
+      "slug": "malware",
+      "icon": "🦠",
+      "track": "digital-hygiene",
+      "sort_order": 3,
+      "name_en": "Malware & Resilience",
+      "name_az": "Zərərli Proqramlar və Dayanıqlıq",
+      "description_en": "Malicious software, unpatched flaws and how to recover.",
+      "description_az": "Zərərli proqramlar, düzəldilməmiş boşluqlar və bərpa yolları."
+    },
+    {
+      "slug": "web-security",
+      "icon": "🌐",
+      "track": "web-security",
+      "sort_order": 4,
+      "name_en": "Web Application Security",
+      "name_az": "Veb Tətbiq Təhlükəsizliyi",
+      "description_en": "The classic ways websites are attacked and protected.",
+      "description_az": "Saytlara hücumun və onların qorunmasının klassik üsulları."
+    },
+    {
+      "slug": "cryptography",
+      "icon": "🔐",
+      "track": "web-security",
+      "sort_order": 5,
+      "name_en": "Cryptography Basics",
+      "name_az": "Kriptoqrafiyanın Əsasları",
+      "description_en": "Hashing, encryption and signatures in plain language.",
+      "description_az": "Heşləmə, şifrələmə və imzalar sadə dildə."
+    },
+    {
+      "slug": "network-defense",
+      "icon": "🛡️",
+      "track": "network-defense",
+      "sort_order": 6,
+      "name_en": "Network Defense",
+      "name_az": "Şəbəkə Müdafiəsi",
+      "description_en": "Keeping traffic private and services available.",
+      "description_az": "Trafikin məxfiliyini və xidmətlərin əlçatanlığını qorumaq."
+    },
+    {
+      "slug": "evasion-privilege",
+      "icon": "🥷",
+      "track": null,
+      "sort_order": 7,
+      "name_en": "Evasion & Privilege Escalation",
+      "name_az": "Gizlənmə və İmtiyazların Artırılması",
+      "description_en": "How attackers hide, switch off defences and gain administrator rights.",
+      "description_az": "Hücumçular necə gizlənir, müdafiəni söndürür və administrator hüquqları əldə edir."
+    },
+    {
+      "slug": "reconnaissance",
+      "icon": "🔭",
+      "track": null,
+      "sort_order": 8,
+      "name_en": "Reconnaissance & Preparation",
+      "name_az": "Kəşfiyyat və Hazırlıq",
+      "description_en": "Scouting a target and building the infrastructure for an attack.",
+      "description_az": "Hədəfin öyrənilməsi və hücum üçün infrastrukturun qurulması."
+    },
+    {
+      "slug": "data-theft",
+      "icon": "📤",
+      "track": null,
+      "sort_order": 9,
+      "name_en": "Data Theft & Protection",
+      "name_az": "Məlumat Oğurluğu və Qorunması",
+      "description_en": "How data is collected and smuggled out, and how to keep it in.",
+      "description_az": "Məlumatlar necə toplanır və çıxarılır, onları necə qorumaq olar."
+    },
+    {
+      "slug": "threat-actors",
+      "icon": "🕵️",
+      "track": null,
+      "sort_order": 10,
+      "name_en": "Threat Actors",
+      "name_az": "Təhdid Aktorları",
+      "description_en": "Known hacker groups and the methods they are known to use.",
+      "description_az": "Məlum haker qrupları və onların istifadə etdiyi üsullar."
+    },
+    {
+      "slug": "malware-library",
+      "icon": "🧰",
+      "track": null,
+      "sort_order": 11,
+      "name_en": "Malware & Tools Library",
+      "name_az": "Zərərli Proqram və Alətlər Kitabxanası",
+      "description_en": "Specific malware families and hacking tools seen in real attacks.",
+      "description_az": "Real hücumlarda görülən konkret zərərli proqram ailələri və haker alətləri."
+    },
+    {
+      "slug": "security-controls",
+      "icon": "🧱",
+      "track": null,
+      "sort_order": 12,
+      "name_en": "Security Controls & Hardening",
+      "name_az": "Təhlükəsizlik Tədbirləri və Sərtləşdirmə",
+      "description_en": "Defensive measures that prevent attacks or limit the damage.",
+      "description_az": "Hücumların qarşısını alan və ya ziyanı azaldan müdafiə tədbirləri."
+    },
+    {
+      "slug": "frameworks",
+      "icon": "🧭",
+      "track": null,
+      "sort_order": 13,
+      "name_en": "Frameworks & Standards",
+      "name_az": "Çərçivələr və Standartlar",
+      "description_en": "The models security teams use to describe attacks and defences, such as MITRE ATT&CK.",
+      "description_az": "Təhlükəsizlik komandalarının hücum və müdafiəni təsvir etmək üçün istifadə etdiyi modellər, məsələn MITRE ATT&CK."
+    }
+  ]
+}

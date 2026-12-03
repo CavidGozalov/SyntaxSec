@@ -61,7 +61,7 @@
                 <div class="split">
                     <div class="panel">
                         <h2 data-i18n="adm.importH">Bulk import terms</h2>
-                        <p class="dim" data-i18n="adm.importP">Upload a JSON or CSV file, or paste its contents. Existing topics and terms with the same slug are updated, new ones are created, and missing topics are created automatically.</p>
+                        <p class="dim" data-i18n="adm.importP">Upload a JSON or CSV file, or paste its contents. Terms with the same slug are updated and new ones are created. Every term must use an existing topic (or one defined in the file's "topics" list); unknown topics stop the import, so the topic list stays tidy. The main topic list is data/topics.json.</p>
                         <div class="row" style="margin-bottom:12px">
                             <button class="btn ghost sm" type="button" id="imp-file-btn">📎 <span data-i18n="adm.chooseFile">Choose a .json or .csv file</span></button>
                             <input type="file" id="imp-file" accept=".json,.csv,application/json,text/csv" hidden>

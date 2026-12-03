@@ -32,17 +32,19 @@
       "adm.confirmTerm": "Delete the term “{name}”?", "adm.confirmTermSub": "Bookmarks and mastered marks for this term will be removed.",
       "adm.confirmBlog": "Delete the post “{name}”?", "adm.confirmBlogSub": "Its comments and reactions will be deleted too.",
       "adm.importH": "Bulk import terms",
-      "adm.importP": "Upload a JSON or CSV file, or paste its contents. Existing topics and terms with the same slug are updated, new ones are created, and missing topics are created automatically.",
+      "adm.importP": "Upload a JSON or CSV file, or paste its contents. Terms with the same slug are updated and new ones are created. Every term must use an existing topic (or one defined in the file's \"topics\" list); unknown topics stop the import, so the topic list stays tidy. The main topic list is data/topics.json.",
       "adm.chooseFile": "Choose a .json or .csv file", "adm.importPh": "Paste JSON or CSV here…", "adm.preview": "Check the file", "adm.runImport": "Import",
       "adm.templatesH": "Templates", "adm.templatesP": "Download a sample, fill it in and upload it. Both formats carry the same fields.",
       "adm.tplJson": "Sample JSON template", "adm.tplCsv": "Sample CSV template", "adm.fieldsH": "Fields",
-      "adm.fieldsP": "<strong>Topic:</strong> <code>slug</code>, <code>name_en</code>, <code>name_az</code>, <code>description_en</code>, <code>description_az</code>, <code>icon</code>, <code>track</code> (digital-hygiene, web-security, network-defense), <code>sort_order</code>.<br><strong>Term:</strong> <code>topic</code> (topic slug), <code>slug</code> (optional), <code>term_en</code>, <code>term_az</code>, <code>summary_en</code>, <code>summary_az</code>, <code>content_en</code>, <code>content_az</code>, <code>example_en</code>, <code>example_az</code>.<br><strong>CSV:</strong> one term per row with <code>topic_slug</code>, <code>topic_name_en</code>, <code>topic_name_az</code> and the term columns.",
+      "adm.fieldsP": "<strong>Topic:</strong> <code>slug</code>, <code>name_en</code>, <code>name_az</code>, <code>description_en</code>, <code>description_az</code>, <code>icon</code>, <code>track</code> (digital-hygiene, web-security, network-defense), <code>sort_order</code>.<br><strong>Term:</strong> <code>topic</code> (topic slug), <code>slug</code> (optional), <code>term_en</code>, <code>term_az</code>, <code>summary_en</code>, <code>summary_az</code>, <code>content_en</code>, <code>content_az</code>, <code>example_en</code>, <code>example_az</code>.<br><strong>CSV:</strong> one term per row with a <code>topic</code> column (an existing topic slug) and the term columns.",
       "adm.starterH": "Starter content", "adm.starterP": "Load the bundled bilingual library (6 topics, 27 terms and 4 blog posts) into your database. Safe to run again — matching slugs are updated, not duplicated.",
       "adm.starterRun": "Load starter content", "adm.starterFail": "Could not read the bundled data files.",
       "adm.usersP": "Read-only list of registered accounts. Roles are changed with SQL in the Supabase dashboard.",
       "adm.impEmpty": "Paste some JSON or CSV, or choose a file first.", "adm.impBadJson": "The JSON could not be read: {msg}",
       "adm.impBadCsv": "The CSV needs a header row containing at least term_en or term_az.", "adm.impNothing": "No terms or topics were found in the file.",
-      "adm.impReady": "Ready to import: {topics} topics and {terms} terms ({newTopics} topics will be created automatically).",
+      "adm.impReady": "Ready to import: {topics} topics and {terms} terms.",
+      "adm.impUnknownTopics": "These topics do not exist: {list}. Use one of the existing topics, import data/topics.json first, or create the topic in the Topics tab. Nothing was imported.",
+      "adm.topicNotEmpty": "“{name}” still has {n} terms. Move them to another topic first (re-import them with a new topic, or edit them in the Terms tab). Deleting a topic would delete its terms too.",
       "adm.impSkipped": "{n} rows will be skipped:", "adm.impRowNoTerm": "row {row}: no term_en or term_az", "adm.impRowNoTopic": "row {row}: no topic", "adm.impRowDup": "row {row}: duplicate of “{slug}”",
       "adm.impWorking": "Importing…", "adm.impDone": "Imported {topics} topics and {terms} terms.", "adm.impBlogs": "Added {n} blog posts.", "adm.impFail": "Import stopped: {msg}",
       "adm.dbMissing": "The database tables are not set up yet. Run supabase-setup.sql in the Supabase SQL Editor, then reload this page."
@@ -72,17 +74,19 @@
       "adm.confirmTerm": "“{name}” termini silinsin?", "adm.confirmTermSub": "Bu termin üçün əlfəcinlər və mənimsəmə işarələri silinəcək.",
       "adm.confirmBlog": "“{name}” yazısı silinsin?", "adm.confirmBlogSub": "Onun şərhləri və reaksiyaları da silinəcək.",
       "adm.importH": "Terminlərin toplu idxalı",
-      "adm.importP": "JSON və ya CSV faylı yükləyin, yaxud məzmununu yapışdırın. Eyni slug-a malik mövcud mövzu və terminlər yenilənir, yeniləri yaradılır, çatışmayan mövzular isə avtomatik yaradılır.",
+      "adm.importP": "JSON və ya CSV faylı yükləyin, yaxud məzmununu yapışdırın. Eyni slug-a malik terminlər yenilənir, yeniləri yaradılır. Hər termin mövcud mövzudan (və ya faylın \"topics\" siyahısında təyin olunmuş mövzudan) istifadə etməlidir; naməlum mövzular idxalı dayandırır ki, mövzu siyahısı səliqəli qalsın. Əsas mövzu siyahısı data/topics.json faylındadır.",
       "adm.chooseFile": ".json və ya .csv faylı seçin", "adm.importPh": "JSON və ya CSV-ni bura yapışdırın…", "adm.preview": "Faylı yoxla", "adm.runImport": "İdxal et",
       "adm.templatesH": "Şablonlar", "adm.templatesP": "Nümunəni yükləyin, doldurun və geri yükləyin. Hər iki formatda eyni sahələr var.",
       "adm.tplJson": "Nümunə JSON şablonu", "adm.tplCsv": "Nümunə CSV şablonu", "adm.fieldsH": "Sahələr",
-      "adm.fieldsP": "<strong>Mövzu:</strong> <code>slug</code>, <code>name_en</code>, <code>name_az</code>, <code>description_en</code>, <code>description_az</code>, <code>icon</code>, <code>track</code> (digital-hygiene, web-security, network-defense), <code>sort_order</code>.<br><strong>Termin:</strong> <code>topic</code> (mövzunun slug-u), <code>slug</code> (istəyə bağlı), <code>term_en</code>, <code>term_az</code>, <code>summary_en</code>, <code>summary_az</code>, <code>content_en</code>, <code>content_az</code>, <code>example_en</code>, <code>example_az</code>.<br><strong>CSV:</strong> hər sətirdə bir termin; <code>topic_slug</code>, <code>topic_name_en</code>, <code>topic_name_az</code> və termin sütunları.",
+      "adm.fieldsP": "<strong>Mövzu:</strong> <code>slug</code>, <code>name_en</code>, <code>name_az</code>, <code>description_en</code>, <code>description_az</code>, <code>icon</code>, <code>track</code> (digital-hygiene, web-security, network-defense), <code>sort_order</code>.<br><strong>Termin:</strong> <code>topic</code> (mövzunun slug-u), <code>slug</code> (istəyə bağlı), <code>term_en</code>, <code>term_az</code>, <code>summary_en</code>, <code>summary_az</code>, <code>content_en</code>, <code>content_az</code>, <code>example_en</code>, <code>example_az</code>.<br><strong>CSV:</strong> hər sətirdə bir termin; <code>topic</code> sütunu (mövcud mövzunun slug-u) və termin sütunları.",
       "adm.starterH": "Başlanğıc məzmun", "adm.starterP": "Hazır ikidilli kitabxananı (6 mövzu, 27 termin və 4 bloq yazısı) verilənlər bazanıza yükləyin. Təkrar işə salmaq təhlükəsizdir — uyğun slug-lar təkrarlanmır, yenilənir.",
       "adm.starterRun": "Başlanğıc məzmunu yüklə", "adm.starterFail": "Daxili məlumat fayllarını oxumaq mümkün olmadı.",
       "adm.usersP": "Qeydiyyatdan keçmiş hesabların yalnız oxunan siyahısı. Rollar Supabase panelində SQL ilə dəyişdirilir.",
       "adm.impEmpty": "Əvvəlcə JSON və ya CSV yapışdırın, yaxud fayl seçin.", "adm.impBadJson": "JSON oxunmadı: {msg}",
       "adm.impBadCsv": "CSV-də ən azı term_en və ya term_az sütunu olan başlıq sətri olmalıdır.", "adm.impNothing": "Faylda termin və ya mövzu tapılmadı.",
-      "adm.impReady": "İdxala hazırdır: {topics} mövzu və {terms} termin ({newTopics} mövzu avtomatik yaradılacaq).",
+      "adm.impReady": "İdxala hazırdır: {topics} mövzu və {terms} termin.",
+      "adm.impUnknownTopics": "Bu mövzular mövcud deyil: {list}. Mövcud mövzulardan birini seçin, əvvəlcə data/topics.json faylını idxal edin və ya mövzunu Mövzular bölməsində yaradın. Heç nə idxal edilmədi.",
+      "adm.topicNotEmpty": "“{name}” mövzusunda hələ {n} termin var. Əvvəlcə onları başqa mövzuya köçürün (yeni mövzu ilə yenidən idxal edin və ya Terminlər bölməsində redaktə edin). Mövzunu silmək onun terminlərini də silər.",
       "adm.impSkipped": "{n} sətir ötürüləcək:", "adm.impRowNoTerm": "sətir {row}: term_en və ya term_az yoxdur", "adm.impRowNoTopic": "sətir {row}: mövzu yoxdur", "adm.impRowDup": "sətir {row}: “{slug}” təkrarıdır",
       "adm.impWorking": "İdxal olunur…", "adm.impDone": "{topics} mövzu və {terms} termin idxal olundu.", "adm.impBlogs": "{n} bloq yazısı əlavə olundu.", "adm.impFail": "İdxal dayandı: {msg}",
       "adm.dbMissing": "Verilənlər bazası cədvəlləri hələ qurulmayıb. Supabase SQL Editor-da supabase-setup.sql faylını işə salın, sonra bu səhifəni yeniləyin."
@@ -292,7 +296,12 @@
     var kind = del.getAttribute("data-delete"), id = del.getAttribute("data-id"), def = ENTITIES[kind];
     var row = data[kind].find(function (r) { return r.id === id; }); if (!row) return;
     var name = SS.L(row, def.nameField), text, sub;
-    if (kind === "topics") { text = SS.t("adm.confirmTopic", { name: name }); sub = SS.t("adm.confirmTopicSub", { n: data.terms.filter(function (t) { return t.topic_id === id; }).length }); }
+    if (kind === "topics") {
+      /* A topic's terms are deleted with it (ON DELETE CASCADE), so only empty topics may be deleted. */
+      var inTopic = data.terms.filter(function (t) { return t.topic_id === id; }).length;
+      if (inTopic) { SS.toast(SS.t("adm.topicNotEmpty", { name: name, n: inTopic }), "bad"); return; }
+      text = SS.t("adm.confirmTopic", { name: name }); sub = "";
+    }
     else if (kind === "terms") { text = SS.t("adm.confirmTerm", { name: name }); sub = SS.t("adm.confirmTermSub"); }
     else { text = SS.t("adm.confirmBlog", { name: name }); sub = SS.t("adm.confirmBlogSub"); }
     if (!(await ask(text, sub))) return;
@@ -346,7 +355,6 @@
     if (!Array.isArray(topics) || !Array.isArray(terms) || (!topics.length && !terms.length)) throw new Error(SS.t("adm.impNothing"));
     return { topics: topics, terms: terms };
   }
-  function titleCase(slug) { return String(slug).replace(/[-_]+/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
 
   function plan(input) {
     var skipped = [], topicMap = {}, existing = {};
@@ -360,19 +368,15 @@
         sort_order: parseInt(t.sort_order, 10) || (existing[slug] ? existing[slug].sort_order : data.topics.length + Object.keys(topicMap).length + 1)
       };
     });
-    var auto = 0, terms = [], seen = {};
+    /* Terms may only use topics that already exist or that the file itself defines in "topics".
+       Unknown topics stop the import, so typos never turn into new near-duplicate topics. */
+    var terms = [], seen = {}, unknown = {};
     input.terms.forEach(function (t, i) {
       var row = i + 1;
       if (!t || (!t.term_en && !t.term_az)) { skipped.push(SS.t("adm.impRowNoTerm", { row: row })); return; }
-      var topicSlug = SS.slug(t.topic || t.topic_slug || t.topic_name_en || t.topic_name_az || "");
+      var topicSlug = SS.slug(t.topic || t.topic_slug || "");
       if (!topicSlug) { skipped.push(SS.t("adm.impRowNoTopic", { row: row })); return; }
-      if (!topicMap[topicSlug] && !existing[topicSlug]) {
-        auto++;
-        topicMap[topicSlug] = {
-          slug: topicSlug, name_en: t.topic_name_en || titleCase(topicSlug), name_az: t.topic_name_az || t.topic_name_en || titleCase(topicSlug), description_en: "", description_az: "",
-          icon: t.topic_icon || "📘", track: TRACK_IDS.indexOf(t.topic_track) !== -1 ? t.topic_track : null, sort_order: data.topics.length + Object.keys(topicMap).length + 1
-        };
-      }
+      if (!topicMap[topicSlug] && !existing[topicSlug]) { unknown[topicSlug] = (unknown[topicSlug] || 0) + 1; return; }
       var slug = SS.slug(t.slug || t.term_en || t.term_az);
       if (seen[slug]) { skipped.push(SS.t("adm.impRowDup", { row: row, slug: slug })); return; }
       seen[slug] = true;
@@ -380,7 +384,11 @@
       TERM_FIELDS.forEach(function (f) { out[f] = t[f] === undefined || t[f] === null ? "" : String(t[f]); });
       terms.push(out);
     });
-    return { topics: Object.keys(topicMap).map(function (k) { return topicMap[k]; }), terms: terms, skipped: skipped, auto: auto };
+    var missing = Object.keys(unknown);
+    if (missing.length) {
+      throw new Error(SS.t("adm.impUnknownTopics", { list: missing.map(function (s) { return "“" + s + "” (" + unknown[s] + ")"; }).join(", ") }));
+    }
+    return { topics: Object.keys(topicMap).map(function (k) { return topicMap[k]; }), terms: terms, skipped: skipped };
   }
 
   var pending = null;
@@ -390,7 +398,7 @@
     try {
       var p = plan(normalise($("imp-text").value));
       pending = p; $("imp-run").disabled = false;
-      report('<div class="notice ok"><span>✅</span><span>' + e(SS.t("adm.impReady", { topics: p.topics.length, terms: p.terms.length, newTopics: p.auto })) + "</span></div>" +
+      report('<div class="notice ok"><span>✅</span><span>' + e(SS.t("adm.impReady", { topics: p.topics.length, terms: p.terms.length })) + "</span></div>" +
         (p.skipped.length ? '<div class="notice"><span>⚠️</span><span>' + e(SS.t("adm.impSkipped", { n: p.skipped.length })) + "<br>" + p.skipped.slice(0, 12).map(e).join("<br>") + (p.skipped.length > 12 ? "<br>…" : "") + "</span></div>" : ""));
     } catch (err) { report('<div class="notice bad"><span>⚠️</span><span>' + e(err.message) + "</span></div>"); }
     return pending;
@@ -443,17 +451,15 @@
     $("imp-file").value = "";
   });
 
+  /* Templates use an existing main topic (see data/topics.json), so they import as-is. */
   var SAMPLE = {
-    topics: [
-      { slug: "cloud-security", name_en: "Cloud Security", name_az: "Bulud Təhlükəsizliyi", description_en: "Protecting data and services that run in the cloud.", description_az: "Buludda işləyən məlumat və xidmətlərin qorunması.", icon: "☁️", track: "network-defense", sort_order: 10 }
-    ],
     terms: [
-      { topic: "cloud-security", term_en: "Shared responsibility model", term_az: "Paylaşılan məsuliyyət modeli",
+      { topic: "security-controls", term_en: "Shared responsibility model", term_az: "Paylaşılan məsuliyyət modeli",
         summary_en: "The cloud provider secures the infrastructure; the customer secures what they put on it.", summary_az: "Bulud provayderi infrastrukturu, müştəri isə ora yerləşdirdiyini qoruyur.",
         content_en: "## Who secures what\n\n- **Provider:** data centres, hardware, the virtualisation layer.\n- **Customer:** accounts, access rules, data, configuration.\n\nMost cloud breaches come from customer-side misconfiguration.",
         content_az: "## Kim nəyi qoruyur\n\n- **Provayder:** data mərkəzləri, avadanlıq, virtuallaşdırma qatı.\n- **Müştəri:** hesablar, giriş qaydaları, məlumatlar, konfiqurasiya.\n\nBulud sızmalarının çoxu müştəri tərəfindəki yanlış konfiqurasiyadan qaynaqlanır.",
         example_en: "A storage bucket left public exposes customer files even though the provider's platform was never breached.", example_az: "Açıq qalmış yaddaş qovluğu provayderin platforması sındırılmasa belə müştəri fayllarını ifşa edir." },
-      { topic: "cloud-security", term_en: "IAM", term_az: "IAM",
+      { topic: "security-controls", term_en: "IAM", term_az: "IAM",
         summary_en: "Identity and Access Management: deciding who can do what with which resource.", summary_az: "İdentiklik və girişin idarə edilməsi: kimin hansı resursla nə edə biləcəyini müəyyən edir.",
         content_en: "IAM combines **identities** (users, services), **roles** and **policies**. Follow the principle of least privilege: grant only the access a task needs.",
         content_az: "IAM **identikləri** (istifadəçilər, xidmətlər), **rolları** və **siyasətləri** birləşdirir. Ən az imtiyaz prinsipinə əməl edin: yalnız tapşırığın tələb etdiyi girişi verin.",
@@ -463,9 +469,9 @@
   function csvCell(v) { v = String(v === undefined || v === null ? "" : v); return /[",\n\r;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   $("tpl-json").addEventListener("click", function () { SS.download("syntaxsec-terms-template.json", JSON.stringify(SAMPLE, null, 2), "application/json;charset=utf-8"); });
   $("tpl-csv").addEventListener("click", function () {
-    var head = ["topic_slug", "topic_name_en", "topic_name_az"].concat(TERM_FIELDS), topic = SAMPLE.topics[0];
+    var head = ["topic"].concat(TERM_FIELDS);
     var lines = [head.join(",")].concat(SAMPLE.terms.map(function (t) {
-      return [topic.slug, topic.name_en, topic.name_az].concat(TERM_FIELDS.map(function (f) { return t[f]; })).map(csvCell).join(",");
+      return [t.topic].concat(TERM_FIELDS.map(function (f) { return t[f]; })).map(csvCell).join(",");
     }));
     SS.download("syntaxsec-terms-template.csv", "﻿" + lines.join("\r\n"), "text/csv;charset=utf-8");
   });
@@ -473,8 +479,10 @@
   $("starter-run").addEventListener("click", async function () {
     var btn = $("starter-run"); btn.disabled = true;
     try {
-      var files = await Promise.all([fetch("data/glossary.json").then(function (r) { return r.json(); }), fetch("data/articles.json").then(function (r) { return r.json(); })]);
-      var done = await runImport(plan({ topics: files[0].topics || [], terms: files[0].terms || [] }));
+      var files = await Promise.all([fetch("data/glossary.json").then(function (r) { return r.json(); }), fetch("data/articles.json").then(function (r) { return r.json(); }),
+        fetch("data/topics.json").then(function (r) { return r.json(); })]);
+      /* data/topics.json is the master topic list; it creates all main topics at once. */
+      var done = await runImport(plan({ topics: files[2].topics || files[0].topics || [], terms: files[0].terms || [] }));
       if (!done) return;
       var have = {}; data.blogs.forEach(function (b) { have[b.title_en] = true; });
       var posts = files[1].filter(function (p) { return !have[p.title_en]; }).map(function (p) {

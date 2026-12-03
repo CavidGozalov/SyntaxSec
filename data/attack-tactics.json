@@ -1,19 +1,7 @@
 {
-    "topics":  [
-                   {
-                       "slug":  "mitre-tactics",
-                       "icon":  "ðŸ§­",
-                       "track":  null,
-                       "sort_order":  10,
-                       "name_en":  "ATT\u0026CK Tactics",
-                       "name_az":  "",
-                       "description_en":  "The adversary goals (the \"why\") in the MITRE ATT\u0026CK framework, such as Initial Access or Persistence.",
-                       "description_az":  "MITRE ATT\u0026CK Ã§É™rÃ§ivÉ™sindÉ™ tÉ™cavÃ¼zkarÄ±n mÉ™qsÉ™dlÉ™ri (â€œniyÉ™â€), mÉ™sÉ™lÉ™n Ä°lkin GiriÅŸ vÉ™ ya DavamlÄ±lÄ±q."
-                   }
-               ],
     "terms":  [
                   {
-                      "topic":  "mitre-tactics",
+                      "topic":  "frameworks",
                       "slug":  "attack-ta0006",
                       "term_en":  "Credential Access",
                       "term_az":  "",
@@ -25,7 +13,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-tactics",
+                      "topic":  "frameworks",
                       "slug":  "attack-ta0112",
                       "term_en":  "Defense Impairment",
                       "term_az":  "",
@@ -37,7 +25,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-tactics",
+                      "topic":  "frameworks",
                       "slug":  "attack-ta0002",
                       "term_en":  "Execution",
                       "term_az":  "",
@@ -49,7 +37,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-tactics",
+                      "topic":  "frameworks",
                       "slug":  "attack-ta0040",
                       "term_en":  "Impact",
                       "term_az":  "",
@@ -61,7 +49,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-tactics",
+                      "topic":  "frameworks",
                       "slug":  "attack-ta0003",
                       "term_en":  "Persistence",
                       "term_az":  "",
@@ -73,7 +61,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-tactics",
+                      "topic":  "frameworks",
                       "slug":  "attack-ta0004",
                       "term_en":  "Privilege Escalation",
                       "term_az":  "",
@@ -85,7 +73,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-tactics",
+                      "topic":  "frameworks",
                       "slug":  "attack-ta0008",
                       "term_en":  "Lateral Movement",
                       "term_az":  "",
@@ -97,7 +85,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-tactics",
+                      "topic":  "frameworks",
                       "slug":  "attack-ta0005",
                       "term_en":  "Stealth",
                       "term_az":  "",
@@ -109,7 +97,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-tactics",
+                      "topic":  "frameworks",
                       "slug":  "attack-ta0010",
                       "term_en":  "Exfiltration",
                       "term_az":  "",
@@ -121,7 +109,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-tactics",
+                      "topic":  "frameworks",
                       "slug":  "attack-ta0007",
                       "term_en":  "Discovery",
                       "term_az":  "",
@@ -133,7 +121,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-tactics",
+                      "topic":  "frameworks",
                       "slug":  "attack-ta0009",
                       "term_en":  "Collection",
                       "term_az":  "",
@@ -145,7 +133,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-tactics",
+                      "topic":  "frameworks",
                       "slug":  "attack-ta0042",
                       "term_en":  "Resource Development",
                       "term_az":  "",
@@ -157,7 +145,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-tactics",
+                      "topic":  "frameworks",
                       "slug":  "attack-ta0043",
                       "term_en":  "Reconnaissance",
                       "term_az":  "",
@@ -169,7 +157,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-tactics",
+                      "topic":  "frameworks",
                       "slug":  "attack-ta0011",
                       "term_en":  "Command and Control",
                       "term_az":  "",
@@ -181,7 +169,7 @@
                       "example_az":  ""
                   },
                   {
-                      "topic":  "mitre-tactics",
+                      "topic":  "frameworks",
                       "slug":  "attack-ta0001",
                       "term_en":  "Initial Access",
                       "term_az":  "",
