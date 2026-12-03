@@ -1,0 +1,196 @@
+{
+    "topics":  [
+                   {
+                       "slug":  "mitre-tactics",
+                       "icon":  "ðŸ§­",
+                       "track":  null,
+                       "sort_order":  10,
+                       "name_en":  "ATT\u0026CK Tactics",
+                       "name_az":  "",
+                       "description_en":  "The adversary goals (the \"why\") in the MITRE ATT\u0026CK framework, such as Initial Access or Persistence.",
+                       "description_az":  "MITRE ATT\u0026CK Ã§É™rÃ§ivÉ™sindÉ™ tÉ™cavÃ¼zkarÄ±n mÉ™qsÉ™dlÉ™ri (â€œniyÉ™â€), mÉ™sÉ™lÉ™n Ä°lkin GiriÅŸ vÉ™ ya DavamlÄ±lÄ±q."
+                   }
+               ],
+    "terms":  [
+                  {
+                      "topic":  "mitre-tactics",
+                      "slug":  "attack-ta0006",
+                      "term_en":  "Credential Access (TA0006)",
+                      "term_az":  "",
+                      "summary_en":  "The adversary is trying to steal account names and passwords.",
+                      "summary_az":  "",
+                      "content_en":  "The adversary is trying to steal account names and passwords.\n\nCredential Access consists of techniques for stealing credentials like account names and passwords. Techniques used to get credentials include keylogging or credential dumping. Using legitimate credentials can give adversaries access to systems, make them harder to detect, and provide the opportunity to create more accounts to help achieve their goals.\n\nSource: [MITRE ATT\u0026CK TA0006](https://attack.mitre.org/tactics/TA0006/)",
+                      "content_az":  "",
+                      "example_en":  "",
+                      "example_az":  ""
+                  },
+                  {
+                      "topic":  "mitre-tactics",
+                      "slug":  "attack-ta0112",
+                      "term_en":  "Defense Impairment (TA0112)",
+                      "term_az":  "",
+                      "summary_en":  "The adversary is trying to break security mechanisms, pipelines, and tooling so defenders can’t see or trust what’s happening.",
+                      "summary_az":  "",
+                      "content_en":  "The adversary is trying to break security mechanisms, pipelines, and tooling so defenders can’t see or trust what’s happening.\n\nDefense Impairment consists of techniques that degrade, disable, or undermine the effectiveness and trustworthiness of security controls and monitoring mechanisms. These techniques are characterized by direct interference with defensive systems. The goal is to reduce defenders’ ability to detect, interpret, or respond to adversary activity.\n\nSource: [MITRE ATT\u0026CK TA0112](https://attack.mitre.org/tactics/TA0112/)",
+                      "content_az":  "",
+                      "example_en":  "",
+                      "example_az":  ""
+                  },
+                  {
+                      "topic":  "mitre-tactics",
+                      "slug":  "attack-ta0002",
+                      "term_en":  "Execution (TA0002)",
+                      "term_az":  "",
+                      "summary_en":  "The adversary is trying to run malicious code or instructions on a system.",
+                      "summary_az":  "",
+                      "content_en":  "The adversary is trying to run malicious code or instructions on a system.\n\nExecution consists of techniques that result in adversary-controlled code running on a local or remote system. Techniques that run malicious code are often paired with techniques from all other tactics to achieve broader goals, like exploring a network or stealing data. For example, an adversary might use a remote access tool to run a PowerShell script that does Remote System Discovery.\n\nSource: [MITRE ATT\u0026CK TA0002](https://attack.mitre.org/tactics/TA0002/)",
+                      "content_az":  "",
+                      "example_en":  "",
+                      "example_az":  ""
+                  },
+                  {
+                      "topic":  "mitre-tactics",
+                      "slug":  "attack-ta0040",
+                      "term_en":  "Impact (TA0040)",
+                      "term_az":  "",
+                      "summary_en":  "The adversary is trying to manipulate, interrupt, or destroy your systems and data.",
+                      "summary_az":  "",
+                      "content_en":  "The adversary is trying to manipulate, interrupt, or destroy your systems and data.\n \nImpact consists of techniques that adversaries use to disrupt availability or compromise integrity by manipulating business and operational processes. Techniques used for impact can include destroying or tampering with data. In some cases, business processes can look fine, but may have been altered to benefit the adversaries’ goals. These techniques might be used by adversaries to follow through on their end goal or to provide cover for a confidentiality breach.\n\nSource: [MITRE ATT\u0026CK TA0040](https://attack.mitre.org/tactics/TA0040/)",
+                      "content_az":  "",
+                      "example_en":  "",
+                      "example_az":  ""
+                  },
+                  {
+                      "topic":  "mitre-tactics",
+                      "slug":  "attack-ta0003",
+                      "term_en":  "Persistence (TA0003)",
+                      "term_az":  "",
+                      "summary_en":  "The adversary is trying to maintain their foothold.",
+                      "summary_az":  "",
+                      "content_en":  "The adversary is trying to maintain their foothold.\n\nPersistence consists of techniques that adversaries use to keep access to systems across restarts, changed credentials, and other interruptions that could cut off their access. Techniques used for persistence include any access, action, or configuration changes that let them maintain their foothold on systems, such as replacing or hijacking legitimate code or adding startup code.\n\nSource: [MITRE ATT\u0026CK TA0003](https://attack.mitre.org/tactics/TA0003/)",
+                      "content_az":  "",
+                      "example_en":  "",
+                      "example_az":  ""
+                  },
+                  {
+                      "topic":  "mitre-tactics",
+                      "slug":  "attack-ta0004",
+                      "term_en":  "Privilege Escalation (TA0004)",
+                      "term_az":  "",
+                      "summary_en":  "The adversary is trying to gain higher-level permissions.",
+                      "summary_az":  "",
+                      "content_en":  "The adversary is trying to gain higher-level permissions.\n\nPrivilege Escalation consists of techniques that adversaries use to gain higher-level permissions on a system or network. Adversaries can often enter and explore a network with unprivileged access but require elevated permissions to follow through on their objectives. Common approaches are to take advantage of system weaknesses, misconfigurations, and vulnerabilities. Examples of elevated access include: \n\n* SYSTEM/root level\n* local administrator\n* user account with admin-like access \n* user accounts with access to specific system or perform specific function\n\nThese techniques often overlap with Persistence techniques, as OS features that let an adversary persist can execute in an elevated context.\n\nSource: [MITRE ATT\u0026CK TA0004](https://attack.mitre.org/tactics/TA0004/)",
+                      "content_az":  "",
+                      "example_en":  "",
+                      "example_az":  ""
+                  },
+                  {
+                      "topic":  "mitre-tactics",
+                      "slug":  "attack-ta0008",
+                      "term_en":  "Lateral Movement (TA0008)",
+                      "term_az":  "",
+                      "summary_en":  "The adversary is trying to move through your environment.",
+                      "summary_az":  "",
+                      "content_en":  "The adversary is trying to move through your environment.\n\nLateral Movement consists of techniques that adversaries use to enter and control remote systems on a network. Following through on their primary objective often requires exploring the network to find their target, then pivoting through multiple systems and accounts to gain access to it. Adversaries might install their own remote access tools to accomplish Lateral Movement or use legitimate credentials with native network and operating system tools, which may be stealthier.\n\nSource: [MITRE ATT\u0026CK TA0008](https://attack.mitre.org/tactics/TA0008/)",
+                      "content_az":  "",
+                      "example_en":  "",
+                      "example_az":  ""
+                  },
+                  {
+                      "topic":  "mitre-tactics",
+                      "slug":  "attack-ta0005",
+                      "term_en":  "Stealth (TA0005)",
+                      "term_az":  "",
+                      "summary_en":  "The adversary is trying to hide and conceal their actions, appearing as normal behavior.",
+                      "summary_az":  "",
+                      "content_en":  "The adversary is trying to hide and conceal their actions, appearing as normal behavior.\n\nStealth consists of techniques that reduce the likelihood of detection by blending in with legitimate activity or minimizing observable signals. These techniques are characterized by concealment behaviors, such as avoiding, obfuscating, or mimicking normal operations, without modifying security controls or compromising collection and monitoring feeds. The goal is to remain indistinguishable from benign activity while leaving defensive systems intact.\n\nSource: [MITRE ATT\u0026CK TA0005](https://attack.mitre.org/tactics/TA0005/)",
+                      "content_az":  "",
+                      "example_en":  "",
+                      "example_az":  ""
+                  },
+                  {
+                      "topic":  "mitre-tactics",
+                      "slug":  "attack-ta0010",
+                      "term_en":  "Exfiltration (TA0010)",
+                      "term_az":  "",
+                      "summary_en":  "The adversary is trying to steal data.",
+                      "summary_az":  "",
+                      "content_en":  "The adversary is trying to steal data.\n\nExfiltration consists of techniques that adversaries may use to steal data from your network. Once they’ve collected data, adversaries often package it to avoid detection while removing it. This can include compression and encryption. Techniques for getting data out of a target network typically include transferring it over their command and control channel or an alternate channel and may also include putting size limits on the transmission.\n\nSource: [MITRE ATT\u0026CK TA0010](https://attack.mitre.org/tactics/TA0010/)",
+                      "content_az":  "",
+                      "example_en":  "",
+                      "example_az":  ""
+                  },
+                  {
+                      "topic":  "mitre-tactics",
+                      "slug":  "attack-ta0007",
+                      "term_en":  "Discovery (TA0007)",
+                      "term_az":  "",
+                      "summary_en":  "The adversary is trying to figure out your environment.",
+                      "summary_az":  "",
+                      "content_en":  "The adversary is trying to figure out your environment.\n\nDiscovery consists of techniques an adversary may use to gain knowledge about the system and internal network. These techniques help adversaries observe the environment and orient themselves before deciding how to act. They also allow adversaries to explore what they can control and what’s around their entry point in order to discover how it could benefit their current objective. Native operating system tools are often used toward this post-compromise information-gathering objective.\n\nSource: [MITRE ATT\u0026CK TA0007](https://attack.mitre.org/tactics/TA0007/)",
+                      "content_az":  "",
+                      "example_en":  "",
+                      "example_az":  ""
+                  },
+                  {
+                      "topic":  "mitre-tactics",
+                      "slug":  "attack-ta0009",
+                      "term_en":  "Collection (TA0009)",
+                      "term_az":  "",
+                      "summary_en":  "The adversary is trying to gather data of interest to their goal.",
+                      "summary_az":  "",
+                      "content_en":  "The adversary is trying to gather data of interest to their goal.\n\nCollection consists of techniques adversaries may use to gather information and the sources information is collected from that are relevant to following through on the adversary\u0027s objectives. Frequently, the next goal after collecting data is to either steal (exfiltrate) the data or to use the data to gain more information about the target environment. Common target sources include various drive types, browsers, audio, video, and email. Common collection methods include capturing screenshots and keyboard input.\n\nSource: [MITRE ATT\u0026CK TA0009](https://attack.mitre.org/tactics/TA0009/)",
+                      "content_az":  "",
+                      "example_en":  "",
+                      "example_az":  ""
+                  },
+                  {
+                      "topic":  "mitre-tactics",
+                      "slug":  "attack-ta0042",
+                      "term_en":  "Resource Development (TA0042)",
+                      "term_az":  "",
+                      "summary_en":  "The adversary is trying to establish resources they can use to support operations.",
+                      "summary_az":  "",
+                      "content_en":  "The adversary is trying to establish resources they can use to support operations.\n\nResource Development consists of techniques that involve adversaries creating, purchasing, or compromising/stealing resources that can be used to support targeting. Such resources include infrastructure, accounts, or capabilities. These resources can be leveraged by the adversary to aid in other phases of the adversary lifecycle, such as using purchased domains to support Command and Control, email accounts for phishing as a part of Initial Access, or stealing code signing certificates to help with Defense Evasion.\n\nSource: [MITRE ATT\u0026CK TA0042](https://attack.mitre.org/tactics/TA0042/)",
+                      "content_az":  "",
+                      "example_en":  "",
+                      "example_az":  ""
+                  },
+                  {
+                      "topic":  "mitre-tactics",
+                      "slug":  "attack-ta0043",
+                      "term_en":  "Reconnaissance (TA0043)",
+                      "term_az":  "",
+                      "summary_en":  "The adversary is trying to gather information they can use to plan future operations.",
+                      "summary_az":  "",
+                      "content_en":  "The adversary is trying to gather information they can use to plan future operations.\n\nReconnaissance consists of techniques that involve adversaries actively or passively gathering information that can be used to support targeting. Such information may include details of the victim organization, infrastructure, or staff/personnel. This information can be leveraged by the adversary to aid in other phases of the adversary lifecycle, such as using gathered information to plan and execute Initial Access, to scope and prioritize post-compromise objectives, or to drive and lead further Reconnaissance efforts.\n\nSource: [MITRE ATT\u0026CK TA0043](https://attack.mitre.org/tactics/TA0043/)",
+                      "content_az":  "",
+                      "example_en":  "",
+                      "example_az":  ""
+                  },
+                  {
+                      "topic":  "mitre-tactics",
+                      "slug":  "attack-ta0011",
+                      "term_en":  "Command and Control (TA0011)",
+                      "term_az":  "",
+                      "summary_en":  "The adversary is trying to communicate with compromised systems to control them.",
+                      "summary_az":  "",
+                      "content_en":  "The adversary is trying to communicate with compromised systems to control them.\n\nCommand and Control consists of techniques that adversaries may use to communicate with systems under their control within a victim network. Adversaries commonly attempt to mimic normal, expected traffic to avoid detection. There are many ways an adversary can establish command and control with various levels of stealth depending on the victim’s network structure and defenses.\n\nSource: [MITRE ATT\u0026CK TA0011](https://attack.mitre.org/tactics/TA0011/)",
+                      "content_az":  "",
+                      "example_en":  "",
+                      "example_az":  ""
+                  },
+                  {
+                      "topic":  "mitre-tactics",
+                      "slug":  "attack-ta0001",
+                      "term_en":  "Initial Access (TA0001)",
+                      "term_az":  "",
+                      "summary_en":  "The adversary is trying to get into your network.",
+                      "summary_az":  "",
+                      "content_en":  "The adversary is trying to get into your network.\n\nInitial Access consists of techniques that use various entry vectors to gain their initial foothold within a network. Techniques used to gain a foothold include targeted spearphishing and exploiting weaknesses on public-facing web servers. Footholds gained through initial access may allow for continued access, like valid accounts and use of external remote services, or may be limited-use due to changing passwords.\n\nSource: [MITRE ATT\u0026CK TA0001](https://attack.mitre.org/tactics/TA0001/)",
+                      "content_az":  "",
+                      "example_en":  "",
+                      "example_az":  ""
+                  }
+              ]
+}

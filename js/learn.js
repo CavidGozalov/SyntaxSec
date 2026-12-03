@@ -106,7 +106,21 @@
       : '<div class="empty"><span class="emoji">🔍</span>' + SS.esc(SS.t("learn.noResults", { q: state.q.trim() })) + "</div>";
   }
 
-  function render() { renderTopics(); renderResults(); document.getElementById("offline-note").hidden = !SS.db.offline; }
+  /* Put a topic's explanation card directly under the row of the selected chip,
+     so it opens next to the term you clicked instead of after hundreds of chips. */
+  function placeExplain(box) {
+    var chips = SS.$(".chips", box), slot = SS.$(".explain-slot", box);
+    if (!chips || !slot) return;
+    chips.after(slot); /* take it out of the chip flow before measuring rows */
+    var chip = SS.$('[data-term-chip][aria-pressed="true"]', box);
+    if (!chip) return;
+    var top = chip.offsetTop, last = chip, next = chip.nextElementSibling;
+    while (next && next.offsetTop === top) { last = next; next = next.nextElementSibling; }
+    last.after(slot);
+  }
+  function placeAll() { SS.$$(".topic", elTopics).forEach(placeExplain); }
+
+  function render() { renderTopics(); renderResults(); placeAll(); document.getElementById("offline-note").hidden = !SS.db.offline; }
 
   /* --- interactions --- */
   elTopics.addEventListener("click", function (e) {
@@ -125,8 +139,18 @@
       state.active[topicId] = same ? null : termId;
       SS.$$("[data-term-chip]", topicBox).forEach(function (c) { c.setAttribute("aria-pressed", String(!same && c === chip)); });
       var term = state.terms.find(function (t) { return t.id === termId; });
-      SS.$(".explain-slot", topicBox).innerHTML = same ? '<p class="dim small" style="margin:14px 0 0">' + SS.esc(SS.t("learn.pick")) + "</p>" : explainHtml(term, false);
+      var slot = SS.$(".explain-slot", topicBox);
+      slot.innerHTML = same ? '<p class="dim small" style="margin:14px 0 0">' + SS.esc(SS.t("learn.pick")) + "</p>" : explainHtml(term, false);
+      placeExplain(topicBox);
+      if (!same) slot.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
+  });
+
+  /* Chip rows change when the window width changes, so re-place the open cards. */
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(placeAll, 150);
   });
 
   async function onAction(e) {
