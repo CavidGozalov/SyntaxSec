@@ -351,6 +351,7 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(
 .topic-inner { padding: 4px 18px 20px; border-top: 1px dashed var(--line); margin-top: 0; padding-top: 16px; }
 .explain { margin-top: 14px; padding: 18px; border-radius: var(--radius); background: var(--bg-tint); border: 1px solid var(--line); border-left: 4px solid var(--primary); animation: rise .3s var(--ease); }
 .explain h4 { font-size: 1.1rem; margin-bottom: 6px; }
+.card, .explain, .prose { min-width: 0; overflow-wrap: anywhere; }
 .chips > .explain-slot { flex-basis: 100%; width: 100%; }
 .chips > .explain-slot .explain { margin: 6px 0; }
 .explain .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }

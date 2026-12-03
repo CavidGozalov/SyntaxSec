@@ -29,7 +29,7 @@
       return;
     }
     var t = state.term, topic = state.topic, p = state.progress.get(t.id) || {};
-    var name = SS.L(t, "term"), content = SS.L(t, "content"), example = SS.L(t, "example"), summary = SS.L(t, "summary");
+    var name = SS.L(t, "term"), content = SS.L(t, "content"), example = SS.L(t, "example"), summary = SS.plain(SS.L(t, "summary"));
     document.title = name + " | SyntaxSec";
     root.innerHTML =
       '<p class="crumbs no-print"><a href="modules.html">' + SS.esc(SS.t("nav.learn")) + "</a>" +
@@ -51,7 +51,7 @@
     document.getElementById("related").innerHTML = state.related.map(function (r) {
       var done = (state.progress.get(r.id) || {}).mastered;
       return '<a class="card" href="term-detail.html?id=' + encodeURIComponent(r.id) + '"><h3>' + SS.esc(SS.L(r, "term")) + (done ? ' <span class="badge mint">✓</span>' : "") +
-        '</h3><p class="dim small">' + SS.esc(SS.L(r, "summary")) + '</p><span class="go">' + SS.esc(SS.t("common.moreInfo")) + "</span></a>";
+        '</h3><p class="dim small">' + SS.esc(SS.plain(SS.L(r, "summary"))) + '</p><span class="go">' + SS.esc(SS.t("common.moreInfo")) + "</span></a>";
     }).join("");
   }
 

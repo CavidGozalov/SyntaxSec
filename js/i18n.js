@@ -44,6 +44,15 @@
     return other === undefined || other === null ? "" : other;
   };
 
+  /* Light Markdown to plain text for short previews: "[name](url)" → "name",
+     and **bold** / `code` lose their marks. */
+  SS.plain = function (text) {
+    return String(text || "")
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/`([^`]+)`/g, "$1");
+  };
+
   SS.applyI18n = function (root) {
     root = root || document;
     root.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = SS.t(el.getAttribute("data-i18n")); });

@@ -35,7 +35,7 @@
   /* The concise explanation card (used under a topic and in search results). */
   function explainHtml(term, withTopic) {
     var p = prog(term.id), topic = topicOf(term);
-    var summary = SS.L(term, "summary");
+    var summary = SS.plain(SS.L(term, "summary"));
     return '<div class="explain" data-term="' + SS.esc(term.id) + '">' +
       (withTopic && topic ? '<span class="badge plain" style="margin-bottom:8px">' + SS.esc((topic.icon || "📘") + " " + SS.L(topic, "name")) + "</span>" : "") +
       "<h4>" + SS.esc(SS.L(term, "term")) + "</h4>" +

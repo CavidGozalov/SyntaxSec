@@ -98,7 +98,7 @@
       var sorted = state.terms.slice().sort(function (a, b) { return String(a.slug).localeCompare(String(b.slug)); });
       var term = sorted[day % sorted.length];
       title.textContent = SS.L(term, "term");
-      summary.textContent = SS.L(term, "summary");
+      summary.textContent = SS.plain(SS.L(term, "summary"));
       link.href = "term-detail.html?id=" + encodeURIComponent(term.id);
       link.hidden = false;
     } else {
