@@ -28,6 +28,8 @@
       "pw.k.hibpErr": "Have I Been Pwned could not be reached", "pw.k.hibpOff": "Have I Been Pwned check is switched off",
       "pw.k.score": "Resists offline guessing (zxcvbn score 3 or higher)",
       "pw.p.dict": "Dictionary word", "pw.p.dictD": "“{t}” appears in common word and password lists.",
+      "pw.k.dictPhrase": "Words form a long passphrase, not a single guessable word",
+      "pw.p.phrase": "Passphrase", "pw.p.phraseD": "{n} separate words. Ordinary words are fine here: an attacker has to guess every one of them, and together they hold up well.",
       "pw.p.name": "Name", "pw.p.nameD": "“{t}” is a common first name or surname.",
       "pw.p.leet": "Leetspeak substitution", "pw.p.leetD": "“{t}” is a known word with letters swapped for symbols. Cracking tools try these swaps automatically.",
       "pw.p.reversed": "Reversed word", "pw.p.reversedD": "“{t}” is a common word written backwards.",
@@ -79,6 +81,8 @@
       "pw.k.hibpErr": "Have I Been Pwned ilə əlaqə qurulmadı", "pw.k.hibpOff": "Have I Been Pwned yoxlaması söndürülüb",
       "pw.k.score": "Oflayn təxminlərə davamlıdır (zxcvbn balı 3 və ya daha yüksək)",
       "pw.p.dict": "Lüğət sözü", "pw.p.dictD": "“{t}” geniş yayılmış söz və parol siyahılarında var.",
+      "pw.k.dictPhrase": "Sözlər tək, asan təxmin edilən söz deyil, uzun parol ifadəsi təşkil edir",
+      "pw.p.phrase": "Parol ifadəsi", "pw.p.phraseD": "{n} ayrı söz. Burada adi sözlər problem deyil: hücumçu onların hər birini təxmin etməlidir və birlikdə güclü olurlar.",
       "pw.p.name": "Ad", "pw.p.nameD": "“{t}” geniş yayılmış ad və ya soyaddır.",
       "pw.p.leet": "Litspik əvəzləməsi", "pw.p.leetD": "“{t}” hərfləri simvollarla əvəz edilmiş məlum sözdür. Sındırma alətləri bu əvəzləmələri avtomatik yoxlayır.",
       "pw.p.reversed": "Tərsinə yazılmış söz", "pw.p.reversedD": "“{t}” tərsinə yazılmış geniş yayılmış sözdür.",
@@ -205,7 +209,14 @@
       times = [guesses / (100 / 3600), guesses / 10, guesses / 1e4, guesses / 1e10];
       score = guesses < 1e3 ? 0 : guesses < 1e6 ? 1 : guesses < 1e8 ? 2 : guesses < 1e10 ? 3 : 4;
     }
+    /* A passphrase (4+ separate words that together resist guessing) is meant to be made of
+       ordinary words, so its words are not reported as weaknesses. */
+    var words = s.replace(/([a-zəöğşçüı])([A-ZƏÖĞŞÇÜİ])/g, "$1 $2").split(/[^A-Za-zƏəÖöĞğŞşÇçÜüİı]+/)
+      .filter(function (w) { return w.length >= 3; });
+    var passphrase = words.length >= 4 && score >= 3 && !localHit;
+    if (passphrase) found = found.filter(function (f) { return ["dict", "name", "reversed", "contains"].indexOf(f.type) === -1; });
     return {
+      passphrase: passphrase, words: words.length,
       len: len, shannon: shannon(s), pool: pool, guesses: guesses, times: times, score: score, zx: !!zx, patterns: found, local: !!localHit,
       upper: /[A-ZƏÖĞŞÇÜİ]/.test(s), lower: /[a-zəöğşçüı]/.test(s), digit: /\d/.test(s), symbol: /[^A-Za-z0-9ƏəÖöĞğŞşÇçÜüİı]/.test(s),
       dict: has("dict") || has("name") || has("reversed") || has("contains"), leet: has("leet"), walk: has("walk") || has("seq"), repeat: has("repeat"), date: has("date")
@@ -300,13 +311,15 @@
         if (hState === "pwned") return '<li class="bad">' + SS.esc(SS.t("pw.k.hibpBad", { n: hibp.count.toLocaleString(SS.locale()) })) + "</li>";
         return '<li class="ok">' + SS.esc(SS.t("pw.k.hibp")) + "</li>";
       }
-      return '<li class="' + (state[l[0]] ? "ok" : "bad") + '">' + SS.esc(SS.t(l[1])) + "</li>";
+      var key = l[0] === "dict" && a.passphrase ? "pw.k.dictPhrase" : l[1];
+      return '<li class="' + (state[l[0]] ? "ok" : "bad") + '">' + SS.esc(SS.t(key)) + "</li>";
     }).join("");
 
     var typeKey = { dict: "dict", name: "name", leet: "leet", reversed: "reversed", walk: "walk", seq: "seq", repeat: "repeat", date: "date", local: "local", contains: "contains" };
-    patterns.innerHTML = (a.patterns.length ? a.patterns.map(function (p, i) {
+    patterns.innerHTML = (a.passphrase ? '<li class="ok"><b>' + SS.esc(SS.t("pw.p.phrase")) + "</b><span>" + SS.esc(SS.t("pw.p.phraseD", { n: a.words })) + "</span></li>" : "") +
+      (a.patterns.length ? a.patterns.map(function (p, i) {
       return '<li class="' + (p.type === "local" || p.type === "leet" ? "bad" : "warn") + '" style="animation-delay:' + i * 40 + 'ms"><b>' + SS.esc(SS.t("pw.p." + typeKey[p.type])) + "</b><span>" + SS.esc(SS.t("pw.p." + typeKey[p.type] + "D", { t: p.token })) + "</span></li>";
-    }).join("") : '<li class="ok">' + SS.esc(SS.t("pw.noPatterns")) + "</li>") +
+    }).join("") : a.passphrase ? "" : '<li class="ok">' + SS.esc(SS.t("pw.noPatterns")) + "</li>") +
       (a.zx ? "" : '<li class="warn">' + SS.esc(SS.t("pw.noZx")) + "</li>");
 
     var tips = [];

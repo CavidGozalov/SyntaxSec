@@ -15,7 +15,7 @@
                   {
                       "topic":  "mitre-tactics",
                       "slug":  "attack-ta0006",
-                      "term_en":  "Credential Access (TA0006)",
+                      "term_en":  "Credential Access",
                       "term_az":  "",
                       "summary_en":  "The adversary is trying to steal account names and passwords.",
                       "summary_az":  "",
@@ -27,7 +27,7 @@
                   {
                       "topic":  "mitre-tactics",
                       "slug":  "attack-ta0112",
-                      "term_en":  "Defense Impairment (TA0112)",
+                      "term_en":  "Defense Impairment",
                       "term_az":  "",
                       "summary_en":  "The adversary is trying to break security mechanisms, pipelines, and tooling so defenders can’t see or trust what’s happening.",
                       "summary_az":  "",
@@ -39,7 +39,7 @@
                   {
                       "topic":  "mitre-tactics",
                       "slug":  "attack-ta0002",
-                      "term_en":  "Execution (TA0002)",
+                      "term_en":  "Execution",
                       "term_az":  "",
                       "summary_en":  "The adversary is trying to run malicious code or instructions on a system.",
                       "summary_az":  "",
@@ -51,7 +51,7 @@
                   {
                       "topic":  "mitre-tactics",
                       "slug":  "attack-ta0040",
-                      "term_en":  "Impact (TA0040)",
+                      "term_en":  "Impact",
                       "term_az":  "",
                       "summary_en":  "The adversary is trying to manipulate, interrupt, or destroy your systems and data.",
                       "summary_az":  "",
@@ -63,7 +63,7 @@
                   {
                       "topic":  "mitre-tactics",
                       "slug":  "attack-ta0003",
-                      "term_en":  "Persistence (TA0003)",
+                      "term_en":  "Persistence",
                       "term_az":  "",
                       "summary_en":  "The adversary is trying to maintain their foothold.",
                       "summary_az":  "",
@@ -75,7 +75,7 @@
                   {
                       "topic":  "mitre-tactics",
                       "slug":  "attack-ta0004",
-                      "term_en":  "Privilege Escalation (TA0004)",
+                      "term_en":  "Privilege Escalation",
                       "term_az":  "",
                       "summary_en":  "The adversary is trying to gain higher-level permissions.",
                       "summary_az":  "",
@@ -87,7 +87,7 @@
                   {
                       "topic":  "mitre-tactics",
                       "slug":  "attack-ta0008",
-                      "term_en":  "Lateral Movement (TA0008)",
+                      "term_en":  "Lateral Movement",
                       "term_az":  "",
                       "summary_en":  "The adversary is trying to move through your environment.",
                       "summary_az":  "",
@@ -99,7 +99,7 @@
                   {
                       "topic":  "mitre-tactics",
                       "slug":  "attack-ta0005",
-                      "term_en":  "Stealth (TA0005)",
+                      "term_en":  "Stealth",
                       "term_az":  "",
                       "summary_en":  "The adversary is trying to hide and conceal their actions, appearing as normal behavior.",
                       "summary_az":  "",
@@ -111,7 +111,7 @@
                   {
                       "topic":  "mitre-tactics",
                       "slug":  "attack-ta0010",
-                      "term_en":  "Exfiltration (TA0010)",
+                      "term_en":  "Exfiltration",
                       "term_az":  "",
                       "summary_en":  "The adversary is trying to steal data.",
                       "summary_az":  "",
@@ -123,7 +123,7 @@
                   {
                       "topic":  "mitre-tactics",
                       "slug":  "attack-ta0007",
-                      "term_en":  "Discovery (TA0007)",
+                      "term_en":  "Discovery",
                       "term_az":  "",
                       "summary_en":  "The adversary is trying to figure out your environment.",
                       "summary_az":  "",
@@ -135,7 +135,7 @@
                   {
                       "topic":  "mitre-tactics",
                       "slug":  "attack-ta0009",
-                      "term_en":  "Collection (TA0009)",
+                      "term_en":  "Collection",
                       "term_az":  "",
                       "summary_en":  "The adversary is trying to gather data of interest to their goal.",
                       "summary_az":  "",
@@ -147,7 +147,7 @@
                   {
                       "topic":  "mitre-tactics",
                       "slug":  "attack-ta0042",
-                      "term_en":  "Resource Development (TA0042)",
+                      "term_en":  "Resource Development",
                       "term_az":  "",
                       "summary_en":  "The adversary is trying to establish resources they can use to support operations.",
                       "summary_az":  "",
@@ -159,7 +159,7 @@
                   {
                       "topic":  "mitre-tactics",
                       "slug":  "attack-ta0043",
-                      "term_en":  "Reconnaissance (TA0043)",
+                      "term_en":  "Reconnaissance",
                       "term_az":  "",
                       "summary_en":  "The adversary is trying to gather information they can use to plan future operations.",
                       "summary_az":  "",
@@ -171,7 +171,7 @@
                   {
                       "topic":  "mitre-tactics",
                       "slug":  "attack-ta0011",
-                      "term_en":  "Command and Control (TA0011)",
+                      "term_en":  "Command and Control",
                       "term_az":  "",
                       "summary_en":  "The adversary is trying to communicate with compromised systems to control them.",
                       "summary_az":  "",
@@ -183,7 +183,7 @@
                   {
                       "topic":  "mitre-tactics",
                       "slug":  "attack-ta0001",
-                      "term_en":  "Initial Access (TA0001)",
+                      "term_en":  "Initial Access",
                       "term_az":  "",
                       "summary_en":  "The adversary is trying to get into your network.",
                       "summary_az":  "",

@@ -15,7 +15,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1031",
-                      "term_en":  "Network Intrusion Prevention (M1031)",
+                      "term_en":  "Network Intrusion Prevention",
                       "term_az":  "",
                       "summary_en":  "Use intrusion detection signatures to block traffic at network boundaries.",
                       "summary_az":  "",
@@ -27,7 +27,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1016",
-                      "term_en":  "Vulnerability Scanning (M1016)",
+                      "term_en":  "Vulnerability Scanning",
                       "term_az":  "",
                       "summary_en":  "Vulnerability scanning involves the automated or manual assessment of systems, applications, and networks to identify misconfigurations, unpatched software, or other security weaknesses.",
                       "summary_az":  "",
@@ -39,7 +39,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1035",
-                      "term_en":  "Limit Access to Resource Over Network (M1035)",
+                      "term_en":  "Limit Access to Resource Over Network",
                       "term_az":  "",
                       "summary_en":  "Restrict access to network resources, such as file shares, remote systems, and services, to only those users, accounts, or systems with a legitimate business requirement.",
                       "summary_az":  "",
@@ -51,7 +51,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1029",
-                      "term_en":  "Remote Data Storage (M1029)",
+                      "term_en":  "Remote Data Storage",
                       "term_az":  "",
                       "summary_en":  "Remote Data Storage focuses on moving critical data, such as security logs and sensitive files, to secure, off-host locations to minimize unauthorized access, tampering, or destruction by adversaries.",
                       "summary_az":  "",
@@ -63,7 +63,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1037",
-                      "term_en":  "Filter Network Traffic (M1037)",
+                      "term_en":  "Filter Network Traffic",
                       "term_az":  "",
                       "summary_en":  "Employ network appliances and endpoint software to filter ingress, egress, and lateral network traffic.",
                       "summary_az":  "",
@@ -75,7 +75,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1021",
-                      "term_en":  "Restrict Web-Based Content (M1021)",
+                      "term_en":  "Restrict Web-Based Content",
                       "term_az":  "",
                       "summary_en":  "Restricting web-based content involves enforcing policies and technologies that limit access to potentially malicious websites, unsafe downloads, and unauthorized browser behaviors.",
                       "summary_az":  "",
@@ -87,7 +87,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1033",
-                      "term_en":  "Limit Software Installation (M1033)",
+                      "term_en":  "Limit Software Installation",
                       "term_az":  "",
                       "summary_en":  "Prevent users or groups from installing unauthorized or unapproved software to reduce the risk of introducing malicious or vulnerable applications.",
                       "summary_az":  "",
@@ -99,7 +99,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1013",
-                      "term_en":  "Application Developer Guidance (M1013)",
+                      "term_en":  "Application Developer Guidance",
                       "term_az":  "",
                       "summary_en":  "Application Developer Guidance focuses on providing developers with the knowledge, tools, and best practices needed to write secure code, reduce vulnerabilities, and implement secure design principles.",
                       "summary_az":  "",
@@ -111,7 +111,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1034",
-                      "term_en":  "Limit Hardware Installation (M1034)",
+                      "term_en":  "Limit Hardware Installation",
                       "term_az":  "",
                       "summary_en":  "Prevent unauthorized users or groups from installing or using hardware, such as external drives, peripheral devices, or unapproved internal hardware components, by enforcing hardware usage policies and technical controls.",
                       "summary_az":  "",
@@ -123,7 +123,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1017",
-                      "term_en":  "User Training (M1017)",
+                      "term_en":  "User Training",
                       "term_az":  "",
                       "summary_en":  "User Training involves educating employees and contractors on recognizing, reporting, and preventing cyber threats that rely on human interaction, such as phishing, social engineering, and other manipulative techniques.",
                       "summary_az":  "",
@@ -135,7 +135,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1052",
-                      "term_en":  "User Account Control (M1052)",
+                      "term_en":  "User Account Control",
                       "term_az":  "",
                       "summary_en":  "User Account Control (UAC) is a security feature in Microsoft Windows that prevents unauthorized changes to the operating system.",
                       "summary_az":  "",
@@ -147,7 +147,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1028",
-                      "term_en":  "Operating System Configuration (M1028)",
+                      "term_en":  "Operating System Configuration",
                       "term_az":  "",
                       "summary_en":  "Operating System Configuration involves adjusting system settings and hardening the default configurations of an operating system (OS) to mitigate adversary exploitation and prevent abuse of system functionality.",
                       "summary_az":  "",
@@ -159,7 +159,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1053",
-                      "term_en":  "Data Backup (M1053)",
+                      "term_en":  "Data Backup",
                       "term_az":  "",
                       "summary_en":  "Data Backup involves taking and securely storing backups of data from end-user systems and critical servers.",
                       "summary_az":  "",
@@ -171,7 +171,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1038",
-                      "term_en":  "Execution Prevention (M1038)",
+                      "term_en":  "Execution Prevention",
                       "term_az":  "",
                       "summary_en":  "Prevent the execution of unauthorized or malicious code on systems by implementing application control, script blocking, and other execution prevention mechanisms.",
                       "summary_az":  "",
@@ -183,7 +183,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1043",
-                      "term_en":  "Credential Access Protection (M1043)",
+                      "term_en":  "Credential Access Protection",
                       "term_az":  "",
                       "summary_en":  "Credential Access Protection focuses on implementing measures to prevent adversaries from obtaining credentials, such as passwords, hashes, tokens, or keys, that could be used for unauthorized access.",
                       "summary_az":  "",
@@ -195,7 +195,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1045",
-                      "term_en":  "Code Signing (M1045)",
+                      "term_en":  "Code Signing",
                       "term_az":  "",
                       "summary_en":  "Code Signing is a security process that ensures the authenticity and integrity of software by digitally signing executables, scripts, and other code artifacts.",
                       "summary_az":  "",
@@ -207,7 +207,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1039",
-                      "term_en":  "Environment Variable Permissions (M1039)",
+                      "term_en":  "Environment Variable Permissions",
                       "term_az":  "",
                       "summary_en":  "Restrict the modification of environment variables to authorized users and processes by enforcing strict permissions and policies.",
                       "summary_az":  "",
@@ -219,7 +219,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1057",
-                      "term_en":  "Data Loss Prevention (M1057)",
+                      "term_en":  "Data Loss Prevention",
                       "term_az":  "",
                       "summary_en":  "Data Loss Prevention (DLP) involves implementing strategies and technologies to identify, categorize, monitor, and control the movement of sensitive data within an organization.",
                       "summary_az":  "",
@@ -231,7 +231,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1025",
-                      "term_en":  "Privileged Process Integrity (M1025)",
+                      "term_en":  "Privileged Process Integrity",
                       "term_az":  "",
                       "summary_en":  "Privileged Process Integrity focuses on defending highly privileged processes (e.g., system services, antivirus, or authentication processes) from tampering, injection, or compromise by adversaries.",
                       "summary_az":  "",
@@ -243,7 +243,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1055",
-                      "term_en":  "Do Not Mitigate (M1055)",
+                      "term_en":  "Do Not Mitigate",
                       "term_az":  "",
                       "summary_en":  "The Do Not Mitigate category highlights scenarios where attempting to mitigate a specific technique may inadvertently increase the organization\u0027s security risk or operational instability.",
                       "summary_az":  "",
@@ -255,7 +255,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1056",
-                      "term_en":  "Pre-compromise (M1056)",
+                      "term_en":  "Pre-compromise",
                       "term_az":  "",
                       "summary_en":  "Pre-compromise mitigations involve proactive measures and defenses implemented to prevent adversaries from successfully identifying and exploiting weaknesses during the Reconnaissance and Resource Development phases of an attack.",
                       "summary_az":  "",
@@ -267,7 +267,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1020",
-                      "term_en":  "SSL/TLS Inspection (M1020)",
+                      "term_en":  "SSL/TLS Inspection",
                       "term_az":  "",
                       "summary_en":  "SSL/TLS inspection involves decrypting encrypted network traffic to examine its content for signs of malicious activity.",
                       "summary_az":  "",
@@ -279,7 +279,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1046",
-                      "term_en":  "Boot Integrity (M1046)",
+                      "term_en":  "Boot Integrity",
                       "term_az":  "",
                       "summary_en":  "Boot Integrity ensures that a system starts securely by verifying the integrity of its boot process, operating system, and associated components.",
                       "summary_az":  "",
@@ -291,7 +291,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1060",
-                      "term_en":  "Out-of-Band Communications Channel (M1060)",
+                      "term_en":  "Out-of-Band Communications Channel",
                       "term_az":  "",
                       "summary_en":  "Establish secure out-of-band communication channels to ensure the continuity of critical communications during security incidents, data integrity attacks, or in-network communication failures.",
                       "summary_az":  "",
@@ -303,7 +303,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1030",
-                      "term_en":  "Network Segmentation (M1030)",
+                      "term_en":  "Network Segmentation",
                       "term_az":  "",
                       "summary_en":  "Network segmentation involves dividing a network into smaller, isolated segments to control and limit the flow of traffic between devices, systems, and applications.",
                       "summary_az":  "",
@@ -315,7 +315,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1019",
-                      "term_en":  "Threat Intelligence Program (M1019)",
+                      "term_en":  "Threat Intelligence Program",
                       "term_az":  "",
                       "summary_en":  "A Threat Intelligence Program enables organizations to proactively identify, analyze, and act on cyber threats by leveraging internal and external data sources.",
                       "summary_az":  "",
@@ -327,7 +327,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1027",
-                      "term_en":  "Password Policies (M1027)",
+                      "term_en":  "Password Policies",
                       "term_az":  "",
                       "summary_en":  "Set and enforce secure password policies for accounts to reduce the likelihood of unauthorized access.",
                       "summary_az":  "",
@@ -339,7 +339,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1040",
-                      "term_en":  "Behavior Prevention on Endpoint (M1040)",
+                      "term_en":  "Behavior Prevention on Endpoint",
                       "term_az":  "",
                       "summary_en":  "Behavior Prevention on Endpoint refers to the use of technologies and strategies to detect and block potentially malicious activities by analyzing the behavior of processes, files, API calls, and other endpoint events.",
                       "summary_az":  "",
@@ -351,7 +351,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1018",
-                      "term_en":  "User Account Management (M1018)",
+                      "term_en":  "User Account Management",
                       "term_az":  "",
                       "summary_en":  "User Account Management involves implementing and enforcing policies for the lifecycle of user accounts, including creation, modification, and deactivation.",
                       "summary_az":  "",
@@ -363,7 +363,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1022",
-                      "term_en":  "Restrict File and Directory Permissions (M1022)",
+                      "term_en":  "Restrict File and Directory Permissions",
                       "term_az":  "",
                       "summary_en":  "Restricting file and directory permissions involves setting access controls at the file system level to limit which users, groups, or processes can read, write, or execute files.",
                       "summary_az":  "",
@@ -375,7 +375,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1026",
-                      "term_en":  "Privileged Account Management (M1026)",
+                      "term_en":  "Privileged Account Management",
                       "term_az":  "",
                       "summary_en":  "Privileged Account Management focuses on implementing policies, controls, and tools to securely manage privileged accounts (e.g., SYSTEM, root, or administrative accounts).",
                       "summary_az":  "",
@@ -387,7 +387,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1024",
-                      "term_en":  "Restrict Registry Permissions (M1024)",
+                      "term_en":  "Restrict Registry Permissions",
                       "term_az":  "",
                       "summary_en":  "Restricting registry permissions involves configuring access control settings for sensitive registry keys and hives to ensure that only authorized users or processes can make modifications.",
                       "summary_az":  "",
@@ -399,7 +399,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1049",
-                      "term_en":  "Antivirus/Antimalware (M1049)",
+                      "term_en":  "Antivirus/Antimalware",
                       "term_az":  "",
                       "summary_en":  "Antivirus/Antimalware solutions utilize signatures, heuristics, and behavioral analysis to detect, block, and remediate malicious software, including viruses, trojans, ransomware, and spyware.",
                       "summary_az":  "",
@@ -411,7 +411,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1032",
-                      "term_en":  "Multi-factor Authentication (M1032)",
+                      "term_en":  "Multi-factor Authentication",
                       "term_az":  "",
                       "summary_en":  "Multi-Factor Authentication (MFA) enhances security by requiring users to provide at least two forms of verification to prove their identity before granting access.",
                       "summary_az":  "",
@@ -423,7 +423,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1054",
-                      "term_en":  "Software Configuration (M1054)",
+                      "term_en":  "Software Configuration",
                       "term_az":  "",
                       "summary_en":  "Software configuration refers to making security-focused adjustments to the settings of applications, middleware, databases, or other software to mitigate potential threats.",
                       "summary_az":  "",
@@ -435,7 +435,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1048",
-                      "term_en":  "Application Isolation and Sandboxing (M1048)",
+                      "term_en":  "Application Isolation and Sandboxing",
                       "term_az":  "",
                       "summary_en":  "Application Isolation and Sandboxing refers to the technique of restricting the execution of code to a controlled and isolated environment (e.g., a virtual environment, container, or sandbox).",
                       "summary_az":  "",
@@ -447,7 +447,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1047",
-                      "term_en":  "Audit (M1047)",
+                      "term_en":  "Audit",
                       "term_az":  "",
                       "summary_en":  "Auditing is the process of recording activity and systematically reviewing and analyzing the activity and system configurations.",
                       "summary_az":  "",
@@ -459,7 +459,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1050",
-                      "term_en":  "Exploit Protection (M1050)",
+                      "term_en":  "Exploit Protection",
                       "term_az":  "",
                       "summary_en":  "Deploy capabilities that detect, block, and mitigate conditions indicative of software exploits.",
                       "summary_az":  "",
@@ -471,7 +471,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1015",
-                      "term_en":  "Active Directory Configuration (M1015)",
+                      "term_en":  "Active Directory Configuration",
                       "term_az":  "",
                       "summary_en":  "Implement robust Active Directory (AD) configurations using group policies to secure user accounts, control access, and minimize the attack surface.",
                       "summary_az":  "",
@@ -483,7 +483,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1051",
-                      "term_en":  "Update Software (M1051)",
+                      "term_en":  "Update Software",
                       "term_az":  "",
                       "summary_en":  "Software updates ensure systems are protected against known vulnerabilities by applying patches and upgrades provided by vendors.",
                       "summary_az":  "",
@@ -495,7 +495,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1044",
-                      "term_en":  "Restrict Library Loading (M1044)",
+                      "term_en":  "Restrict Library Loading",
                       "term_az":  "",
                       "summary_en":  "Restricting library loading involves implementing security controls to ensure that only trusted and verified libraries (DLLs, shared objects, etc.) are loaded into processes.",
                       "summary_az":  "",
@@ -507,7 +507,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1042",
-                      "term_en":  "Disable or Remove Feature or Program (M1042)",
+                      "term_en":  "Disable or Remove Feature or Program",
                       "term_az":  "",
                       "summary_en":  "Disable or remove unnecessary and potentially vulnerable software, features, or services to reduce the attack surface and prevent abuse by adversaries.",
                       "summary_az":  "",
@@ -519,7 +519,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1036",
-                      "term_en":  "Account Use Policies (M1036)",
+                      "term_en":  "Account Use Policies",
                       "term_az":  "",
                       "summary_en":  "Account Use Policies help mitigate unauthorized access by configuring and enforcing rules that govern how and when accounts can be used.",
                       "summary_az":  "",
@@ -531,7 +531,7 @@
                   {
                       "topic":  "mitre-mitigations",
                       "slug":  "attack-m1041",
-                      "term_en":  "Encrypt Sensitive Information (M1041)",
+                      "term_en":  "Encrypt Sensitive Information",
                       "term_az":  "",
                       "summary_en":  "Protect sensitive information at rest, in transit, and during processing by using strong encryption algorithms.",
                       "summary_az":  "",

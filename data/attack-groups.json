@@ -15,7 +15,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0082",
-                      "term_en":  "APT38 (G0082)",
+                      "term_en":  "APT38",
                       "term_az":  "",
                       "summary_en":  "APT38 is a North Korean state-sponsored threat group that specializes in financial cyber operations; it has been attributed to the Reconnaissance General Bureau.",
                       "summary_az":  "",
@@ -27,7 +27,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0119",
-                      "term_en":  "Indrik Spider (G0119)",
+                      "term_en":  "Indrik Spider",
                       "term_az":  "",
                       "summary_en":  "Indrik Spider is a Russia-based cybercriminal group that has been active since at least 2014.",
                       "summary_az":  "",
@@ -39,7 +39,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0055",
-                      "term_en":  "NEODYMIUM (G0055)",
+                      "term_en":  "NEODYMIUM",
                       "term_az":  "",
                       "summary_en":  "NEODYMIUM is an activity group that conducted a campaign in May 2016 and has heavily targeted Turkish victims.",
                       "summary_az":  "",
@@ -51,7 +51,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1043",
-                      "term_en":  "BlackByte (G1043)",
+                      "term_en":  "BlackByte",
                       "term_az":  "",
                       "summary_en":  "BlackByte is a ransomware threat actor operating since at least 2021.",
                       "summary_az":  "",
@@ -63,7 +63,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0066",
-                      "term_en":  "Elderwood (G0066)",
+                      "term_en":  "Elderwood",
                       "term_az":  "",
                       "summary_en":  "Elderwood is a suspected Chinese cyber espionage group that was reportedly responsible for the 2009 Google intrusion known as Operation Aurora.",
                       "summary_az":  "",
@@ -75,7 +75,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1008",
-                      "term_en":  "SideCopy (G1008)",
+                      "term_en":  "SideCopy",
                       "term_az":  "",
                       "summary_en":  "SideCopy is a Pakistani threat group that has primarily targeted South Asian countries, including Indian and Afghani government personnel, since at least 2019.",
                       "summary_az":  "",
@@ -87,7 +87,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0093",
-                      "term_en":  "GALLIUM (G0093)",
+                      "term_en":  "GALLIUM",
                       "term_az":  "",
                       "summary_en":  "GALLIUM is a cyberespionage group that has been active since at least 2012, primarily targeting telecommunications companies, financial institutions, and government entities in Afghanistan, Australia, Belgium, Cambodia, Malaysia, Mozambique, the Philippines, Russia, and Vietnam.",
                       "summary_az":  "",
@@ -99,7 +99,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0025",
-                      "term_en":  "APT17 (G0025)",
+                      "term_en":  "APT17",
                       "term_az":  "",
                       "summary_en":  "APT17 is a China-based threat group that has conducted network intrusions against U.S.",
                       "summary_az":  "",
@@ -111,7 +111,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0022",
-                      "term_en":  "APT3 (G0022)",
+                      "term_en":  "APT3",
                       "term_az":  "",
                       "summary_en":  "APT3 is a China-based threat group that researchers have attributed to China\u0027s Ministry of State Security.",
                       "summary_az":  "",
@@ -123,7 +123,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1020",
-                      "term_en":  "Mustard Tempest (G1020)",
+                      "term_en":  "Mustard Tempest",
                       "term_az":  "",
                       "summary_en":  "Mustard Tempest is an initial access broker that has operated the SocGholish distribution network since at least 2017.",
                       "summary_az":  "",
@@ -135,7 +135,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0036",
-                      "term_en":  "GCMAN (G0036)",
+                      "term_en":  "GCMAN",
                       "term_az":  "",
                       "summary_en":  "GCMAN is a threat group that focuses on targeting banks for the purpose of transferring money to e-currency services.",
                       "summary_az":  "",
@@ -147,7 +147,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0094",
-                      "term_en":  "Kimsuky (G0094)",
+                      "term_en":  "Kimsuky",
                       "term_az":  "",
                       "summary_en":  "Kimsuky is a Democratic People\u0027s Republic of Korea (DPRK)-based cyber espionage group that has been active since at least 2012.",
                       "summary_az":  "",
@@ -159,7 +159,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1011",
-                      "term_en":  "EXOTIC LILY (G1011)",
+                      "term_en":  "EXOTIC LILY",
                       "term_az":  "",
                       "summary_en":  "EXOTIC LILY is a financially motivated group that has been closely linked with Wizard Spider and the deployment of ransomware including Conti and Diavol.",
                       "summary_az":  "",
@@ -171,7 +171,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1037",
-                      "term_en":  "TA577 (G1037)",
+                      "term_en":  "TA577",
                       "term_az":  "",
                       "summary_en":  "TA577 is an initial access broker (IAB) that has distributed QakBot and Pikabot, and was among the first observed groups distributing Latrodectus in 2023.",
                       "summary_az":  "",
@@ -183,7 +183,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1049",
-                      "term_en":  "AppleJeus (G1049)",
+                      "term_en":  "AppleJeus",
                       "term_az":  "",
                       "summary_en":  "AppleJeus is a North Korean state-sponsored threat group attributed to the Reconnaissance General Bureau.",
                       "summary_az":  "",
@@ -195,7 +195,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0018",
-                      "term_en":  "admin@338 (G0018)",
+                      "term_en":  "admin@338",
                       "term_az":  "",
                       "summary_en":  "admin@338 is a China-based cyber threat group.",
                       "summary_az":  "",
@@ -207,7 +207,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1017",
-                      "term_en":  "Volt Typhoon (G1017)",
+                      "term_en":  "Volt Typhoon",
                       "term_az":  "",
                       "summary_en":  "Volt Typhoon is a People\u0027s Republic of China (PRC) state-sponsored actor that has been active since at least 2021, primarily targeting critical infrastructure organizations in the US and its territories including Guam.",
                       "summary_az":  "",
@@ -219,7 +219,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0040",
-                      "term_en":  "Patchwork (G0040)",
+                      "term_en":  "Patchwork",
                       "term_az":  "",
                       "summary_en":  "Patchwork is a cyber espionage group that was first observed in December 2015.",
                       "summary_az":  "",
@@ -231,7 +231,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0096",
-                      "term_en":  "APT41 (G0096)",
+                      "term_en":  "APT41",
                       "term_az":  "",
                       "summary_en":  "APT41 is a threat group that researchers have assessed as Chinese state-sponsored espionage group that also conducts financially-motivated operations.",
                       "summary_az":  "",
@@ -243,7 +243,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1045",
-                      "term_en":  "Salt Typhoon (G1045)",
+                      "term_en":  "Salt Typhoon",
                       "term_az":  "",
                       "summary_en":  "Salt Typhoon is a People\u0027s Republic of China (PRC) state-backed actor that has been active since at least 2019 and responsible for numerous compromises of network infrastructure at major U.S.",
                       "summary_az":  "",
@@ -255,7 +255,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0035",
-                      "term_en":  "Dragonfly (G0035)",
+                      "term_en":  "Dragonfly",
                       "term_az":  "",
                       "summary_en":  "Dragonfly is a cyber espionage group that has been attributed to Russia\u0027s Federal Security Service (FSB) Center 16.",
                       "summary_az":  "",
@@ -267,7 +267,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0120",
-                      "term_en":  "Evilnum (G0120)",
+                      "term_en":  "Evilnum",
                       "term_az":  "",
                       "summary_en":  "Evilnum is a financially motivated threat group that has been active since at least 2018.",
                       "summary_az":  "",
@@ -279,7 +279,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0078",
-                      "term_en":  "Gorgon Group (G0078)",
+                      "term_en":  "Gorgon Group",
                       "term_az":  "",
                       "summary_en":  "Gorgon Group is a threat group consisting of members who are suspected to be Pakistan-based or have other connections to Pakistan.",
                       "summary_az":  "",
@@ -291,7 +291,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0045",
-                      "term_en":  "menuPass (G0045)",
+                      "term_en":  "menuPass",
                       "term_az":  "",
                       "summary_en":  "menuPass is a threat group that has been active since at least 2006.",
                       "summary_az":  "",
@@ -303,7 +303,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0050",
-                      "term_en":  "APT32 (G0050)",
+                      "term_en":  "APT32",
                       "term_az":  "",
                       "summary_en":  "APT32 is a suspected Vietnam-based threat group that has been active since at least 2014.",
                       "summary_az":  "",
@@ -315,7 +315,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0125",
-                      "term_en":  "HAFNIUM (G0125)",
+                      "term_en":  "HAFNIUM",
                       "term_az":  "",
                       "summary_en":  "HAFNIUM is a likely state-sponsored cyber espionage group operating out of China that has been active since at least January 2021.",
                       "summary_az":  "",
@@ -327,7 +327,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0069",
-                      "term_en":  "MuddyWater (G0069)",
+                      "term_en":  "MuddyWater",
                       "term_az":  "",
                       "summary_en":  "MuddyWater is a cyber espionage group assessed to be a subordinate element within Iran\u0027s Ministry of Intelligence and Security (MOIS).",
                       "summary_az":  "",
@@ -339,7 +339,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0041",
-                      "term_en":  "Strider (G0041)",
+                      "term_en":  "Strider",
                       "term_az":  "",
                       "summary_en":  "Strider is a threat group that has been active since at least 2011 and has targeted victims in Russia, China, Sweden, Belgium, Iran, and Rwanda.",
                       "summary_az":  "",
@@ -351,7 +351,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0019",
-                      "term_en":  "Naikon (G0019)",
+                      "term_en":  "Naikon",
                       "term_az":  "",
                       "summary_en":  "Naikon is assessed to be a state-sponsored cyber espionage group attributed to the Chinese People’s Liberation Army’s (PLA) Chengdu Military Region Second Technical Reconnaissance Bureau (Military Unit Cover Designator 78020).",
                       "summary_az":  "",
@@ -363,7 +363,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0037",
-                      "term_en":  "FIN6 (G0037)",
+                      "term_en":  "FIN6",
                       "term_az":  "",
                       "summary_en":  "FIN6 is a cyber crime group that has stolen payment card data and sold it for profit on underground marketplaces.",
                       "summary_az":  "",
@@ -375,7 +375,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1042",
-                      "term_en":  "RedEcho (G1042)",
+                      "term_en":  "RedEcho",
                       "term_az":  "",
                       "summary_en":  "RedEcho is a People’s Republic of China-related threat actor associated with long-running intrusions in Indian critical infrastructure entities.",
                       "summary_az":  "",
@@ -387,7 +387,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0047",
-                      "term_en":  "Gamaredon Group (G0047)",
+                      "term_en":  "Gamaredon Group",
                       "term_az":  "",
                       "summary_en":  "Gamaredon Group is a suspected Russian cyber espionage group that has targeted military, law enforcement, judiciary, non-profit, and non-governmental organizations in Ukraine since at least 2013.",
                       "summary_az":  "",
@@ -399,7 +399,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0002",
-                      "term_en":  "Moafee (G0002)",
+                      "term_en":  "Moafee",
                       "term_az":  "",
                       "summary_en":  "Moafee is a threat group that appears to operate from the Guandong Province of China.",
                       "summary_az":  "",
@@ -411,7 +411,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0084",
-                      "term_en":  "Gallmaker (G0084)",
+                      "term_en":  "Gallmaker",
                       "term_az":  "",
                       "summary_en":  "Gallmaker is a cyberespionage group that has targeted victims in the Middle East and has been active since at least December 2017.",
                       "summary_az":  "",
@@ -423,7 +423,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1046",
-                      "term_en":  "Storm-1811 (G1046)",
+                      "term_en":  "Storm-1811",
                       "term_az":  "",
                       "summary_en":  "Storm-1811 is a financially-motivated entity linked to Black Basta ransomware deployment.",
                       "summary_az":  "",
@@ -435,7 +435,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0077",
-                      "term_en":  "Leafminer (G0077)",
+                      "term_en":  "Leafminer",
                       "term_az":  "",
                       "summary_en":  "Leafminer is an Iranian threat group that has targeted government organizations and business entities in the Middle East since at least early 2017.",
                       "summary_az":  "",
@@ -447,7 +447,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0139",
-                      "term_en":  "TeamTNT (G0139)",
+                      "term_en":  "TeamTNT",
                       "term_az":  "",
                       "summary_en":  "TeamTNT is a threat group that has primarily targeted cloud and containerized environments.",
                       "summary_az":  "",
@@ -459,7 +459,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0046",
-                      "term_en":  "FIN7 (G0046)",
+                      "term_en":  "FIN7",
                       "term_az":  "",
                       "summary_en":  "FIN7 is a financially-motivated threat group that has been active since 2013.",
                       "summary_az":  "",
@@ -471,7 +471,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0034",
-                      "term_en":  "Sandworm Team (G0034)",
+                      "term_en":  "Sandworm Team",
                       "term_az":  "",
                       "summary_en":  "Sandworm Team is a destructive threat group that has been attributed to Russia\u0027s General Staff Main Intelligence Directorate (GRU) Main Center for Special Technologies (GTsST) military unit 74455.",
                       "summary_az":  "",
@@ -483,7 +483,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0095",
-                      "term_en":  "Machete (G0095)",
+                      "term_en":  "Machete",
                       "term_az":  "",
                       "summary_en":  "Machete is a suspected Spanish-speaking cyber espionage group that has been active since at least 2010.",
                       "summary_az":  "",
@@ -495,7 +495,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0026",
-                      "term_en":  "APT18 (G0026)",
+                      "term_en":  "APT18",
                       "term_az":  "",
                       "summary_en":  "APT18 is a threat group that has operated since at least 2009 and has targeted a range of industries, including technology, manufacturing, human rights groups, government, and medical.",
                       "summary_az":  "",
@@ -507,7 +507,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0138",
-                      "term_en":  "Andariel (G0138)",
+                      "term_en":  "Andariel",
                       "term_az":  "",
                       "summary_en":  "Andariel is a North Korean state-sponsored threat group that has been active since at least 2009.",
                       "summary_az":  "",
@@ -519,7 +519,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1012",
-                      "term_en":  "CURIUM (G1012)",
+                      "term_en":  "CURIUM",
                       "term_az":  "",
                       "summary_en":  "CURIUM is an Iranian threat group, first reported in September 2019 and active since at least July 2018, targeting IT service providers in the Middle East.",
                       "summary_az":  "",
@@ -531,7 +531,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0121",
-                      "term_en":  "Sidewinder (G0121)",
+                      "term_en":  "Sidewinder",
                       "term_az":  "",
                       "summary_en":  "Sidewinder is a suspected Indian threat actor group that has been active since at least 2012.",
                       "summary_az":  "",
@@ -543,7 +543,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0129",
-                      "term_en":  "Mustang Panda (G0129)",
+                      "term_en":  "Mustang Panda",
                       "term_az":  "",
                       "summary_en":  "Mustang Panda is a China-based cyber espionage threat actor that has been conducting operations since at least 2012.",
                       "summary_az":  "",
@@ -555,7 +555,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0128",
-                      "term_en":  "ZIRCONIUM (G0128)",
+                      "term_en":  "ZIRCONIUM",
                       "term_az":  "",
                       "summary_en":  "ZIRCONIUM is a threat group operating out of China, active since at least 2017, that has targeted individuals associated with the 2020 US presidential election and prominent leaders in the international affairs community.",
                       "summary_az":  "",
@@ -567,7 +567,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0106",
-                      "term_en":  "Rocke (G0106)",
+                      "term_en":  "Rocke",
                       "term_az":  "",
                       "summary_en":  "Rocke is an alleged Chinese-speaking adversary whose primary objective appeared to be cryptojacking, or stealing victim system resources for the purposes of mining cryptocurrency.",
                       "summary_az":  "",
@@ -579,7 +579,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1015",
-                      "term_en":  "Scattered Spider (G1015)",
+                      "term_en":  "Scattered Spider",
                       "term_az":  "",
                       "summary_en":  "Scattered Spider is a native English-speaking cybercriminal group active since at least 2022.",
                       "summary_az":  "",
@@ -591,7 +591,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0087",
-                      "term_en":  "APT39 (G0087)",
+                      "term_en":  "APT39",
                       "term_az":  "",
                       "summary_en":  "APT39 is one of several names for cyber espionage activity conducted by the Iranian Ministry of Intelligence and Security (MOIS) through the front company Rana Intelligence Computing since at least 2014.",
                       "summary_az":  "",
@@ -603,7 +603,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1048",
-                      "term_en":  "UNC3886 (G1048)",
+                      "term_en":  "UNC3886",
                       "term_az":  "",
                       "summary_en":  "UNC3886 is a China-nexus cyberespionage group that has been active since at least 2022, targeting defense, technology, and telecommunication organizations located in the United States and the Asia-Pacific-Japan (APJ) regions.",
                       "summary_az":  "",
@@ -615,7 +615,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1052",
-                      "term_en":  "Contagious Interview (G1052)",
+                      "term_en":  "Contagious Interview",
                       "term_az":  "",
                       "summary_en":  "Contagious Interview is a North Korea–aligned threat group active since 2023.",
                       "summary_az":  "",
@@ -627,7 +627,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1018",
-                      "term_en":  "TA2541 (G1018)",
+                      "term_en":  "TA2541",
                       "term_az":  "",
                       "summary_en":  "TA2541 is a cybercriminal group that has been targeting the aviation, aerospace, transportation, manufacturing, and defense industries since at least 2017.",
                       "summary_az":  "",
@@ -639,7 +639,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1024",
-                      "term_en":  "Akira (G1024)",
+                      "term_en":  "Akira",
                       "term_az":  "",
                       "summary_en":  "Akira is a ransomware variant and ransomware deployment entity active since at least March 2023.",
                       "summary_az":  "",
@@ -651,7 +651,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0067",
-                      "term_en":  "APT37 (G0067)",
+                      "term_en":  "APT37",
                       "term_az":  "",
                       "summary_en":  "APT37 is a North Korean state-sponsored cyber espionage group that has been active since at least 2012.",
                       "summary_az":  "",
@@ -663,7 +663,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1009",
-                      "term_en":  "Moses Staff (G1009)",
+                      "term_en":  "Moses Staff",
                       "term_az":  "",
                       "summary_en":  "Moses Staff is a suspected Iranian threat group that has primarily targeted Israeli companies since at least September 2021.",
                       "summary_az":  "",
@@ -675,7 +675,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0049",
-                      "term_en":  "OilRig (G0049)",
+                      "term_en":  "OilRig",
                       "term_az":  "",
                       "summary_en":  "OilRig is a suspected Iranian threat group that has targeted Middle Eastern and international victims since at least 2014.",
                       "summary_az":  "",
@@ -687,7 +687,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0124",
-                      "term_en":  "Windigo (G0124)",
+                      "term_en":  "Windigo",
                       "term_az":  "",
                       "summary_en":  "The Windigo group has been operating since at least 2011, compromising thousands of Linux and Unix servers using the Ebury SSH backdoor to create a spam botnet.",
                       "summary_az":  "",
@@ -699,7 +699,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0126",
-                      "term_en":  "Higaisa (G0126)",
+                      "term_en":  "Higaisa",
                       "term_az":  "",
                       "summary_en":  "Higaisa is a threat group suspected to have South Korean origins.",
                       "summary_az":  "",
@@ -711,7 +711,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0008",
-                      "term_en":  "Carbanak (G0008)",
+                      "term_en":  "Carbanak",
                       "term_az":  "",
                       "summary_en":  "Carbanak is a cybercriminal group that has used Carbanak malware to target financial institutions since at least 2013.",
                       "summary_az":  "",
@@ -723,7 +723,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0081",
-                      "term_en":  "Tropic Trooper (G0081)",
+                      "term_en":  "Tropic Trooper",
                       "term_az":  "",
                       "summary_en":  "Tropic Trooper is an unaffiliated threat group that has led targeted campaigns against targets in Taiwan, the Philippines, and Hong Kong.",
                       "summary_az":  "",
@@ -735,7 +735,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0071",
-                      "term_en":  "Orangeworm (G0071)",
+                      "term_en":  "Orangeworm",
                       "term_az":  "",
                       "summary_en":  "Orangeworm is a group that has targeted organizations in the healthcare sector in the United States, Europe, and Asia since at least 2015, likely for the purpose of corporate espionage.",
                       "summary_az":  "",
@@ -747,7 +747,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1041",
-                      "term_en":  "Sea Turtle (G1041)",
+                      "term_en":  "Sea Turtle",
                       "term_az":  "",
                       "summary_en":  "Sea Turtle is a Türkiye-linked threat actor active since at least 2017 performing espionage and service provider compromise operations against victims in Asia, Europe, and North America.",
                       "summary_az":  "",
@@ -759,7 +759,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0039",
-                      "term_en":  "Suckfly (G0039)",
+                      "term_en":  "Suckfly",
                       "term_az":  "",
                       "summary_en":  "Suckfly is a China-based threat group that has been active since at least 2014.",
                       "summary_az":  "",
@@ -771,7 +771,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0024",
-                      "term_en":  "Putter Panda (G0024)",
+                      "term_en":  "Putter Panda",
                       "term_az":  "",
                       "summary_en":  "Putter Panda is a Chinese threat group that has been attributed to Unit 61486 of the 12th Bureau of the PLA’s 3rd General Staff Department (GSD).",
                       "summary_az":  "",
@@ -783,7 +783,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1005",
-                      "term_en":  "POLONIUM (G1005)",
+                      "term_en":  "POLONIUM",
                       "term_az":  "",
                       "summary_en":  "POLONIUM is a Lebanon-based group that has primarily targeted Israeli organizations, including critical manufacturing, information technology, and defense industry companies, since at least February 2022.",
                       "summary_az":  "",
@@ -795,7 +795,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0062",
-                      "term_en":  "TA459 (G0062)",
+                      "term_en":  "TA459",
                       "term_az":  "",
                       "summary_en":  "TA459 is a threat group believed to operate out of China that has targeted countries including Russia, Belarus, Mongolia, and others.",
                       "summary_az":  "",
@@ -807,7 +807,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0143",
-                      "term_en":  "Aquatic Panda (G0143)",
+                      "term_en":  "Aquatic Panda",
                       "term_az":  "",
                       "summary_en":  "Aquatic Panda is a suspected China-based threat group with a dual mission of intelligence collection and industrial espionage.",
                       "summary_az":  "",
@@ -819,7 +819,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1007",
-                      "term_en":  "Aoqin Dragon (G1007)",
+                      "term_en":  "Aoqin Dragon",
                       "term_az":  "",
                       "summary_en":  "Aoqin Dragon is a suspected Chinese cyber espionage threat group that has been active since at least 2013.",
                       "summary_az":  "",
@@ -831,7 +831,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0137",
-                      "term_en":  "Ferocious Kitten (G0137)",
+                      "term_en":  "Ferocious Kitten",
                       "term_az":  "",
                       "summary_en":  "Ferocious Kitten is a threat group that has primarily targeted Persian-speaking individuals in Iran since at least 2015.",
                       "summary_az":  "",
@@ -843,7 +843,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0089",
-                      "term_en":  "The White Company (G0089)",
+                      "term_en":  "The White Company",
                       "term_az":  "",
                       "summary_en":  "The White Company is a likely state-sponsored threat actor with advanced capabilities.",
                       "summary_az":  "",
@@ -855,7 +855,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0004",
-                      "term_en":  "Ke3chang (G0004)",
+                      "term_en":  "Ke3chang",
                       "term_az":  "",
                       "summary_en":  "Ke3chang is a threat group attributed to actors operating out of China.",
                       "summary_az":  "",
@@ -867,7 +867,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1031",
-                      "term_en":  "Saint Bear (G1031)",
+                      "term_en":  "Saint Bear",
                       "term_az":  "",
                       "summary_en":  "Saint Bear is a Russian-nexus threat actor active since early 2021, primarily targeting entities in Ukraine and Georgia.",
                       "summary_az":  "",
@@ -879,7 +879,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0006",
-                      "term_en":  "APT1 (G0006)",
+                      "term_en":  "APT1",
                       "term_az":  "",
                       "summary_en":  "APT1 is a Chinese threat group that has been attributed to the 2nd Bureau of the People’s Liberation Army (PLA) General Staff Department’s (GSD) 3rd Department, commonly known by its Military Unit Cover Designator (MUCD) as Unit 61398.",
                       "summary_az":  "",
@@ -891,7 +891,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0079",
-                      "term_en":  "DarkHydrus (G0079)",
+                      "term_en":  "DarkHydrus",
                       "term_az":  "",
                       "summary_en":  "DarkHydrus is a threat group that has targeted government agencies and educational institutions in the Middle East since at least 2016.",
                       "summary_az":  "",
@@ -903,7 +903,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0142",
-                      "term_en":  "Confucius (G0142)",
+                      "term_en":  "Confucius",
                       "term_az":  "",
                       "summary_en":  "Confucius is a cyber espionage group that has primarily targeted military personnel, high-profile personalities, business persons, and government organizations in South Asia since at least 2013.",
                       "summary_az":  "",
@@ -915,7 +915,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0098",
-                      "term_en":  "BlackTech (G0098)",
+                      "term_en":  "BlackTech",
                       "term_az":  "",
                       "summary_en":  "BlackTech is a suspected Chinese cyber espionage group that has primarily targeted organizations in East Asia--particularly Taiwan, Japan, and Hong Kong--and the US since at least 2013.",
                       "summary_az":  "",
@@ -927,7 +927,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0065",
-                      "term_en":  "Leviathan (G0065)",
+                      "term_en":  "Leviathan",
                       "term_az":  "",
                       "summary_en":  "Leviathan is a Chinese state-sponsored cyber espionage group that has been attributed to the Ministry of State Security\u0027s (MSS) Hainan State Security Department and an affiliated front company.",
                       "summary_az":  "",
@@ -939,7 +939,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1019",
-                      "term_en":  "MoustachedBouncer (G1019)",
+                      "term_en":  "MoustachedBouncer",
                       "term_az":  "",
                       "summary_en":  "MoustachedBouncer is a cyberespionage group that has been active since at least 2014 targeting foreign embassies in Belarus.",
                       "summary_az":  "",
@@ -951,7 +951,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0043",
-                      "term_en":  "Group5 (G0043)",
+                      "term_en":  "Group5",
                       "term_az":  "",
                       "summary_en":  "Group5 is a threat group with a suspected Iranian nexus, though this attribution is not definite.",
                       "summary_az":  "",
@@ -963,7 +963,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0108",
-                      "term_en":  "Blue Mockingbird (G0108)",
+                      "term_en":  "Blue Mockingbird",
                       "term_az":  "",
                       "summary_en":  "Blue Mockingbird is a cluster of observed activity involving Monero cryptocurrency-mining payloads in dynamic-link library (DLL) form on Windows systems.",
                       "summary_az":  "",
@@ -975,7 +975,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1035",
-                      "term_en":  "Winter Vivern (G1035)",
+                      "term_en":  "Winter Vivern",
                       "term_az":  "",
                       "summary_en":  "Winter Vivern is a group linked to Russian and Belorussian interests active since at least 2020 targeting various European government and NGO entities, along with sporadic targeting of Indian and US victims.",
                       "summary_az":  "",
@@ -987,7 +987,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0083",
-                      "term_en":  "SilverTerrier (G0083)",
+                      "term_en":  "SilverTerrier",
                       "term_az":  "",
                       "summary_en":  "SilverTerrier is a Nigerian threat group that has been seen active since 2014.",
                       "summary_az":  "",
@@ -999,7 +999,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0010",
-                      "term_en":  "Turla (G0010)",
+                      "term_en":  "Turla",
                       "term_az":  "",
                       "summary_en":  "Turla is a cyber espionage threat group that has been attributed to Russia\u0027s Federal Security Service (FSB).",
                       "summary_az":  "",
@@ -1011,7 +1011,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1053",
-                      "term_en":  "Storm-0501 (G1053)",
+                      "term_en":  "Storm-0501",
                       "term_az":  "",
                       "summary_en":  "Storm-0501 is a financially motivated cyber criminal group that uses commodity and open-source tools to conduct ransomware operations.",
                       "summary_az":  "",
@@ -1023,7 +1023,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0033",
-                      "term_en":  "Poseidon Group (G0033)",
+                      "term_en":  "Poseidon Group",
                       "term_az":  "",
                       "summary_en":  "Poseidon Group is a Portuguese-speaking threat group that has been active since at least 2005.",
                       "summary_az":  "",
@@ -1035,7 +1035,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0092",
-                      "term_en":  "TA505 (G0092)",
+                      "term_en":  "TA505",
                       "term_az":  "",
                       "summary_en":  "TA505 is a cyber criminal group that has been active since at least 2014.",
                       "summary_az":  "",
@@ -1047,7 +1047,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1002",
-                      "term_en":  "BITTER (G1002)",
+                      "term_en":  "BITTER",
                       "term_az":  "",
                       "summary_en":  "BITTER is a suspected South Asian cyber espionage threat group that has been active since at least 2013.",
                       "summary_az":  "",
@@ -1059,7 +1059,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0105",
-                      "term_en":  "DarkVishnya (G0105)",
+                      "term_en":  "DarkVishnya",
                       "term_az":  "",
                       "summary_en":  "DarkVishnya is a financially motivated threat actor targeting financial institutions in Eastern Europe.",
                       "summary_az":  "",
@@ -1071,7 +1071,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1039",
-                      "term_en":  "RedCurl (G1039)",
+                      "term_en":  "RedCurl",
                       "term_az":  "",
                       "summary_en":  "RedCurl is a threat actor active since 2018 notable for corporate espionage targeting a variety of locations, including Ukraine, Canada and the United Kingdom, and a variety of industries, including but not limited to travel agencies, insurance companies, and banks.",
                       "summary_az":  "",
@@ -1083,7 +1083,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1028",
-                      "term_en":  "APT-C-23 (G1028)",
+                      "term_en":  "APT-C-23",
                       "term_az":  "",
                       "summary_en":  "APT-C-23 is a threat group that has been active since at least 2014.",
                       "summary_az":  "",
@@ -1095,7 +1095,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0053",
-                      "term_en":  "FIN5 (G0053)",
+                      "term_en":  "FIN5",
                       "term_az":  "",
                       "summary_en":  "FIN5 is a financially motivated threat group that has targeted personally identifiable information and payment card information.",
                       "summary_az":  "",
@@ -1107,7 +1107,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0103",
-                      "term_en":  "Mofang (G0103)",
+                      "term_en":  "Mofang",
                       "term_az":  "",
                       "summary_en":  "Mofang is a likely China-based cyber espionage group, named for its frequent practice of imitating a victim\u0027s infrastructure.",
                       "summary_az":  "",
@@ -1119,7 +1119,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0030",
-                      "term_en":  "Lotus Blossom (G0030)",
+                      "term_en":  "Lotus Blossom",
                       "term_az":  "",
                       "summary_en":  "Lotus Blossom is a long-standing threat group largely targeting various entities in Asia since at least 2009.",
                       "summary_az":  "",
@@ -1131,7 +1131,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0038",
-                      "term_en":  "Stealth Falcon (G0038)",
+                      "term_en":  "Stealth Falcon",
                       "term_az":  "",
                       "summary_en":  "Stealth Falcon is a threat group that has conducted targeted spyware attacks against Emirati journalists, activists, and dissidents since at least 2012.",
                       "summary_az":  "",
@@ -1143,7 +1143,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0016",
-                      "term_en":  "APT29 (G0016)",
+                      "term_en":  "APT29",
                       "term_az":  "",
                       "summary_en":  "APT29 is threat group that has been attributed to Russia\u0027s Foreign Intelligence Service (SVR).",
                       "summary_az":  "",
@@ -1155,7 +1155,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0070",
-                      "term_en":  "Dark Caracal (G0070)",
+                      "term_en":  "Dark Caracal",
                       "term_az":  "",
                       "summary_en":  "Dark Caracal is threat group that has been attributed to the Lebanese General Directorate of General Security (GDGS) and has operated since at least 2012.",
                       "summary_az":  "",
@@ -1167,7 +1167,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1021",
-                      "term_en":  "Cinnamon Tempest (G1021)",
+                      "term_en":  "Cinnamon Tempest",
                       "term_az":  "",
                       "summary_en":  "Cinnamon Tempest is a China-based threat group that has been active since at least 2021 deploying multiple strains of ransomware based on the leaked Babuk source code.",
                       "summary_az":  "",
@@ -1179,7 +1179,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0114",
-                      "term_en":  "Chimera (G0114)",
+                      "term_en":  "Chimera",
                       "term_az":  "",
                       "summary_en":  "Chimera is a suspected China-based threat group that has been active since at least 2018 targeting the semiconductor industry in Taiwan as well as data from the airline industry.",
                       "summary_az":  "",
@@ -1191,7 +1191,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1054",
-                      "term_en":  "MirrorFace (G1054)",
+                      "term_en":  "MirrorFace",
                       "term_az":  "",
                       "summary_en":  "MirrorFace is a People\u0027s Republic of China (PRC)-aligned cyberespionage actor believed to be a subgroup under the menuPass umbrella based on targeting, tools, and infrastructure overlaps.",
                       "summary_az":  "",
@@ -1203,7 +1203,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0003",
-                      "term_en":  "Cleaver (G0003)",
+                      "term_en":  "Cleaver",
                       "term_az":  "",
                       "summary_en":  "Cleaver is a threat group that has been attributed to Iranian actors and is responsible for activity tracked as Operation Cleaver.",
                       "summary_az":  "",
@@ -1215,7 +1215,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0122",
-                      "term_en":  "Silent Librarian (G0122)",
+                      "term_en":  "Silent Librarian",
                       "term_az":  "",
                       "summary_en":  "Silent Librarian is a group that has targeted research and proprietary data at universities, government agencies, and private sector companies worldwide since at least 2013.",
                       "summary_az":  "",
@@ -1227,7 +1227,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1051",
-                      "term_en":  "Medusa Group (G1051)",
+                      "term_en":  "Medusa Group",
                       "term_az":  "",
                       "summary_en":  "Medusa Group has been active since at least 2021 and was initially operated as a closed ransomware group before evolving into a Ransomware-as-a-Service (RaaS) operation.",
                       "summary_az":  "",
@@ -1239,7 +1239,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0060",
-                      "term_en":  "BRONZE BUTLER (G0060)",
+                      "term_en":  "BRONZE BUTLER",
                       "term_az":  "",
                       "summary_en":  "BRONZE BUTLER is a cyber espionage group with likely Chinese origins that has been active since at least 2008.",
                       "summary_az":  "",
@@ -1251,7 +1251,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0127",
-                      "term_en":  "TA551 (G0127)",
+                      "term_en":  "TA551",
                       "term_az":  "",
                       "summary_en":  "TA551 is a financially-motivated threat group that has been active since at least 2018.",
                       "summary_az":  "",
@@ -1263,7 +1263,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0088",
-                      "term_en":  "TEMP.Veles (G0088)",
+                      "term_en":  "TEMP.Veles",
                       "term_az":  "",
                       "summary_en":  "TEMP.Veles is a Russia-based threat group that has targeted critical infrastructure.",
                       "summary_az":  "",
@@ -1275,7 +1275,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0020",
-                      "term_en":  "Equation (G0020)",
+                      "term_en":  "Equation",
                       "term_az":  "",
                       "summary_en":  "Equation is a sophisticated threat group that employs multiple remote access tools.",
                       "summary_az":  "",
@@ -1287,7 +1287,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0135",
-                      "term_en":  "BackdoorDiplomacy (G0135)",
+                      "term_en":  "BackdoorDiplomacy",
                       "term_az":  "",
                       "summary_en":  "BackdoorDiplomacy is a cyber espionage threat group that has been active since at least 2017.",
                       "summary_az":  "",
@@ -1299,7 +1299,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1033",
-                      "term_en":  "Star Blizzard (G1033)",
+                      "term_en":  "Star Blizzard",
                       "term_az":  "",
                       "summary_en":  "Star Blizzard is a cyber espionage and influence group originating in Russia that has been active since at least 2019.",
                       "summary_az":  "",
@@ -1311,7 +1311,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0012",
-                      "term_en":  "Darkhotel (G0012)",
+                      "term_en":  "Darkhotel",
                       "term_az":  "",
                       "summary_en":  "Darkhotel is a suspected South Korean threat group that has targeted victims primarily in East Asia since at least 2004.",
                       "summary_az":  "",
@@ -1323,7 +1323,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0001",
-                      "term_en":  "Axiom (G0001)",
+                      "term_en":  "Axiom",
                       "term_az":  "",
                       "summary_en":  "Axiom is a suspected Chinese cyber espionage group that has targeted the aerospace, defense, government, manufacturing, and media sectors since at least 2008.",
                       "summary_az":  "",
@@ -1335,7 +1335,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1038",
-                      "term_en":  "TA578 (G1038)",
+                      "term_en":  "TA578",
                       "term_az":  "",
                       "summary_en":  "TA578 is a threat actor that has used contact forms and email to initiate communications with victims and to distribute malware including Latrodectus, IcedID, and Bumblebee.",
                       "summary_az":  "",
@@ -1347,7 +1347,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0009",
-                      "term_en":  "Deep Panda (G0009)",
+                      "term_en":  "Deep Panda",
                       "term_az":  "",
                       "summary_en":  "Deep Panda is a suspected Chinese threat group known to target many industries, including government, defense, financial, and telecommunications.",
                       "summary_az":  "",
@@ -1359,7 +1359,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1003",
-                      "term_en":  "Ember Bear (G1003)",
+                      "term_en":  "Ember Bear",
                       "term_az":  "",
                       "summary_en":  "Ember Bear is a Russian state-sponsored cyber espionage group that has been active since at least 2020, linked to Russia\u0027s General Staff Main Intelligence Directorate (GRU) 161st Specialist Training Center (Unit 29155).",
                       "summary_az":  "",
@@ -1371,7 +1371,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0140",
-                      "term_en":  "LazyScripter (G0140)",
+                      "term_en":  "LazyScripter",
                       "term_az":  "",
                       "summary_en":  "LazyScripter is threat group that has mainly targeted the airlines industry since at least 2018, primarily using open-source toolsets.",
                       "summary_az":  "",
@@ -1383,7 +1383,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0112",
-                      "term_en":  "Windshift (G0112)",
+                      "term_en":  "Windshift",
                       "term_az":  "",
                       "summary_en":  "Windshift is a threat group that has been active since at least 2017, targeting specific individuals for surveillance in government departments and critical infrastructure across the Middle East.",
                       "summary_az":  "",
@@ -1395,7 +1395,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0123",
-                      "term_en":  "Volatile Cedar (G0123)",
+                      "term_en":  "Volatile Cedar",
                       "term_az":  "",
                       "summary_en":  "Volatile Cedar is a Lebanese threat group that has targeted individuals, companies, and institutions worldwide.",
                       "summary_az":  "",
@@ -1407,7 +1407,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1022",
-                      "term_en":  "ToddyCat (G1022)",
+                      "term_en":  "ToddyCat",
                       "term_az":  "",
                       "summary_en":  "ToddyCat is a sophisticated threat group that has been active since at least 2020 using custom loaders and malware in multi-stage infection chains against government and military targets across Europe and Asia.",
                       "summary_az":  "",
@@ -1419,7 +1419,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0107",
-                      "term_en":  "Whitefly (G0107)",
+                      "term_en":  "Whitefly",
                       "term_az":  "",
                       "summary_en":  "Whitefly is a cyber espionage group that has been operating since at least 2017.",
                       "summary_az":  "",
@@ -1431,7 +1431,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1014",
-                      "term_en":  "LuminousMoth (G1014)",
+                      "term_en":  "LuminousMoth",
                       "term_az":  "",
                       "summary_en":  "LuminousMoth is a Chinese-speaking cyber espionage group that has been active since at least October 2020.",
                       "summary_az":  "",
@@ -1443,7 +1443,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1030",
-                      "term_en":  "Agrius (G1030)",
+                      "term_en":  "Agrius",
                       "term_az":  "",
                       "summary_en":  "Agrius is an Iranian threat actor active since 2020 notable for a series of ransomware and wiper operations in the Middle East, with an emphasis on Israeli targets.",
                       "summary_az":  "",
@@ -1455,7 +1455,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1050",
-                      "term_en":  "Water Galura (G1050)",
+                      "term_en":  "Water Galura",
                       "term_az":  "",
                       "summary_en":  "Water Galura are the operators of the Qilin Ransomware-as-a-Service (RaaS) who handle payload generation, ransom negotiations, and the publication of stolen data for Qilin affilates recruited on Russian cybercrime forums.",
                       "summary_az":  "",
@@ -1467,7 +1467,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0007",
-                      "term_en":  "APT28 (G0007)",
+                      "term_en":  "APT28",
                       "term_az":  "",
                       "summary_en":  "APT28 is a threat group that has been attributed to Russia\u0027s General Staff Main Intelligence Directorate (GRU) 85th Main Special Service Center (GTsSS) military unit 26165.",
                       "summary_az":  "",
@@ -1479,7 +1479,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1026",
-                      "term_en":  "Malteiro (G1026)",
+                      "term_en":  "Malteiro",
                       "term_az":  "",
                       "summary_en":  "Malteiro is a financially motivated criminal group that is likely based in Brazil and has been active since at least November 2019.",
                       "summary_az":  "",
@@ -1491,7 +1491,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1013",
-                      "term_en":  "Metador (G1013)",
+                      "term_en":  "Metador",
                       "term_az":  "",
                       "summary_en":  "Metador is a suspected cyber espionage group that was first reported in September 2022.",
                       "summary_az":  "",
@@ -1503,7 +1503,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1044",
-                      "term_en":  "APT42 (G1044)",
+                      "term_en":  "APT42",
                       "term_az":  "",
                       "summary_en":  "APT42 is an Iranian-sponsored threat group that conducts cyber espionage and surveillance.",
                       "summary_az":  "",
@@ -1515,7 +1515,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1023",
-                      "term_en":  "APT5 (G1023)",
+                      "term_en":  "APT5",
                       "term_az":  "",
                       "summary_en":  "APT5 is a China-based espionage actor that has been active since at least 2007 primarily targeting the telecommunications, aerospace, and defense industries throughout the U.S., Europe, and Asia.",
                       "summary_az":  "",
@@ -1527,7 +1527,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0117",
-                      "term_en":  "Fox Kitten (G0117)",
+                      "term_en":  "Fox Kitten",
                       "term_az":  "",
                       "summary_en":  "Fox Kitten is threat actor with a suspected nexus to the Iranian government that has been active since at least 2017 against entities in the Middle East, North Africa, Europe, Australia, and North America.",
                       "summary_az":  "",
@@ -1539,7 +1539,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0048",
-                      "term_en":  "RTM (G0048)",
+                      "term_en":  "RTM",
                       "term_az":  "",
                       "summary_en":  "RTM is a cybercriminal group that has been active since at least 2015 and is primarily interested in users of remote banking systems in Russia and neighboring countries.",
                       "summary_az":  "",
@@ -1551,7 +1551,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0005",
-                      "term_en":  "APT12 (G0005)",
+                      "term_en":  "APT12",
                       "term_az":  "",
                       "summary_en":  "APT12 is a threat group that has been attributed to China.",
                       "summary_az":  "",
@@ -1563,7 +1563,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0099",
-                      "term_en":  "APT-C-36 (G0099)",
+                      "term_en":  "APT-C-36",
                       "term_az":  "",
                       "summary_en":  "APT-C-36 is a suspected South American threat group that has engaged in espionage and financially motivated operations since at least 2018.",
                       "summary_az":  "",
@@ -1575,7 +1575,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0029",
-                      "term_en":  "Scarlet Mimic (G0029)",
+                      "term_en":  "Scarlet Mimic",
                       "term_az":  "",
                       "summary_en":  "Scarlet Mimic is a threat group that has targeted minority rights activists.",
                       "summary_az":  "",
@@ -1587,7 +1587,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0044",
-                      "term_en":  "Winnti Group (G0044)",
+                      "term_en":  "Winnti Group",
                       "term_az":  "",
                       "summary_en":  "Winnti Group is a threat group with Chinese origins that has been active since at least 2010.",
                       "summary_az":  "",
@@ -1599,7 +1599,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0131",
-                      "term_en":  "Tonto Team (G0131)",
+                      "term_en":  "Tonto Team",
                       "term_az":  "",
                       "summary_en":  "Tonto Team is a suspected Chinese state-sponsored cyber espionage threat group that has primarily targeted South Korea, Japan, Taiwan, and the United States since at least 2009; by 2020 they expanded operations to include other Asian as well as Eastern European countries.",
                       "summary_az":  "",
@@ -1611,7 +1611,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0115",
-                      "term_en":  "GOLD SOUTHFIELD (G0115)",
+                      "term_en":  "GOLD SOUTHFIELD",
                       "term_az":  "",
                       "summary_en":  "GOLD SOUTHFIELD is a financially motivated threat group active since at least 2018 that operates the REvil Ransomware-as-a Service (RaaS).",
                       "summary_az":  "",
@@ -1623,7 +1623,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0032",
-                      "term_en":  "Lazarus Group (G0032)",
+                      "term_en":  "Lazarus Group",
                       "term_az":  "",
                       "summary_en":  "Lazarus Group is a North Korean state-sponsored cyber threat group attributed to the Reconnaissance General Bureau (RGB).",
                       "summary_az":  "",
@@ -1635,7 +1635,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1032",
-                      "term_en":  "INC Ransom (G1032)",
+                      "term_en":  "INC Ransom",
                       "term_az":  "",
                       "summary_en":  "INC Ransom is a ransomware and data extortion threat group associated with the deployment of INC Ransomware that has been active since at least July 2023.",
                       "summary_az":  "",
@@ -1647,7 +1647,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1006",
-                      "term_en":  "Earth Lusca (G1006)",
+                      "term_en":  "Earth Lusca",
                       "term_az":  "",
                       "summary_en":  "Earth Lusca is a suspected China-based cyber espionage group that has been active since at least April 2019.",
                       "summary_az":  "",
@@ -1659,7 +1659,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0085",
-                      "term_en":  "FIN4 (G0085)",
+                      "term_en":  "FIN4",
                       "term_az":  "",
                       "summary_en":  "FIN4 is a financially-motivated threat group that has targeted confidential information related to the public financial market, particularly regarding healthcare and pharmaceutical companies, since at least 2013.",
                       "summary_az":  "",
@@ -1671,7 +1671,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0091",
-                      "term_en":  "Silence (G0091)",
+                      "term_en":  "Silence",
                       "term_az":  "",
                       "summary_en":  "Silence is a financially motivated threat actor targeting financial institutions in different countries.",
                       "summary_az":  "",
@@ -1683,7 +1683,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0054",
-                      "term_en":  "Sowbug (G0054)",
+                      "term_en":  "Sowbug",
                       "term_az":  "",
                       "summary_en":  "Sowbug is a threat group that has conducted targeted attacks against organizations in South America and Southeast Asia, particularly government entities, since at least 2015.",
                       "summary_az":  "",
@@ -1695,7 +1695,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0028",
-                      "term_en":  "Threat Group-1314 (G0028)",
+                      "term_en":  "Threat Group-1314",
                       "term_az":  "",
                       "summary_en":  "Threat Group-1314 is an unattributed threat group that has used compromised credentials to log into a victim\u0027s remote access infrastructure.",
                       "summary_az":  "",
@@ -1707,7 +1707,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0076",
-                      "term_en":  "Thrip (G0076)",
+                      "term_en":  "Thrip",
                       "term_az":  "",
                       "summary_en":  "Thrip is an espionage group that has targeted satellite communications, telecoms, and defense contractor companies in the U.S.",
                       "summary_az":  "",
@@ -1719,7 +1719,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0023",
-                      "term_en":  "APT16 (G0023)",
+                      "term_en":  "APT16",
                       "term_az":  "",
                       "summary_en":  "APT16 is a China-based threat group that has launched spearphishing campaigns targeting Japanese and Taiwanese organizations.",
                       "summary_az":  "",
@@ -1731,7 +1731,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1004",
-                      "term_en":  "LAPSUS$ (G1004)",
+                      "term_en":  "LAPSUS$",
                       "term_az":  "",
                       "summary_en":  "LAPSUS$ is cyber criminal threat group that has been active since at least mid-2021.",
                       "summary_az":  "",
@@ -1743,7 +1743,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0063",
-                      "term_en":  "BlackOasis (G0063)",
+                      "term_en":  "BlackOasis",
                       "term_az":  "",
                       "summary_en":  "BlackOasis is a Middle Eastern threat group that is believed to be a customer of Gamma Group.",
                       "summary_az":  "",
@@ -1755,7 +1755,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0080",
-                      "term_en":  "Cobalt Group (G0080)",
+                      "term_en":  "Cobalt Group",
                       "term_az":  "",
                       "summary_en":  "Cobalt Group is a financially motivated threat group that has primarily targeted financial institutions since at least 2016.",
                       "summary_az":  "",
@@ -1767,7 +1767,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0052",
-                      "term_en":  "CopyKittens (G0052)",
+                      "term_en":  "CopyKittens",
                       "term_az":  "",
                       "summary_en":  "CopyKittens is an Iranian cyber espionage group that has been operating since at least 2013.",
                       "summary_az":  "",
@@ -1779,7 +1779,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0102",
-                      "term_en":  "Wizard Spider (G0102)",
+                      "term_en":  "Wizard Spider",
                       "term_az":  "",
                       "summary_en":  "Wizard Spider is a Russia-based financially motivated threat group originally known for the creation and deployment of TrickBot since at least 2016.",
                       "summary_az":  "",
@@ -1791,7 +1791,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0021",
-                      "term_en":  "Molerats (G0021)",
+                      "term_en":  "Molerats",
                       "term_az":  "",
                       "summary_en":  "Molerats is an Arabic-speaking, politically-motivated threat group that has been operating since 2012.",
                       "summary_az":  "",
@@ -1803,7 +1803,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1047",
-                      "term_en":  "Velvet Ant (G1047)",
+                      "term_en":  "Velvet Ant",
                       "term_az":  "",
                       "summary_en":  "Velvet Ant is a threat actor operating since at least 2021.",
                       "summary_az":  "",
@@ -1815,7 +1815,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0134",
-                      "term_en":  "Transparent Tribe (G0134)",
+                      "term_en":  "Transparent Tribe",
                       "term_az":  "",
                       "summary_en":  "Transparent Tribe is a suspected Pakistan-based threat group that has been active since at least 2013, primarily targeting diplomatic, defense, and research organizations in India and Afghanistan.",
                       "summary_az":  "",
@@ -1827,7 +1827,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0136",
-                      "term_en":  "IndigoZebra (G0136)",
+                      "term_en":  "IndigoZebra",
                       "term_az":  "",
                       "summary_en":  "IndigoZebra is a suspected Chinese cyber espionage group that has been targeting Central Asian governments since at least 2014.",
                       "summary_az":  "",
@@ -1839,7 +1839,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1036",
-                      "term_en":  "Moonstone Sleet (G1036)",
+                      "term_en":  "Moonstone Sleet",
                       "term_az":  "",
                       "summary_en":  "Moonstone Sleet is a North Korean-linked threat actor executing both financially motivated attacks and espionage operations.",
                       "summary_az":  "",
@@ -1851,7 +1851,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0100",
-                      "term_en":  "Inception (G0100)",
+                      "term_en":  "Inception",
                       "term_az":  "",
                       "summary_en":  "Inception is a cyber espionage group active since at least 2014.",
                       "summary_az":  "",
@@ -1863,7 +1863,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1055",
-                      "term_en":  "VOID MANTICORE (G1055)",
+                      "term_en":  "VOID MANTICORE",
                       "term_az":  "",
                       "summary_en":  "VOID MANTICORE is a threat group assessed to operate on behalf of Iran’s Ministry of Intelligence and Security (MOIS).",
                       "summary_az":  "",
@@ -1875,7 +1875,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1040",
-                      "term_en":  "Play (G1040)",
+                      "term_en":  "Play",
                       "term_az":  "",
                       "summary_en":  "Play is a ransomware group that has been active since at least 2022 deploying Playcrypt ransomware against the business, government, critical infrastructure, healthcare, and media sectors in North America, South America, and Europe.",
                       "summary_az":  "",
@@ -1887,7 +1887,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0056",
-                      "term_en":  "PROMETHIUM (G0056)",
+                      "term_en":  "PROMETHIUM",
                       "term_az":  "",
                       "summary_en":  "PROMETHIUM is an activity group focused on espionage that has been active since at least 2012.",
                       "summary_az":  "",
@@ -1899,7 +1899,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0013",
-                      "term_en":  "APT30 (G0013)",
+                      "term_en":  "APT30",
                       "term_az":  "",
                       "summary_en":  "APT30 is a threat group suspected to be associated with the Chinese government.",
                       "summary_az":  "",
@@ -1911,7 +1911,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1001",
-                      "term_en":  "HEXANE (G1001)",
+                      "term_en":  "HEXANE",
                       "term_az":  "",
                       "summary_en":  "HEXANE is a cyber espionage threat group that has targeted oil \u0026 gas, telecommunications, aviation, and internet service provider organizations since at least 2017.",
                       "summary_az":  "",
@@ -1923,7 +1923,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0017",
-                      "term_en":  "DragonOK (G0017)",
+                      "term_en":  "DragonOK",
                       "term_az":  "",
                       "summary_en":  "DragonOK is a threat group that has targeted Japanese organizations with phishing emails.",
                       "summary_az":  "",
@@ -1935,7 +1935,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1034",
-                      "term_en":  "Daggerfly (G1034)",
+                      "term_en":  "Daggerfly",
                       "term_az":  "",
                       "summary_en":  "Daggerfly is a People\u0027s Republic of China-linked APT entity active since at least 2012.",
                       "summary_az":  "",
@@ -1947,7 +1947,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0075",
-                      "term_en":  "Rancor (G0075)",
+                      "term_en":  "Rancor",
                       "term_az":  "",
                       "summary_en":  "Rancor is a threat group that has led targeted campaigns against the South East Asia region.",
                       "summary_az":  "",
@@ -1959,7 +1959,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0090",
-                      "term_en":  "WIRTE (G0090)",
+                      "term_en":  "WIRTE",
                       "term_az":  "",
                       "summary_en":  "WIRTE is a cyberespionage actor, believed to be a subgroup of the Hamas-affiliated Gaza Cybergang, that has been active since at least August 2018.",
                       "summary_az":  "",
@@ -1971,7 +1971,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0068",
-                      "term_en":  "PLATINUM (G0068)",
+                      "term_en":  "PLATINUM",
                       "term_az":  "",
                       "summary_en":  "PLATINUM is an activity group that has targeted victims since at least 2009.",
                       "summary_az":  "",
@@ -1983,7 +1983,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0059",
-                      "term_en":  "Magic Hound (G0059)",
+                      "term_en":  "Magic Hound",
                       "term_az":  "",
                       "summary_en":  "Magic Hound is an Iranian-sponsored threat group that conducts long term, resource-intensive cyber espionage operations, likely on behalf of the Islamic Revolutionary Guard Corps.",
                       "summary_az":  "",
@@ -1995,7 +1995,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0130",
-                      "term_en":  "Ajax Security Team (G0130)",
+                      "term_en":  "Ajax Security Team",
                       "term_az":  "",
                       "summary_en":  "Ajax Security Team is a group that has been active since at least 2010 and believed to be operating out of Iran.",
                       "summary_az":  "",
@@ -2007,7 +2007,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0027",
-                      "term_en":  "Threat Group-3390 (G0027)",
+                      "term_en":  "Threat Group-3390",
                       "term_az":  "",
                       "summary_en":  "Threat Group-3390 is a Chinese threat group that has extensively used strategic Web compromises to target victims.",
                       "summary_az":  "",
@@ -2019,7 +2019,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0064",
-                      "term_en":  "APT33 (G0064)",
+                      "term_en":  "APT33",
                       "term_az":  "",
                       "summary_en":  "APT33 is a suspected Iranian threat group that has carried out operations since at least 2013.",
                       "summary_az":  "",
@@ -2031,7 +2031,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0051",
-                      "term_en":  "FIN10 (G0051)",
+                      "term_en":  "FIN10",
                       "term_az":  "",
                       "summary_en":  "FIN10 is a financially motivated threat group that has targeted organizations in North America since at least 2013 through 2016.",
                       "summary_az":  "",
@@ -2043,7 +2043,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0061",
-                      "term_en":  "FIN8 (G0061)",
+                      "term_en":  "FIN8",
                       "term_az":  "",
                       "summary_en":  "FIN8 is a financially motivated threat group that has been active since at least January 2016, and known for targeting organizations in the hospitality, retail, entertainment, insurance, technology, chemical, and financial sectors.",
                       "summary_az":  "",
@@ -2055,7 +2055,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1016",
-                      "term_en":  "FIN13 (G1016)",
+                      "term_en":  "FIN13",
                       "term_az":  "",
                       "summary_en":  "FIN13 is a financially motivated cyber threat group that has targeted the financial, retail, and hospitality industries in Mexico and Latin America, as early as 2016.",
                       "summary_az":  "",
@@ -2067,7 +2067,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0073",
-                      "term_en":  "APT19 (G0073)",
+                      "term_en":  "APT19",
                       "term_az":  "",
                       "summary_en":  "APT19 is a Chinese-based threat group that has targeted a variety of industries, including defense, finance, energy, pharmaceutical, telecommunications, high tech, education, manufacturing, and legal services.",
                       "summary_az":  "",
@@ -2079,7 +2079,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0011",
-                      "term_en":  "PittyTiger (G0011)",
+                      "term_en":  "PittyTiger",
                       "term_az":  "",
                       "summary_en":  "PittyTiger is a threat group believed to operate out of China that uses multiple different types of malware to maintain command and control.",
                       "summary_az":  "",
@@ -2091,7 +2091,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g0133",
-                      "term_en":  "Nomadic Octopus (G0133)",
+                      "term_en":  "Nomadic Octopus",
                       "term_az":  "",
                       "summary_en":  "Nomadic Octopus is a Russian-speaking cyber espionage threat group that has primarily targeted Central Asia, including local governments, diplomatic missions, and individuals, since at least 2014.",
                       "summary_az":  "",
@@ -2103,7 +2103,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1056",
-                      "term_en":  "TeamPCP (G1056)",
+                      "term_en":  "TeamPCP",
                       "term_az":  "",
                       "summary_en":  "TeamPCP is a financially-motivated, cloud-native threat group that has been active since at least September 2025.",
                       "summary_az":  "",
@@ -2115,7 +2115,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1057",
-                      "term_en":  "ShinyHunters (G1057)",
+                      "term_en":  "ShinyHunters",
                       "term_az":  "",
                       "summary_en":  "ShinyHunters is a cyber criminal collective that has been active since at least 2019 operating under the ShinyCorp persona.",
                       "summary_az":  "",
@@ -2127,7 +2127,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1058",
-                      "term_en":  "The Gentlemen (G1058)",
+                      "term_en":  "The Gentlemen",
                       "term_az":  "",
                       "summary_en":  "The Gentlemen is a group that maintains the The Gentlemen Ransomware-as-a-service (RaaS).",
                       "summary_az":  "",
@@ -2139,7 +2139,7 @@
                   {
                       "topic":  "mitre-groups",
                       "slug":  "attack-g1059",
-                      "term_en":  "NIMBUS MANTICORE (G1059)",
+                      "term_en":  "NIMBUS MANTICORE",
                       "term_az":  "",
                       "summary_en":  "NIMBUS MANTICORE is a State Sponsored cyber espionage group associated with the Iranian Regime specifically the Iranian Revolutionary Guard Corps (IRGC).",
                       "summary_az":  "",
