@@ -327,9 +327,18 @@
       if (m.status === "recognizing text") status("ph.ocrReading", 20 + m.progress * 80);
       else if (typeof m.progress === "number") status("ph.ocrLoading", 2 + m.progress * 18);
     }
+    /* Tesseract downloads a worker and its WebAssembly engine while it runs.
+       Fixed versions here, so it never quietly loads newer code. Must match the
+       tesseract.js version in phishing-checker.html. Language data keeps
+       Tesseract's own versioned jsdelivr address (@tesseract.js-data/…/4.0.0). */
+    var ocrOptions = {
+      logger: logger,
+      workerPath: "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js",
+      corePath: "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1"
+    };
     try {
-      try { worker = await window.Tesseract.createWorker(["eng", "aze"], 1, { logger: logger }); }
-      catch (langErr) { worker = await window.Tesseract.createWorker("eng", 1, { logger: logger }); }
+      try { worker = await window.Tesseract.createWorker(["eng", "aze"], 1, ocrOptions); }
+      catch (langErr) { worker = await window.Tesseract.createWorker("eng", 1, ocrOptions); }
       var out = await worker.recognize(blob);
       var text = (out.data.text || "").trim();
       if (!text) { status("ph.ocrNone"); SS.toast(SS.t("ph.ocrNone"), "bad"); }
