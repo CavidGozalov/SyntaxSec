@@ -326,8 +326,12 @@
     setLock: function (inventoryId, locked) {
       return rpc(FX.fn.setLock, { p_inventory_id: inventoryId, p_locked: !!locked });
     },
-    equipFrame: function (inventoryId) {
-      return rpc(FX.fn.equip, { p_inventory_id: inventoryId || null });
+    /* Equip a frame (or take it off with null) and redraw the top bar's avatar ring. */
+    equipFrame: async function (inventoryId) {
+      var frame = await rpc(FX.fn.equip, { p_inventory_id: inventoryId || null });
+      SS.auth.setFrame(frame ? frame.inventory_id : null, frame ? frame.rarity : null);
+      SS.renderNav();
+      return frame;
     },
 
     /* Public link of an item picture in Supabase Storage ("" if none). */

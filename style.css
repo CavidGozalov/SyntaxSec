@@ -649,6 +649,23 @@ footer.foot a { color: var(--dim); text-decoration: none; margin-left: 14px; } f
 .charge .btn.sm { padding: 5px 10px; font-size: .78rem; }
 .qotd-opt.removed, .qotd-opt.removed:disabled { opacity: .38; text-decoration: line-through; }
 .qotd-opt.removed .key { text-decoration: none; }
+
+/* Avatar frames: a ring in the frame's rarity colour (the r-* class sets --r),
+   with a gap in the page colour. The mythic ring also glows. */
+.avatar.framed { overflow: visible; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--r); }
+.avatar.framed img { border-radius: 50%; }
+.avatar.xl.framed { box-shadow: 0 0 0 3px var(--surface), 0 0 0 7px var(--r); }
+.avatar.framed.r-mythic { animation: frame-glow 2.6s ease-in-out infinite; }
+@keyframes frame-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  50% { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--mythic) 70%, transparent)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar.framed.r-mythic { animation: none; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--mythic) 55%, transparent)); }
+}
+.user-chip .avatar.framed { margin: 2px; }
+.frame-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+.frame-opt .avatar { width: 32px; height: 32px; margin: 4px; }
 .inv-group > .row { margin-bottom: 10px; }
 
 .streak-stats { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }

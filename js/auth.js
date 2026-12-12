@@ -68,6 +68,23 @@
       return key && SS.AVATAR_KEYS.indexOf(key) !== -1 ? key : null;
     },
 
+    /* Rarity of the equipped avatar frame ("rare", …), or null for no ring.
+       The frame is an inventory copy (sql/T3_items_and_effects.sql); it only
+       counts while the avatar_frame effect is switched on by an admin. */
+    frameRarity: function () {
+      var f = auth.profile && auth.profile.frame;
+      if (!f || f.effect_key !== "avatar_frame" || !f.fx || !f.fx.enabled || !f.item) return null;
+      return /^[a-z]+$/.test(f.item.rarity || "") ? f.item.rarity : null;
+    },
+    /* Local copy only: the database value is changed by the equip_frame function. */
+    setFrame: function (inventoryId, rarity) {
+      if (!auth.profile) return;
+      auth.profile = Object.assign({}, auth.profile, {
+        equipped_frame_id: inventoryId || null,
+        frame: inventoryId && rarity ? { effect_key: "avatar_frame", item: { rarity: rarity }, fx: { enabled: true } } : null
+      });
+    },
+
     /* The title the user chose to show (a row from the titles table), or null. */
     title: function () {
       var id = auth.profile && auth.profile[SS.DAILY_DB.col.selectedTitle];
@@ -85,15 +102,20 @@
       var D = SS.DAILY_DB, base = "id, username, email, role, created_at";
       try {
         /* The title names load in parallel so they do not delay the page. */
+        /* The equipped frame comes in the same request: the frame copy, its
+           item's rarity and whether the frame effect is switched on. */
+        var frame = ", equipped_frame_id, frame:user_inventory!profiles_equipped_frame_fkey(effect_key, item:reward_items(rarity), fx:item_effect_types(enabled))";
         var both = await Promise.all([
-          sb.from("profiles").select(base + ", avatar_key, " + D.col.selectedTitle).eq("id", auth.user.id).maybeSingle(),
+          sb.from("profiles").select(base + ", avatar_key, " + D.col.selectedTitle + frame).eq("id", auth.user.id).maybeSingle(),
           sb.from(D.table.titles).select(D.col.titles)
         ]);
         var res = both[0];
         auth.titles = both[1].error ? [] : (both[1].data || []);
-        /* Until sql/phase2_daily_progression.sql has been run the selected_title_id
-           column does not exist; until sql/phase1_account_basics.sql has been run
+        /* Until sql/T3_items_and_effects.sql has been run equipped_frame_id does not
+           exist; until sql/phase2_daily_progression.sql has been run neither does
+           selected_title_id; until sql/phase1_account_basics.sql has been run
            avatar_key does not exist either. Fall back one step at a time. */
+        if (res.error) res = await sb.from("profiles").select(base + ", avatar_key, " + D.col.selectedTitle).eq("id", auth.user.id).maybeSingle();
         if (res.error) res = await sb.from("profiles").select(base + ", avatar_key").eq("id", auth.user.id).maybeSingle();
         if (res.error) res = await sb.from("profiles").select(base).eq("id", auth.user.id).maybeSingle();
         auth.profile = res.error ? null : res.data;

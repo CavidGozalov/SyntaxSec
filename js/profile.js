@@ -17,7 +17,12 @@
       "profile.needSql": "Avatars are not enabled in the database yet. The site administrator needs to run sql/phase1_account_basics.sql in Supabase.",
       "avatar.none": "My initial", "avatar.shield": "Shield", "avatar.lock": "Padlock", "avatar.key": "Key",
       "avatar.terminal": "Terminal", "avatar.fingerprint": "Fingerprint", "avatar.robot": "Robot", "avatar.bug": "Bug",
-      "avatar.eye": "Eye", "avatar.firewall": "Firewall", "avatar.chip": "Chip", "avatar.radar": "Radar", "avatar.wifi": "Wi-Fi"
+      "avatar.eye": "Eye", "avatar.firewall": "Firewall", "avatar.chip": "Chip", "avatar.radar": "Radar", "avatar.wifi": "Wi-Fi",
+      "profile.frameH": "Avatar frame",
+      "profile.frameP": "Frames come from your inventory. Pick one to show as a ring around your avatar.",
+      "profile.frameNone": "No frame",
+      "profile.frameEmpty": "You have no frames yet. Earn them through milestones on the Daily page.",
+      "profile.frameSaved": "Frame saved."
     },
     az: {
       "profile.title": "Profil", "profile.h1": "Profiliniz",
@@ -29,7 +34,12 @@
       "profile.needSql": "Avatarlar verilənlər bazasında hələ aktiv deyil. Sayt administratoru Supabase-də sql/phase1_account_basics.sql skriptini işə salmalıdır.",
       "avatar.none": "Baş hərfim", "avatar.shield": "Qalxan", "avatar.lock": "Qıfıl", "avatar.key": "Açar",
       "avatar.terminal": "Terminal", "avatar.fingerprint": "Barmaq izi", "avatar.robot": "Robot", "avatar.bug": "Böcək",
-      "avatar.eye": "Göz", "avatar.firewall": "Faervol", "avatar.chip": "Çip", "avatar.radar": "Radar", "avatar.wifi": "Wi-Fi"
+      "avatar.eye": "Göz", "avatar.firewall": "Faervol", "avatar.chip": "Çip", "avatar.radar": "Radar", "avatar.wifi": "Wi-Fi",
+      "profile.frameH": "Avatar çərçivəsi",
+      "profile.frameP": "Çərçivələr inventarınızdan gəlir. Avatarınızın ətrafında halqa kimi göstərmək üçün birini seçin.",
+      "profile.frameNone": "Çərçivəsiz",
+      "profile.frameEmpty": "Hələ çərçivəniz yoxdur. Onları Günün sualı səhifəsindəki mərhələlərlə qazanın.",
+      "profile.frameSaved": "Çərçivə yadda saxlanıldı."
     }
   });
 
@@ -47,7 +57,7 @@
 
   function render() {
     var name = SS.auth.displayName();
-    document.getElementById("profile-avatar").innerHTML = SS.avatarHtml(selected, name, "xl");
+    document.getElementById("profile-avatar").innerHTML = SS.avatarHtml(selected, name, "xl", SS.auth.frameRarity());
     document.getElementById("profile-name").textContent = name;
     document.getElementById("profile-email").textContent = (SS.auth.user && SS.auth.user.email) || "";
     grid.innerHTML = [null].concat(SS.AVATAR_KEYS).map(function (key) {
@@ -59,6 +69,93 @@
     save.disabled = selected === SS.auth.avatarKey();
     if (msgState) msg.textContent = SS.t(msgState.key);
     renderTitles();
+    renderFrames();
+  }
+
+  /* ---------- avatar frame picker (Task 3) ----------
+     Built here rather than in profile.html, so the panel only appears once the
+     frames have loaded and the frame effect is switched on. One option per frame
+     item the user owns; equipping goes through the equip_frame database function. */
+  var sb = window._supabase;
+  var frames = { rows: null, busy: false, msg: null, box: null };
+
+  function frameBox() {
+    if (frames.box) return frames.box;
+    var section = document.createElement("section");
+    section.className = "panel";
+    section.style.marginTop = "22px";
+    section.setAttribute("aria-labelledby", "frame-label");
+    var h = document.createElement("h3"); h.id = "frame-label";
+    var p = document.createElement("p"); p.className = "dim small";
+    var list = document.createElement("div"); list.className = "title-list frame-list"; list.setAttribute("role", "radiogroup"); list.setAttribute("aria-labelledby", "frame-label");
+    var note = document.createElement("p"); note.className = "form-msg"; note.setAttribute("role", "status"); note.setAttribute("aria-live", "polite");
+    section.append(h, p, list, note);
+    grid.closest(".panel").after(section);
+    list.addEventListener("click", function (e) {
+      var opt = e.target.closest("[data-frame]");
+      if (opt && !opt.disabled && opt.getAttribute("aria-checked") !== "true") equip(opt.getAttribute("data-frame"));
+    });
+    frames.box = { section: section, h: h, p: p, list: list, note: note };
+    return frames.box;
+  }
+
+  function renderFrames() {
+    if (!frames.rows) return;
+    var box = frameBox(), name = SS.auth.displayName(), key = SS.auth.avatarKey();
+    var current = SS.auth.profile && SS.auth.profile.equipped_frame_id;
+    box.h.textContent = SS.t("profile.frameH");
+    box.p.textContent = SS.t(frames.rows.length ? "profile.frameP" : "profile.frameEmpty");
+    box.note.textContent = frames.msg ? SS.t(frames.msg.key) : "";
+    box.note.className = "form-msg" + (frames.msg && frames.msg.kind ? " " + frames.msg.kind : "");
+    var options = [{ id: "", rarity: null, label: SS.t("profile.frameNone"), on: !current }].concat(frames.rows.map(function (f) {
+      return { id: f.ids[0], rarity: f.item.rarity, label: SS.L(f.item, "name"), sub: SS.t("rarity." + f.item.rarity), on: f.ids.indexOf(current) !== -1 };
+    }));
+    box.list.innerHTML = options.map(function (o) {
+      return '<button class="title-opt frame-opt" type="button" role="radio" aria-checked="' + o.on + '" data-frame="' + o.id + '"' +
+        (frames.busy ? " disabled" : "") + ">" + SS.avatarHtml(key, name, "", o.rarity) +
+        '<span class="grow"><b>' + SS.esc(o.label) + "</b>" + (o.sub ? "<span>" + SS.esc(o.sub) + "</span>" : "") + "</span>" +
+        '<span class="state" aria-hidden="true">' + (o.on ? "✓" : "") + "</span></button>";
+    }).join("");
+  }
+
+  async function loadFrames() {
+    if (!sb) return;
+    try {
+      var res = await Promise.all([
+        sb.from("user_inventory").select("id, item:reward_items(id, name_en, name_az, rarity)")
+          .eq("user_id", SS.auth.user.id).eq("effect_key", "avatar_frame").order("obtained_at"),
+        sb.from("item_effect_types").select("enabled").eq("key", "avatar_frame").maybeSingle()
+      ]);
+      /* Before sql/T3_items_and_effects.sql, or with frames switched off: no panel. */
+      if (res[0].error || res[1].error || !res[1].data || !res[1].data.enabled) return;
+      var byItem = {};
+      (res[0].data || []).forEach(function (row) {
+        if (!row.item) return;
+        var f = byItem[row.item.id] = byItem[row.item.id] || { item: row.item, ids: [] };
+        f.ids.push(row.id);
+      });
+      var order = SS.daily ? SS.daily.RARITIES : [];
+      frames.rows = Object.keys(byItem).map(function (k) { return byItem[k]; })
+        .sort(function (a, b) { return order.indexOf(a.item.rarity) - order.indexOf(b.item.rarity); });
+      renderFrames();
+    } catch (err) { console.error(err); }
+  }
+
+  async function equip(rawId) {
+    var id = rawId === "" ? null : Number(rawId);
+    frames.busy = true; frames.msg = { key: "title.saving" }; renderFrames();
+    try {
+      var frame = await SS.daily.equipFrame(id);
+      SS.auth.setFrame(frame ? frame.inventory_id : null, frame ? frame.rarity : null);
+      SS.renderNav();
+      frames.msg = { key: "profile.frameSaved", kind: "ok" };
+    } catch (err) {
+      console.error(err);
+      frames.msg = { key: SS.daily.errorKey(err), kind: "bad" };
+    }
+    frames.busy = false;
+    render();
+    var checked = frames.box && frames.box.list.querySelector('[aria-checked="true"]'); if (checked) checked.focus();
   }
 
   /* ---------- title picker ---------- */
@@ -162,5 +259,6 @@
     selected = SS.auth.avatarKey();
     render();
     loadTitles();
+    loadFrames();
   });
 })();

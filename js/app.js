@@ -235,9 +235,11 @@
     }
   });
 
-  /* Avatar markup: the chosen preset (assets/avatars/<key>.svg) or the name's initial. */
-  SS.avatarHtml = function (key, name, extraClass) {
-    var cls = "avatar" + (extraClass ? " " + extraClass : "");
+  /* Avatar markup: the chosen preset (assets/avatars/<key>.svg) or the name's initial.
+     frame: the rarity of an equipped avatar frame ("rare", …) draws a ring in that colour. */
+  SS.avatarHtml = function (key, name, extraClass, frame) {
+    var cls = "avatar" + (extraClass ? " " + extraClass : "") +
+      (frame && /^[a-z]+$/.test(frame) ? " framed r-" + frame : "");
     if (key && SS.AVATAR_KEYS.indexOf(key) !== -1) {
       return '<span class="' + cls + ' has-img" aria-hidden="true"><img src="assets/avatars/' + key + '.svg" alt="" width="64" height="64"></span>';
     }
@@ -291,7 +293,7 @@
     if (user) {
       var name = SS.auth.displayName(), title = SS.auth.title();
       account = '<a class="user-chip" href="profile.html"' + (page === "profile" ? ' aria-current="page"' : "") + ' title="' + SS.esc(SS.t("nav.account", { name: name })) + '" aria-label="' + SS.esc(SS.t("nav.profileOf", { name: name })) + '">' +
-        SS.avatarHtml(SS.auth.avatarKey(), name) + '<span class="who"><span class="name">' + SS.esc(name) + "</span>" +
+        SS.avatarHtml(SS.auth.avatarKey(), name, "", SS.auth.frameRarity()) +'<span class="who"><span class="name">' + SS.esc(name) + "</span>" +
         (title ? '<span class="title">' + SS.esc(SS.L(title, "name")) + "</span>" : "") + "</span></a>" +
         '<button class="btn ghost sm" type="button" id="logout-btn" data-i18n="nav.logout"></button>';
     } else if (page === "home") {
