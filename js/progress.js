@@ -59,7 +59,25 @@
       "arch.right": "Answered correctly", "arch.wrongA": "Answered incorrectly", "arch.todo": "Not answered",
 
       "inv.h": "Inventory", "inv.total": "{n} items", "inv.one": "1 item", "inv.empty": "No items yet. Answer today's question to earn your first one.",
-      "rarity.common": "Common", "rarity.uncommon": "Uncommon", "rarity.rare": "Rare", "rarity.epic": "Epic", "rarity.legendary": "Legendary",
+      "rarity.common": "Common", "rarity.uncommon": "Uncommon", "rarity.rare": "Rare", "rarity.epic": "Epic", "rarity.legendary": "Legendary", "rarity.mythic": "Mythic",
+      "inv.charged": "Charged", "inv.retired": "Retired",
+      "inv.covers1": "Covers 1 missed day", "inv.coversN": "Covers {n} missed days",
+      "inv.uses1": "1 use left", "inv.usesN": "{n} uses left",
+      "inv.auto": "Used automatically if you miss a day.", "inv.lockedNote": "Locked: never used automatically.",
+      "inv.lock": "Lock", "inv.unlock": "Unlock", "inv.lockAria": "Lock or unlock {name}",
+      "inv.useHint": "Use on today's question", "inv.useHintOff": "Today's question is already answered or has a hint.",
+      "inv.equip": "Equip", "inv.unequip": "Take off", "inv.equipped": "Equipped",
+      "inv.fxOff": "This effect is switched off for now.",
+      "inv.lockedToast": "Locked. It won't be used automatically.", "inv.unlockedToast": "Unlocked.",
+      "inv.equippedToast": "Frame equipped.", "inv.unequippedToast": "Frame taken off.",
+      "hint.btn": "💡 Use a hint ({n} left)", "hint.using": "Using hint…",
+      "hint.used": "Two wrong answers were removed.", "hint.removed": "removed by a hint",
+      "daily.rewardMilestone": "Milestone reward", "daily.milestoneToast": "Milestone reward: {name}",
+      "daily.errHintUsed": "You already used a hint on this question.",
+      "daily.errNoHint": "You have no unlocked hints. Unlock one in your inventory.",
+      "daily.errHintImpossible": "A hint can't be used on this question.",
+      "daily.errFxOff": "This effect is switched off right now.",
+      "daily.errItemGone": "That item was not found in your inventory.",
 
       "title.h": "Title", "title.p": "Titles unlock as you answer questions and keep streaks. Choose one to show next to your name.",
       "title.none": "No title", "title.locked": "Locked", "title.saved": "Title saved.", "title.saving": "Saving…",
@@ -121,7 +139,25 @@
       "arch.right": "Düzgün cavablanıb", "arch.wrongA": "Səhv cavablanıb", "arch.todo": "Cavablanmayıb",
 
       "inv.h": "İnventar", "inv.total": "{n} əşya", "inv.one": "1 əşya", "inv.empty": "Hələ əşya yoxdur. İlk əşyanı qazanmaq üçün bugünkü suala cavab ver.",
-      "rarity.common": "Adi", "rarity.uncommon": "Qeyri-adi", "rarity.rare": "Nadir", "rarity.epic": "Epik", "rarity.legendary": "Əfsanəvi",
+      "rarity.common": "Adi", "rarity.uncommon": "Qeyri-adi", "rarity.rare": "Nadir", "rarity.epic": "Epik", "rarity.legendary": "Əfsanəvi", "rarity.mythic": "Mifik",
+      "inv.charged": "Yüklü", "inv.retired": "Dövriyyədən çıxıb",
+      "inv.covers1": "1 buraxılmış günü örtür", "inv.coversN": "{n} buraxılmış günü örtür",
+      "inv.uses1": "1 istifadə qalıb", "inv.usesN": "{n} istifadə qalıb",
+      "inv.auto": "Bir gün buraxsan, avtomatik istifadə olunur.", "inv.lockedNote": "Kilidlidir: avtomatik istifadə olunmur.",
+      "inv.lock": "Kilidlə", "inv.unlock": "Kilidi aç", "inv.lockAria": "{name}: kilidlə və ya kilidi aç",
+      "inv.useHint": "Bugünkü sualda istifadə et", "inv.useHintOff": "Bugünkü suala artıq cavab verilib və ya ipucu istifadə olunub.",
+      "inv.equip": "Tax", "inv.unequip": "Çıxar", "inv.equipped": "Taxılıb",
+      "inv.fxOff": "Bu effekt hazırda söndürülüb.",
+      "inv.lockedToast": "Kilidləndi. Avtomatik istifadə olunmayacaq.", "inv.unlockedToast": "Kilid açıldı.",
+      "inv.equippedToast": "Çərçivə taxıldı.", "inv.unequippedToast": "Çərçivə çıxarıldı.",
+      "hint.btn": "💡 İpucu istifadə et ({n} qalıb)", "hint.using": "İpucu istifadə olunur…",
+      "hint.used": "İki yanlış cavab silindi.", "hint.removed": "ipucu ilə silinib",
+      "daily.rewardMilestone": "Mərhələ mükafatı", "daily.milestoneToast": "Mərhələ mükafatı: {name}",
+      "daily.errHintUsed": "Bu sualda artıq ipucu istifadə etmisən.",
+      "daily.errNoHint": "Kilidsiz ipucun yoxdur. İnventarda birinin kilidini aç.",
+      "daily.errHintImpossible": "Bu sualda ipucu istifadə etmək olmur.",
+      "daily.errFxOff": "Bu effekt hazırda söndürülüb.",
+      "daily.errItemGone": "Bu əşya inventarında tapılmadı.",
 
       "title.h": "Titul", "title.p": "Titullar suallara cavab verdikcə və seriya saxladıqca açılır. Adının yanında göstərmək üçün birini seç.",
       "title.none": "Titulsuz", "title.locked": "Kilidli", "title.saved": "Titul yadda saxlanıldı.", "title.saving": "Yadda saxlanılır…",
@@ -150,8 +186,35 @@
     restore_not_needed: "daily.errRestoreNotNeeded",
     restore_not_consecutive: "daily.errRestoreGap",
     restore_none_left: "daily.errRestoreNone",
-    title_locked: "daily.errTitleLocked"
+    title_locked: "daily.errTitleLocked",
+    hint_already_used: "daily.errHintUsed",
+    no_hint_available: "daily.errNoHint",
+    hint_not_possible: "daily.errHintImpossible",
+    effect_disabled: "daily.errFxOff",
+    item_not_found: "daily.errItemGone"
   };
+
+  /* Task 3 (sql/T3_items_and_effects.sql): item effects. Kept here so js/auth.js,
+     which every page loads, does not need these longer column lists. */
+  var FX = {
+    fn: { useHint: "use_qotd_hint", setLock: "set_item_lock", equip: "equip_frame" },
+    col: {
+      copies: "id, item_id, obtained_at, effect_key, power, uses_left, locked",
+      items: "id, slug, name_en, name_az, lesson_en, lesson_az, type, rarity, icon, image_path, active",
+      types: "key, name_en, name_az, kind, power_unit, enabled, sort_order"
+    },
+    table: { types: "item_effect_types" },
+    bucket: "item-images"
+  };
+
+  /* An item picture that fails to load (deleted, blocked, offline) falls back to
+     the item's emoji. Inline onerror="" is blocked by our CSP, so one listener
+     catches the error events of every item picture on the page. */
+  document.addEventListener("error", function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== "IMG" || !img.hasAttribute("data-item-img")) return;
+    img.replaceWith(document.createTextNode(img.getAttribute("data-fallback") || "🎁"));
+  }, true);
 
   async function rpc(fn, args) {
     if (!sb) throw new Error("offline");
@@ -161,7 +224,10 @@
   }
 
   var daily = (SS.daily = {
-    RARITIES: ["legendary", "epic", "rare", "uncommon", "common"],
+    RARITIES: ["mythic", "legendary", "epic", "rare", "uncommon", "common"],
+
+    /* Effect types by key ({ streak_freeze: {...}, ... }), filled by inventory(). */
+    effectTypes: {},
 
     /* The database error code ("already_answered", …) or "" for anything else. */
     code: function (err) {
@@ -208,30 +274,84 @@
       return data;
     },
 
-    /* The user's items grouped by rarity: [{ rarity, total, items: [{ item, count }] }]. */
+    /* The user's items grouped by rarity:
+       { total, copies, groups: [{ rarity, total, items: [{ item, count, charges }] }] }
+       "copies" is every owned copy; "charges" are the copies of one item that still
+       carry an effect (unused freezes and hints, and frames, which never run out). */
     inventory: async function () {
       if (!sb) throw new Error("offline");
       var res = await Promise.all([
-        sb.from(DB.table.inventory).select(DB.col.inventory).eq(DB.col.inventoryUser, SS.auth.user.id),
-        sb.from(DB.table.items).select(DB.col.items)
+        sb.from(DB.table.inventory).select(FX.col.copies).eq(DB.col.inventoryUser, SS.auth.user.id).order("obtained_at"),
+        sb.from(DB.table.items).select(FX.col.items),
+        sb.from(FX.table.types).select(FX.col.types)
       ]);
-      if (res[0].error) throw res[0].error;
-      if (res[1].error) throw res[1].error;
-      var counts = {};
-      (res[0].data || []).forEach(function (row) { var id = row[DB.col.inventoryItem]; counts[id] = (counts[id] || 0) + 1; });
+      res.forEach(function (r) { if (r.error) throw r.error; });
+      var types = {};
+      (res[2].data || []).forEach(function (fx) { types[fx.key] = fx; });
+      daily.effectTypes = types;
+
+      var copies = res[0].data || [], byItem = {};
+      copies.forEach(function (c) { (byItem[c.item_id] = byItem[c.item_id] || []).push(c); });
       var groups = daily.RARITIES.map(function (rarity) { return { rarity: rarity, total: 0, items: [] }; });
       (res[1].data || []).forEach(function (item) {
-        var n = counts[item.id]; if (!n) return;
+        var own = byItem[item.id]; if (!own) return;
         var group = groups[daily.RARITIES.indexOf(item.rarity)]; if (!group) return;
-        group.items.push({ item: item, count: n }); group.total += n;
+        group.items.push({ item: item, count: own.length, charges: own.filter(daily.isCharged) });
+        group.total += own.length;
       });
       groups.forEach(function (g) { g.items.sort(function (a, b) { return a.item.id - b.item.id; }); });
-      return { total: (res[0].data || []).length, groups: groups.filter(function (g) { return g.total; }) };
+      return { total: copies.length, copies: copies, groups: groups.filter(function (g) { return g.total; }) };
     },
 
-    /* Keep the cached profile (and so the navbar) in step with a progress object. */
-    applyProgress: function (progress) {
+    /* Does this copy still carry its effect? */
+    isCharged: function (copy) {
+      if (!copy || !copy.effect_key) return false;
+      var fx = daily.effectTypes[copy.effect_key];
+      if (fx && fx.power_unit === "none") return true;
+      return (copy.uses_left || 0) > 0;
+    },
+
+    /* How many hint uses can be spent now (unlocked copies, effect switched on). */
+    hintsLeft: function (copies) {
+      var fx = daily.effectTypes.qotd_hint;
+      if (!fx || !fx.enabled) return 0;
+      return (copies || []).reduce(function (sum, c) {
+        return sum + (c.effect_key === "qotd_hint" && !c.locked ? Math.max(c.uses_left || 0, 0) : 0);
+      }, 0);
+    },
+
+    useHint: function (date, inventoryId) {
+      return rpc(FX.fn.useHint, { p_date: date, p_inventory_id: inventoryId || null });
+    },
+    setLock: function (inventoryId, locked) {
+      return rpc(FX.fn.setLock, { p_inventory_id: inventoryId, p_locked: !!locked });
+    },
+    equipFrame: function (inventoryId) {
+      return rpc(FX.fn.equip, { p_inventory_id: inventoryId || null });
+    },
+
+    /* Public link of an item picture in Supabase Storage ("" if none). */
+    imageUrl: function (path) {
+      if (!path || !sb) return "";
+      return sb.storage.from(FX.bucket).getPublicUrl(path).data.publicUrl || "";
+    },
+
+    /* Effect name in the current language ("Streak Freeze"), from the database. */
+    effectName: function (key) {
+      var fx = daily.effectTypes[key];
+      return fx ? SS.L(fx, "name") : SS.t("inv.charged");
+    },
+
+    /* Keep the cached profile (and so the navbar) in step with a progress object.
+       Milestone rewards are announced with a toast, unless the caller shows them
+       itself (quietItems: the reward reveal after answering). */
+    applyProgress: function (progress, quietItems) {
       if (!progress) return;
+      if (!quietItems) {
+        (progress.milestone_items || []).forEach(function (item) {
+          SS.toast(SS.t("daily.milestoneToast", { name: SS.L(item, "name") }), "ok");
+        });
+      }
       if (SS.auth.profile && SS.auth.profile[DB.col.selectedTitle] !== progress.selected_title_id) {
         SS.auth.setSelectedTitle(progress.selected_title_id);
         SS.renderNav();
@@ -261,12 +381,29 @@
       return SS.t("title.req." + t.requirement_type, { n: t.requirement_value });
     },
 
-    /* One reward item as markup (used by the reveal and the inventory). */
-    itemHtml: function (item, extra, attrs) {
+    /* The picture of an item, or its emoji. */
+    iconHtml: function (item) {
+      var emoji = item.icon || "🎁", url = daily.imageUrl(item.image_path);
+      return url
+        ? '<img src="' + SS.esc(url) + '" alt="" loading="lazy" data-item-img data-fallback="' + SS.esc(emoji) + '">'
+        : SS.esc(emoji);
+    },
+
+    /* One reward item as markup (used by the reveal and the inventory).
+       "inside" goes under the name (charges, buttons), "extra" after the body.
+       A reward that came charged (item.effect_key) gets a ✨ badge. */
+    itemHtml: function (item, extra, attrs, inside) {
+      var flags = "";
+      if (item.effect_key) flags += '<span class="badge item-flag fx">✨ ' + SS.esc(daily.effectName(item.effect_key)) + "</span>";
+      if (item.active === false) flags += '<span class="badge plain item-flag">' + SS.esc(SS.t("inv.retired")) + "</span>";
+      var lesson = SS.L(item, "lesson");
       return '<div class="item r-' + SS.esc(item.rarity) + '"' + (attrs || "") + ">" +
-        '<span class="item-icon" aria-hidden="true">' + SS.esc(item.icon || "🎁") + "</span>" +
+        '<span class="item-icon" aria-hidden="true">' + daily.iconHtml(item) + "</span>" +
         '<span class="item-body"><b>' + SS.esc(SS.L(item, "name")) + "</b>" +
-        '<span class="item-rarity">' + SS.esc(SS.t("rarity." + item.rarity)) + "</span></span>" +
+        '<span class="item-rarity">' + SS.esc(SS.t("rarity." + item.rarity)) + "</span>" +
+        (flags ? '<span class="item-flags">' + flags + "</span>" : "") +
+        (lesson ? '<span class="item-lesson">' + SS.esc(lesson) + "</span>" : "") +
+        (inside || "") + "</span>" +
         (extra || "") + "</div>";
     }
   });

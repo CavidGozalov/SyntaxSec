@@ -7,11 +7,13 @@
   var $ = function (id) { return document.getElementById(id); };
   var t = SS.t, esc = SS.esc;
   var LETTERS = ["A", "B", "C", "D", "E", "F"];
-  var SOURCE_KEYS = { daily: "daily.rewardDaily", streak_bonus: "daily.rewardBonus", archive: "daily.rewardArchive" };
+  var SOURCE_KEYS = { daily: "daily.rewardDaily", streak_bonus: "daily.rewardBonus", archive: "daily.rewardArchive", milestone: "daily.rewardMilestone" };
 
   function view(kind) {
-    return { kind: kind, date: null, data: null, errorKey: null, selected: null, busy: false, msgKey: null, items: null };
+    return { kind: kind, date: null, data: null, errorKey: null, selected: null, busy: false, hinting: false, msgKey: null, items: null };
   }
+  /* Answer positions a hint removed from this question ([] if none). */
+  function removedOf(v) { return (v.data && v.data.hint_removed) || []; }
   var state = {
     progress: null,
     today: view("today"),
@@ -36,6 +38,9 @@
     if (!choices || !choices.length) choices = q.choices_en || [];
     var tone = { easy: "mint", medium: "sun", hard: "coral" }[q.difficulty] || "plain";
     var promptId = "qotd-prompt-" + v.kind;
+    var removed = removedOf(v);
+    var firstOpen = 0;
+    while (removed.indexOf(firstOpen) !== -1) firstOpen++;
 
     var html = '<div class="row qotd-meta">' +
       '<span class="badge">' + esc(t(v.kind === "today" ? "daily.badgeToday" : "daily.badgeArchive")) + " · " + esc(D.fmtDay(v.data.date)) + "</span>" +
@@ -45,18 +50,21 @@
       '<div class="qotd-opts" role="radiogroup" aria-labelledby="' + promptId + '">';
     choices.forEach(function (text, i) {
       var picked = answered ? ans.choice_index === i : v.selected === i;
-      var cls = "qotd-opt" + (answered && picked ? (ans.is_correct ? " right" : " wrong") : "");
-      var focusable = !answered && (picked || (v.selected === null && i === 0));
+      var gone = removed.indexOf(i) !== -1;
+      var cls = "qotd-opt" + (answered && picked ? (ans.is_correct ? " right" : " wrong") : "") + (gone ? " removed" : "");
+      var focusable = !answered && !gone && (picked || (v.selected === null && i === firstOpen));
       html += '<button class="' + cls + '" type="button" role="radio" aria-checked="' + picked + '" data-choice="' + i + '"' +
-        (answered || v.busy ? " disabled" : "") + ' tabindex="' + (focusable ? "0" : "-1") + '">' +
-        '<span class="key" aria-hidden="true">' + (LETTERS[i] || i + 1) + "</span><span class=\"grow\">" + esc(text) + "</span>" +
+        (answered || v.busy || gone ? " disabled" : "") + ' tabindex="' + (focusable ? "0" : "-1") + '">' +
+        '<span class="key" aria-hidden="true">' + (LETTERS[i] || i + 1) + "</span><span class=\"grow\">" + esc(text) +
+        (gone ? '<span class="sr-only"> — ' + esc(t("hint.removed")) + "</span>" : "") + "</span>" +
         (answered && picked ? '<span class="mark" aria-hidden="true">' + (ans.is_correct ? "✓" : "✕") + "</span>" : "") + "</button>";
     });
     html += "</div>";
 
     if (!answered) {
       html += '<div class="row" style="margin-top:16px"><button class="btn" type="button" data-submit' +
-        (v.selected === null || v.busy ? " disabled" : "") + ">" + esc(t(v.busy ? "daily.submitting" : "daily.submit")) + "</button></div>" +
+        (v.selected === null || v.busy ? " disabled" : "") + ">" + esc(t(v.busy && !v.hinting ? "daily.submitting" : "daily.submit")) + "</button>" +
+        hintButton(v, removed) + "</div>" +
         '<p class="form-msg bad" role="status">' + esc(v.msgKey ? t(v.msgKey) : "") + "</p>";
       if (v.kind === "archive") html += '<p class="small dim" style="margin:6px 0 0">' + esc(t("daily.archiveNote")) + "</p>";
     } else {
@@ -75,6 +83,33 @@
     box.innerHTML = html;
   }
 
+  /* "💡 Use a hint (2 left)": only before answering, once per question, and only
+     if the user has an unlocked hint. The server picks which answers go. */
+  function hintButton(v, removed) {
+    var n = state.inventory ? D.hintsLeft(state.inventory.copies) : 0;
+    if (removed.length || !n) return "";
+    return '<button class="btn ghost" type="button" data-hint' + (v.busy ? " disabled" : "") + ">" +
+      esc(t(v.hinting ? "hint.using" : "hint.btn", { n: n })) + "</button>";
+  }
+
+  /* Spend a hint on this question. inventoryId picks a copy; without it the
+     database uses the least rare unlocked one. Resolves true on success. */
+  async function useHint(v, inventoryId) {
+    if (!v.data || v.data.answered || v.busy || removedOf(v).length) return false;
+    v.busy = true; v.hinting = true; v.msgKey = null; renderQuestion(v);
+    var ok = false;
+    try {
+      var res = await D.useHint(v.data.date, inventoryId);
+      v.data.hint_removed = res.removed || [];
+      if (v.selected !== null && v.data.hint_removed.indexOf(v.selected) !== -1) v.selected = null;
+      SS.toast(t("hint.used"), "ok");
+      ok = true;
+    } catch (err) { console.error(err); SS.toast(t(D.errorKey(err)), "bad"); }
+    v.busy = false; v.hinting = false; renderQuestion(v);
+    loadInventory();
+    return ok;
+  }
+
   async function loadToday() {
     var v = state.today;
     v.errorKey = null; renderQuestion(v);
@@ -84,6 +119,7 @@
       v.data = data; v.date = data.date;
     } catch (err) { console.error(err); v.data = null; v.errorKey = D.errorKey(err); }
     renderQuestion(v);
+    if (state.inventory) paintInventory();   /* "Use on today's question" depends on it */
   }
 
   async function openPast(date) {
@@ -109,8 +145,9 @@
       var res = v.kind === "today" ? await D.submit(v.selected, v.data.question.id) : await D.submitPast(v.data.date, v.selected);
       v.data.answered = true;
       v.data.answer = { choice_index: res.choice_index, is_correct: res.correct, explanation_en: res.explanation_en, explanation_az: res.explanation_az };
-      v.items = res.items || [];
-      setProgress(res.progress);
+      /* Milestone rewards reached with this answer join the reveal. */
+      v.items = (res.items || []).concat((res.progress && res.progress.milestone_items) || []);
+      setProgress(res.progress, true);
       loadInventory();
       if (v.kind === "archive") loadArchive();
     } catch (err) {
@@ -138,15 +175,19 @@
       if (e.target.closest("[data-retry]")) { reload(); return; }
       var opt = e.target.closest("[data-choice]");
       if (opt && !opt.disabled) { choose(+opt.getAttribute("data-choice"), true); return; }
+      if (e.target.closest("[data-hint]")) { useHint(v); return; }
       if (e.target.closest("[data-submit]")) submit(v);
     });
-    /* Arrow keys move the selection, as in a native radio group. */
+    /* Arrow keys move the selection, as in a native radio group, skipping
+       answers a hint removed. */
     box.addEventListener("keydown", function (e) {
       var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
       if (!step || !e.target.closest("[data-choice]") || !v.data || v.data.answered || v.busy) return;
       e.preventDefault();
       var n = (v.data.question.choices_en || []).length; if (!n) return;
-      choose(((v.selected === null ? (step > 0 ? -1 : 0) : v.selected) + step + n) % n, true);
+      var removed = removedOf(v), i = v.selected === null ? (step > 0 ? -1 : 0) : v.selected;
+      for (var k = 0; k < n; k++) { i = (i + step + n) % n; if (removed.indexOf(i) === -1) break; }
+      choose(i, true);
     });
   }
   bindQuestion(state.today, loadToday);
@@ -164,7 +205,7 @@
     $("streak-rules-restore").textContent = t("streak.rulesRestore", { n: p.restores_per_month });
     $("restore-confirm-p").textContent = t("streak.confirmP", { date: D.fmtDay(p.restore_date), n: p.restores_remaining });
   }
-  function setProgress(p) { state.progress = p; D.applyProgress(p); paintStreak(); }
+  function setProgress(p, quietItems) { state.progress = p; D.applyProgress(p, quietItems); paintStreak(); }
   async function loadProgress() {
     try { setProgress(await D.progress()); } catch (err) { console.error(err); }
   }
@@ -247,17 +288,97 @@
     list.innerHTML = inv.groups.map(function (g) {
       return '<div class="inv-group"><div class="row"><span class="badge rarity r-' + esc(g.rarity) + '">' + esc(t("rarity." + g.rarity)) + "</span>" +
         '<span class="small dim">' + esc(D.countLabel(g.total)) + '</span></div><div class="item-grid">' +
-        g.items.map(function (x) { return D.itemHtml(x.item, '<span class="item-count" aria-label="' + esc(D.countLabel(x.count)) + '">×' + x.count + "</span>"); }).join("") +
+        g.items.map(function (x) {
+          return D.itemHtml(x.item, '<span class="item-count" aria-label="' + esc(D.countLabel(x.count)) + '">×' + x.count + "</span>", "", chargesHtml(x));
+        }).join("") +
         "</div></div>";
     }).join("");
   }
+
+  function equippedId() {
+    var f = state.progress && state.progress.equipped_frame;
+    return f ? f.inventory_id : null;
+  }
+  /* Can a hint be spent on today's question right now? */
+  function canHintToday() {
+    var v = state.today;
+    return !!(v.data && !v.data.answered && !v.busy && !removedOf(v).length);
+  }
+
+  /* The charged copies of one item: one row per freeze or hint copy (with its own
+     lock), and one row per frame item (frames never run out, so copies are alike). */
+  function chargesHtml(x) {
+    if (!x.charges || !x.charges.length) return "";
+    var rows = [], framesDone = {}, eq = equippedId();
+    x.charges.forEach(function (c) {
+      var fx = D.effectTypes[c.effect_key] || { power_unit: "amount", enabled: true };
+      var name = "✨ " + D.effectName(c.effect_key), detail = "", note = "", btns = "";
+
+      if (fx.power_unit === "none") {
+        if (framesDone[c.effect_key]) return;
+        framesDone[c.effect_key] = true;
+        var on = x.charges.some(function (cc) { return cc.effect_key === c.effect_key && cc.id === eq; });
+        if (on) detail = t("inv.equipped");
+        if (fx.enabled) {
+          btns = '<button class="btn sm' + (on ? " ghost" : "") + '" type="button" data-equip="' + (on ? "" : c.id) + '">' +
+            esc(t(on ? "inv.unequip" : "inv.equip")) + "</button>";
+        } else note = t("inv.fxOff");
+      } else {
+        if (c.effect_key === "streak_freeze") {
+          detail = (c.power || 1) > 1 ? t("inv.coversN", { n: c.power }) : t("inv.covers1");
+          note = t(c.locked ? "inv.lockedNote" : "inv.auto");
+        } else if (fx.power_unit === "uses") {
+          detail = (c.uses_left || 0) > 1 ? t("inv.usesN", { n: c.uses_left }) : t("inv.uses1");
+          if (c.locked) note = t("inv.lockedNote");
+        }
+        if (!fx.enabled) note = t("inv.fxOff");
+        if (c.effect_key === "qotd_hint" && fx.enabled && !c.locked) {
+          btns += '<button class="btn sm" type="button" data-use-hint="' + c.id + '"' +
+            (canHintToday() ? "" : ' disabled title="' + esc(t("inv.useHintOff")) + '"') + ">" + esc(t("inv.useHint")) + "</button>";
+        }
+        btns += '<button class="btn ghost sm" type="button" data-lock="' + c.id + '" aria-label="' +
+          esc(t("inv.lockAria", { name: SS.L(x.item, "name") })) + '">' +
+          (c.locked ? "🔒 " : "🔓 ") + esc(t(c.locked ? "inv.unlock" : "inv.lock")) + "</button>";
+      }
+      rows.push('<span class="charge' + (c.locked ? " locked" : "") + '"><span class="charge-text"><b>' + esc(name) + "</b>" +
+        (detail ? '<span class="charge-detail">' + esc(detail) + "</span>" : "") + (note ? "<small>" + esc(note) + "</small>" : "") + "</span>" +
+        (btns ? '<span class="charge-btns">' + btns + "</span>" : "") + "</span>");
+    });
+    return rows.length ? '<span class="item-charges">' + rows.join("") + "</span>" : "";
+  }
+
   async function loadInventory() {
     try { state.inventory = await D.inventory(); state.inventoryErr = null; }
     catch (err) { console.error(err); state.inventory = null; state.inventoryErr = D.errorKey(err); }
     paintInventory();
+    if (state.today.data) renderQuestion(state.today);   /* the hint button needs the hint count */
   }
-  $("inv-list").addEventListener("click", function (e) {
-    if (e.target.closest("[data-inv-retry]")) { state.inventoryErr = null; paintInventory(); loadInventory(); }
+  $("inv-list").addEventListener("click", async function (e) {
+    if (e.target.closest("[data-inv-retry]")) { state.inventoryErr = null; paintInventory(); loadInventory(); return; }
+    var b = e.target.closest("[data-lock], [data-equip], [data-use-hint]");
+    if (!b || b.disabled) return;
+    if (b.hasAttribute("data-use-hint")) {
+      if (await useHint(state.today, +b.getAttribute("data-use-hint"))) boxes.today.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      return;
+    }
+    b.disabled = true;
+    try {
+      if (b.hasAttribute("data-lock")) {
+        var id = +b.getAttribute("data-lock");
+        var copy = (state.inventory.copies || []).filter(function (c) { return c.id === id; })[0];
+        var lock = !(copy && copy.locked);
+        await D.setLock(id, lock);
+        if (copy) copy.locked = lock;
+        SS.toast(t(lock ? "inv.lockedToast" : "inv.unlockedToast"), "ok");
+      } else {
+        var equipId = b.getAttribute("data-equip");
+        var frame = await D.equipFrame(equipId ? +equipId : null);
+        if (state.progress) state.progress.equipped_frame = frame || null;
+        SS.toast(t(equipId ? "inv.equippedToast" : "inv.unequippedToast"), "ok");
+      }
+    } catch (err) { console.error(err); SS.toast(t(D.errorKey(err)), "bad"); }
+    paintInventory();
+    if (state.today.data) renderQuestion(state.today);
   });
 
   /* ------------------------------------------------------------------ boot */

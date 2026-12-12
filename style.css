@@ -602,7 +602,8 @@ footer.foot a { color: var(--dim); text-decoration: none; margin-left: 14px; } f
 .r-uncommon { --r: var(--mint); --r-soft: var(--mint-soft); }
 .r-rare { --r: var(--primary); --r-soft: var(--primary-soft); }
 .r-epic { --r: var(--violet); --r-soft: var(--violet-soft); }
-.r-legendary { --r: var(--sun); --r-soft: var(--sun-soft); }
+.r-legendary { --r: var(--legend); --r-soft: var(--legend-soft); }
+.r-mythic { --r: var(--mythic); --r-soft: var(--mythic-soft); }
 .badge.rarity { background: var(--r-soft); color: var(--r); }
 .item-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
 .item { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px 12px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--r); }
@@ -617,6 +618,37 @@ footer.foot a { color: var(--dim); text-decoration: none; margin-left: 14px; } f
 .rewards .item { flex-wrap: wrap; animation: reward-in .5s var(--ease) backwards; animation-delay: calc(var(--i, 0) * .18s + .1s); }
 @keyframes reward-in { from { opacity: 0; transform: translateY(10px) scale(.92); } }
 .inv-group + .inv-group { margin-top: 18px; }
+
+/* Task 3: mythic rarity, item pictures, lessons, charged copies, hints */
+:root { --legend: #d96a00; --legend-soft: #ffeedd; --mythic: #b3122e; --mythic-soft: #ffe3e7; }
+[data-theme="dark"] { --legend: #ffa53d; --legend-soft: #47301a; --mythic: #ff5c70; --mythic-soft: #4d1622; }
+.item.r-mythic { border-color: color-mix(in srgb, var(--mythic) 45%, var(--line)); animation: mythic-glow 2.6s ease-in-out infinite; }
+@keyframes mythic-glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--mythic) 0%, transparent); }
+  50% { box-shadow: 0 0 16px 2px color-mix(in srgb, var(--mythic) 38%, transparent); }
+}
+.rewards .item.r-mythic { animation: reward-in .5s var(--ease) backwards, mythic-glow 2.6s ease-in-out .6s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .item.r-mythic, .rewards .item.r-mythic { animation: none; box-shadow: 0 0 10px 1px color-mix(in srgb, var(--mythic) 30%, transparent); }
+}
+.rewards .item-body { flex-basis: 130px; }
+.item-rarity { overflow-wrap: anywhere; }
+.item-icon img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; display: block; }
+.item-flags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.item-flag { font-size: .7rem; padding: 2px 8px; }
+.item-flag.fx { background: var(--r-soft); color: var(--r); }
+.item-lesson { font-size: .8rem; color: var(--dim); margin-top: 4px; line-height: 1.4; overflow-wrap: anywhere; }
+.item:has(.item-charges), .item:has(.item-lesson) { align-items: flex-start; }
+.item-charges { display: grid; gap: 6px; margin-top: 8px; }
+.charge { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; padding: 6px 8px; border-radius: 10px; background: var(--r-soft); font-size: .8rem; }
+.charge.locked { background: var(--surface-2); }
+.charge-text { min-width: 0; overflow-wrap: anywhere; }
+.charge-text b, .charge-detail { display: block; }
+.charge-text small { display: block; color: var(--dim); font-size: .74rem; }
+.charge-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.charge .btn.sm { padding: 5px 10px; font-size: .78rem; }
+.qotd-opt.removed, .qotd-opt.removed:disabled { opacity: .38; text-decoration: line-through; }
+.qotd-opt.removed .key { text-decoration: none; }
 .inv-group > .row { margin-bottom: 10px; }
 
 .streak-stats { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
