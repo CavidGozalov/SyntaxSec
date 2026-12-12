@@ -95,6 +95,7 @@
       "nav.profile": "Profile", "nav.profileOf": "Open profile ({name})",
       "foot.note": "SyntaxSec — an interactive cybersecurity and IT learning platform. Password, link and email checks run in your browser.",
       "foot.made": "University PBL project",
+      "foot.security": "How SyntaxSec protects itself",
 
       "auth.login": "Log in", "auth.register": "Register",
       "auth.loginTitle": "Welcome back", "auth.registerTitle": "Create your account",
@@ -145,6 +146,7 @@
       "nav.profile": "Profil", "nav.profileOf": "Profili aç ({name})",
       "foot.note": "SyntaxSec — kibertəhlükəsizlik və İT üzrə interaktiv öyrənmə platforması. Parol, keçid və məktub yoxlamaları brauzerinizdə işləyir.",
       "foot.made": "Universitet PBL layihəsi",
+      "foot.security": "SyntaxSec özünü necə qoruyur",
 
       "auth.login": "Daxil ol", "auth.register": "Qeydiyyat",
       "auth.loginTitle": "Yenidən xoş gəldiniz", "auth.registerTitle": "Hesabınızı yaradın",

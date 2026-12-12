@@ -320,7 +320,7 @@
 
   var foot = document.createElement("footer");
   foot.className = "foot no-print";
-  foot.innerHTML = '<div class="wrap"><span data-i18n="foot.note"></span><span><span data-i18n="foot.made"></span> · © ' + new Date().getFullYear() + " SyntaxSec</span></div>";
+  foot.innerHTML = '<div class="wrap"><span data-i18n="foot.note"></span><span><a href="security.html" data-i18n="foot.security"></a> · <span data-i18n="foot.made"></span> · © ' + new Date().getFullYear() + " SyntaxSec</span></div>";
   document.body.appendChild(foot);
 
   nav.addEventListener("click", function (e) {

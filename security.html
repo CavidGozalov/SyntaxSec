@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How SyntaxSec Protects Itself | SyntaxSec</title>
+    <meta name="description" content="A case study: the security protections SyntaxSec uses, explained in plain words.">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+    <script>
+        /* Apply the saved theme and language before first paint (no flash, no reload needed later). */
+        (function () {
+            var d = document.documentElement;
+            try {
+                d.setAttribute('data-theme', localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
+                d.lang = localStorage.getItem('lang') === 'az' ? 'az' : 'en';
+                d.classList.add('auth-pending');
+            } catch (e) { d.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- data-access="public": this case study is readable without an account. -->
+<body data-page="security" data-access="public" data-title="sec.title">
+    <main>
+        <div class="wrap">
+            <section class="page-head">
+                <span class="badge" data-i18n="sec.kicker">Case study</span>
+                <h1 style="margin-top:12px" data-i18n="sec.h1">How SyntaxSec protects itself</h1>
+                <p class="lead" data-i18n="sec.lead">A learning site about security should be secure itself.</p>
+            </section>
+
+            <div class="notice info" style="margin-bottom:26px">
+                <span aria-hidden="true">🧱</span>
+                <span><strong data-i18n="sec.depthH">The big idea: defence in depth.</strong> <span data-i18n="sec.depthP"></span></span>
+            </div>
+
+            <!-- One card per protection, built by js/security.js -->
+            <div class="grid two" id="sec-list"></div>
+
+            <section class="section" aria-labelledby="sec-you-h">
+                <div class="panel">
+                    <h2 id="sec-you-h" data-i18n="sec.youH">What you can do yourself</h2>
+                    <p data-i18n="sec.youP"></p>
+                    <div class="chips" id="sec-you-links"></div>
+                </div>
+                <p class="small dim" style="margin-top:18px" data-i18n="sec.note"></p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Pinned version + SRI fingerprint. To update: change the version AND the integrity hash together, or the browser will refuse the file. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="script.js"></script>
+    <script src="js/security.js"></script>
+</body>
+</html>
