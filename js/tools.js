@@ -104,7 +104,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   /* ------------------------------------------------------------ tabs */
-  var TABS = ["link", "hash", "totp"];
+  var TABS = ["link", "hash", "totp", "jwt"];   /* the JWT panel is filled by js/jwt.js */
   function showTab(name, scroll) {
     if (TABS.indexOf(name) === -1) name = "link";
     TABS.forEach(function (t) { $("panel-" + t).hidden = t !== name; });
@@ -168,22 +168,14 @@
 
   /* ------------------------------------------------------------ Hash & Encoding */
   var op = "b64e";
-  function bytesToBin(bytes) { var s = ""; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return s; }
-  function binToBytes(bin) { var b = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; }
   function decodeUtf8(bytes) {
     try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
     catch (e) { var err = new Error("utf8"); err.hex = SS.hash.hex(bytes); throw err; }
   }
   function convert(text) {
     switch (op) {
-      case "b64e": return btoa(bytesToBin(SS.hash.utf8(text)));
-      case "b64d": {
-        var clean = text.replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
-        if (!/^[A-Za-z0-9+/]*={0,2}$/.test(clean)) throw new Error("b64");
-        while (clean.length % 4) clean += "=";
-        var bin; try { bin = atob(clean); } catch (e) { throw new Error("b64"); }
-        return decodeUtf8(binToBytes(bin));
-      }
+      case "b64e": return SS.hash.toBase64(SS.hash.utf8(text));
+      case "b64d": return decodeUtf8(SS.hash.fromBase64(text));   /* shared helper in js/hash.js */
       case "urle": return encodeURIComponent(text);
       case "urld": try { return decodeURIComponent(text.replace(/\+/g, " ")); } catch (e) { throw new Error("url"); }
       case "hexe": return SS.hash.hex(SS.hash.utf8(text)).replace(/(..)/g, "$1 ").trim();

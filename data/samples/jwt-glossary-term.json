@@ -1,0 +1,16 @@
+{
+  "terms": [
+    {
+      "topic": "web-security",
+      "slug": "jwt",
+      "term_en": "JWT (JSON Web Token)",
+      "term_az": "JWT (JSON Web Token)",
+      "summary_en": "A signed, readable token that websites use to prove who you are after you log in.",
+      "summary_az": "Saytların giriş etdikdən sonra kim olduğunuzu sübut etmək üçün istifadə etdiyi imzalı, oxuna bilən token.",
+      "content_en": "## Three parts\n\nA JWT looks like `header.payload.signature`:\n\n- **Header:** how the token is signed (for example `HS256`).\n- **Payload:** the claims, such as the user ID (`sub`) and the expiry time (`exp`).\n- **Signature:** proves the header and payload were not changed. Only the server that holds the key can check it.\n\n## Encoded, not encrypted\n\nThe header and payload are only base64url-encoded, so **anyone who has the token can read them**. Never put passwords or other secrets in a JWT.\n\n## Common mistakes\n\n- Accepting `alg: \"none\"` (no signature at all).\n- Tokens with no expiry, or a very long one.\n- Trusting a `role` claim without checking the signature.\n\nTry the JWT Inspector on the Tools page to take a token apart.",
+      "content_az": "## Üç hissə\n\nJWT `header.payload.signature` kimi görünür:\n\n- **Başlıq (header):** tokenin necə imzalandığı (məsələn, `HS256`).\n- **Məzmun (payload):** iddialar, məsələn istifadəçi ID-si (`sub`) və bitmə vaxtı (`exp`).\n- **İmza (signature):** başlığın və məzmunun dəyişdirilmədiyini sübut edir. Onu yalnız açarı olan server yoxlaya bilər.\n\n## Kodlaşdırılıb, şifrələnməyib\n\nBaşlıq və məzmun sadəcə base64url ilə kodlaşdırılıb, ona görə **tokeni olan hər kəs onları oxuya bilər**. JWT-yə heç vaxt parol və ya başqa sirlər qoymayın.\n\n## Tipik səhvlər\n\n- `alg: \"none\"`-u qəbul etmək (ümumiyyətlə imza yoxdur).\n- Bitmə vaxtı olmayan və ya çox uzun olan tokenlər.\n- İmzanı yoxlamadan `role` iddiasına etibar etmək.\n\nTokeni hissələrinə ayırmaq üçün Alətlər səhifəsindəki JWT Müfəttişini sınayın.",
+      "example_en": "After you log in to SyntaxSec, Supabase gives your browser a JWT. Each database request sends it, and the database reads your user ID from it only after checking the signature.",
+      "example_az": "SyntaxSec-ə daxil olduqdan sonra Supabase brauzerinizə JWT verir. Hər verilənlər bazası sorğusu onu göndərir və baza imzanı yoxladıqdan sonra istifadəçi ID-nizi ondan oxuyur."
+    }
+  ]
+}

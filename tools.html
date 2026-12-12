@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tools | SyntaxSec</title>
-    <meta name="description" content="Student security lab: Link Inspector, Hash and Encoding Playground, and a 2FA guide with a live TOTP simulator.">
+    <meta name="description" content="Student security lab: Link Inspector, Hash and Encoding Playground, a 2FA guide with a live TOTP simulator, and a JWT Inspector.">
     <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
     <script>
         /* Apply the saved theme and language before first paint (no flash, no reload needed later). */
@@ -40,6 +40,7 @@
                 <button class="tab" type="button" role="tab" data-tab="link" aria-selected="true">🔗 <span data-i18n="nav.link"></span></button>
                 <button class="tab" type="button" role="tab" data-tab="hash" aria-selected="false">🧪 <span data-i18n="nav.hash"></span></button>
                 <button class="tab" type="button" role="tab" data-tab="totp" aria-selected="false">📱 <span data-i18n="nav.totp"></span></button>
+                <button class="tab" type="button" role="tab" data-tab="jwt" aria-selected="false">🎫 <span data-i18n="nav.jwt"></span></button>
             </div>
 
             <!-- Link Inspector -->
@@ -151,6 +152,27 @@
                     </ol>
                 </div>
             </section>
+
+            <!-- JWT Inspector (js/jwt.js) -->
+            <section class="tab-panel section" id="panel-jwt" hidden>
+                <div class="panel">
+                    <h2 data-i18n="jwt.h">JWT Inspector</h2>
+                    <p class="dim" data-i18n="jwt.p">Paste a JSON Web Token to see what is inside it and what could be wrong with it.</p>
+                    <div class="notice info" style="margin-bottom:16px"><span aria-hidden="true">🔒</span><span class="grow" data-i18n="jwt.privacy">This tool runs only in your browser and sends nothing anywhere.</span></div>
+                    <label for="jwt-input" data-i18n="jwt.input">Token</label>
+                    <textarea id="jwt-input" class="mono" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" data-i18n-ph="jwt.ph" placeholder="eyJhbGciOi…"></textarea>
+                    <div class="row small" style="margin-top:10px"><span class="dim" data-i18n="link.try">Try an example:</span>
+                        <button class="chip" type="button" id="jwt-ex-good" data-i18n="jwt.exGood">Example token</button>
+                        <button class="chip" type="button" id="jwt-ex-bad" data-i18n="jwt.exBad">Risky example</button>
+                        <button class="chip" type="button" id="jwt-clear" data-i18n="jwt.clear">Clear</button>
+                    </div>
+                    <div id="jwt-out" style="margin-top:20px" class="stack" aria-live="polite"></div>
+                    <hr>
+                    <h3 data-i18n="jwt.lessonH">Encoded is not encrypted</h3>
+                    <p class="small dim" data-i18n="jwt.lesson1"></p>
+                    <p class="small dim" data-i18n="jwt.lesson2"></p>
+                </div>
+            </section>
         </div>
     </main>
     <!-- Pinned version + SRI fingerprint. To update: change the version AND the integrity hash together, or the browser will refuse the file. -->
@@ -163,5 +185,6 @@
     <script src="js/hash.js"></script>
     <script src="js/urlkit.js"></script>
     <script src="js/tools.js"></script>
+    <script src="js/jwt.js"></script>
 </body>
 </html>

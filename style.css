@@ -393,6 +393,7 @@ ul.flags li { padding: 10px 14px; border-radius: 10px; background: var(--surface
 ul.flags li.bad { border-left-color: var(--coral); background: var(--coral-soft); }
 ul.flags li.warn { border-left-color: var(--sun); background: var(--sun-soft); }
 ul.flags li.ok { border-left-color: var(--mint); background: var(--mint-soft); }
+ul.flags li.info { border-left-color: var(--primary); background: var(--primary-soft); }
 ul.flags li b { display: block; }
 ul.flags li span { color: var(--dim); font-size: .88rem; overflow-wrap: anywhere; }
 
@@ -731,3 +732,14 @@ footer.foot a { color: var(--dim); text-decoration: none; margin-left: 14px; } f
   a { color: #000; text-decoration: none; }
   .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #444; }
 }
+
+/* Tools: JWT Inspector — header, payload and signature each get their own colour */
+.jwt-token { line-height: 1.6; }
+.jwt-h { color: var(--coral); }
+.jwt-p { color: var(--primary); }
+.jwt-s { color: var(--mint); }
+.jwt-dot { color: var(--ink); font-weight: 700; }
+h3.jwt-label { margin-bottom: 2px; }
+#panel-jwt pre.out { margin: 0; overflow-x: auto; white-space: pre-wrap; }
+#jwt-out table.kv th { width: 90px; white-space: nowrap; }
+#jwt-out table.kv td > div:not(.mono), #jwt-out table.kv td > b { font-family: var(--font-body); }

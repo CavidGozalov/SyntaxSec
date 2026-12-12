@@ -260,6 +260,7 @@
       { href: "tools.html#link", key: "nav.link", ico: "🔗" },
       { href: "tools.html#hash", key: "nav.hash", ico: "🧪" },
       { href: "tools.html#totp", key: "nav.totp", ico: "📱" },
+      { href: "tools.html#jwt", key: "nav.jwt", ico: "🎫" },
       { href: "tools.html", key: "nav.alltools", ico: "🧰", page: "tools" }
     ] },
     { href: "daily.html", key: "nav.daily", page: "daily" },

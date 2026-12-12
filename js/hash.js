@@ -144,9 +144,27 @@
     return sha1js(opad);
   }
 
+  /* Base64 and base64url (the URL-safe kind JWTs use: "-" and "_" instead of
+     "+" and "/", padding often left off). Shared by the Hash & Encoding
+     Playground and the JWT Inspector. fromBase64 throws Error("b64") on bad input. */
+  function toBase64(bytes) {
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function fromBase64(text) {
+    var clean = String(text).replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(clean)) throw new Error("b64");
+    while (clean.length % 4) clean += "=";
+    var bin; try { bin = atob(clean); } catch (e) { throw new Error("b64"); }
+    var out = new Uint8Array(bin.length);
+    for (var j = 0; j < bin.length; j++) out[j] = bin.charCodeAt(j);
+    return out;
+  }
+
   SS.hash = {
     webCrypto: !!subtle,
-    utf8: utf8, hex: hex,
+    utf8: utf8, hex: hex, toBase64: toBase64, fromBase64: fromBase64,
     md5: function (input) { return hex(md5(typeof input === "string" ? utf8(input) : input)); },
     sha1: async function (input) { return hex(await digest("SHA-1", typeof input === "string" ? utf8(input) : input)); },
     sha256: async function (input) { return hex(await digest("SHA-256", typeof input === "string" ? utf8(input) : input)); },
