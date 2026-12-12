@@ -36,6 +36,7 @@
                 <button class="tab" type="button" role="tab" data-tab="blogs" aria-selected="false">📰 <span data-i18n="adm.tabBlogs">Blog posts</span></button>
                 <button class="tab" type="button" role="tab" data-tab="import" aria-selected="false">📥 <span data-i18n="adm.tabImport">Bulk import</span></button>
                 <button class="tab" type="button" role="tab" data-tab="users" aria-selected="false">👥 <span data-i18n="adm.tabUsers">Users</span></button>
+                <button class="tab" type="button" role="tab" data-tab="items" aria-selected="false">🎁 <span data-i18n="adm.tabItems">Items</span></button>
             </div>
 
             <section class="section tab-panel" id="tab-topics">
@@ -98,6 +99,23 @@
                 <p class="dim small" data-i18n="adm.usersP">Read-only list of registered accounts. Roles are changed with SQL in the Supabase dashboard.</p>
                 <div class="table-wrap"><table class="data"><thead><tr><th data-i18n="auth.username">Username</th><th data-i18n="auth.email">Email</th><th data-i18n="adm.colRole">Role</th><th data-i18n="adm.colJoined">Joined</th></tr></thead><tbody id="rows-users"></tbody></table></div>
             </section>
+
+            <!-- Reward items, effects, chances and milestones (Task 3). Filled by js/admin-items.js. -->
+            <section class="section tab-panel" id="tab-items" hidden>
+                <div class="row between" style="margin-bottom:14px"><h2 style="margin:0" data-i18n="adm.tabItems">Items</h2><button class="btn" type="button" id="it-new">＋ <span data-i18n="adm.it.new">New item</span></button></div>
+                <p class="dim small" data-i18n="adm.it.p">Items people collect from the Question of the Day. Retired items stop dropping, but people who own them keep them.</p>
+                <div id="it-alert"></div>
+                <div class="row" style="margin-bottom:14px">
+                    <input class="grow" id="it-search" type="search" data-i18n-ph="adm.it.search" data-i18n-aria="adm.it.search" placeholder="Search items…" style="min-width:200px">
+                    <select id="it-f-rarity" style="width:auto" data-i18n-aria="adm.it.colRarity"></select>
+                    <select id="it-f-type" style="width:auto" data-i18n-aria="adm.it.colType"></select>
+                    <select id="it-f-status" style="width:auto" data-i18n-aria="adm.it.colStatus"></select>
+                </div>
+                <div class="table-wrap"><table class="data"><thead><tr><th></th><th data-i18n="adm.it.colItem">Item</th><th data-i18n="adm.it.colRarity">Rarity</th><th data-i18n="adm.it.colType">Type</th><th data-i18n="adm.it.colEffect">Effect</th><th data-i18n="adm.it.colStatus">Status</th><th></th></tr></thead><tbody id="rows-items"></tbody></table></div>
+                <h2 style="margin:34px 0 6px" data-i18n="adm.it.settingsH">Rewards settings</h2>
+                <p class="dim small" data-i18n="adm.it.settingsP">Changes apply to new rewards only. Items people already own keep their effect and strength.</p>
+                <div class="it-settings" id="it-settings"></div>
+            </section>
         </div>
     </main>
 
@@ -111,6 +129,21 @@
                 <div class="row" style="justify-content:flex-end;margin-top:8px">
                     <button class="btn ghost" type="button" data-close data-i18n="common.cancel">Cancel</button>
                     <button class="btn" type="submit" id="edit-save" data-i18n="common.save">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="item-modal" role="dialog" aria-modal="true" aria-labelledby="item-title">
+        <div class="modal-box wide">
+            <button class="icon-btn modal-close" type="button" data-item-close data-i18n-aria="common.close">✕</button>
+            <h2 id="item-title"></h2>
+            <form id="item-form" novalidate>
+                <div id="item-fields"></div>
+                <p class="form-msg" id="item-msg" role="status" aria-live="polite"></p>
+                <div class="row" style="justify-content:flex-end;margin-top:8px">
+                    <button class="btn ghost" type="button" data-item-close data-i18n="common.cancel">Cancel</button>
+                    <button class="btn" type="submit" id="item-save" data-i18n="common.save">Save</button>
                 </div>
             </form>
         </div>
@@ -134,5 +167,7 @@
     <script src="js/app.js"></script>
     <script src="script.js"></script>
     <script src="js/admin.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/admin-items.js"></script>
 </body>
 </html>

@@ -666,6 +666,21 @@ footer.foot a { color: var(--dim); text-decoration: none; margin-left: 14px; } f
 .user-chip .avatar.framed { margin: 2px; }
 .frame-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
 .frame-opt .avatar { width: 32px; height: 32px; margin: 4px; }
+
+/* Admin: Items tab */
+.it-pic { width: 38px; height: 38px; font-size: 1.2rem; }
+.it-settings { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.it-settings .it-wide { grid-column: 1 / -1; }
+.it-weights { display: grid; gap: 8px; }
+.it-weight { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 10px; margin: 0; font-weight: 500; }
+.it-weight .badge { justify-self: start; }
+.it-strength input { width: 72px; }
+.it-strength th, .it-strength td { text-align: center; }
+.it-strength td:first-child { text-align: left; }
+.it-type + .it-type { padding-top: 12px; border-top: 1px solid var(--line); }
+.it-picture { display: flex; gap: 14px; align-items: flex-start; }
+.it-preview { width: 64px; height: 64px; font-size: 2rem; }
+.it-preview img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
 .inv-group > .row { margin-bottom: 10px; }
 
 .streak-stats { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
