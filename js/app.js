@@ -245,6 +245,9 @@
   };
 
   /* ------------------------------------------------------------------ shell */
+  /* The public "How SyntaxSec protects itself" page: in the full menu for
+     signed-in users, and the only menu link for visitors who are logged out. */
+  var SECURITY_LINK = { href: "security.html", key: "nav.security", page: "security" };
   var LINKS = [
     { href: "dashboard.html", key: "nav.home", page: "dashboard" },
     { href: "modules.html", key: "nav.learn", page: "learn", also: ["term"] },
@@ -259,7 +262,8 @@
     ] },
     { href: "daily.html", key: "nav.daily", page: "daily" },
     { href: "quiz.html", key: "nav.quiz", page: "quiz" },
-    { href: "blog.html", key: "nav.blog", page: "blog" }
+    { href: "blog.html", key: "nav.blog", page: "blog" },
+    SECURITY_LINK
   ];
 
   function linkHtml(l) {
@@ -279,7 +283,7 @@
   function renderNav() {
     var user = SS.auth.user;
     var inner = page !== "home" && (user || !SS.REQUIRE_LOGIN);
-    var links = inner ? LINKS.map(linkHtml).join("") : "";
+    var links = inner ? LINKS.map(linkHtml).join("") : linkHtml(SECURITY_LINK);
     /* On phones the account chip is hidden, so the menu carries the profile link. */
     if (inner && user) links += '<a class="nav-link show-xs" href="profile.html"' + (page === "profile" ? ' aria-current="page"' : "") + ' data-i18n="nav.profile"></a>';
     if (inner && SS.auth.isAdmin()) links += '<a class="nav-link" href="admin.html"' + (page === "admin" ? ' aria-current="page"' : "") + ' data-i18n="nav.admin"></a>';
