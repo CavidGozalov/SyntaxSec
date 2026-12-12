@@ -781,3 +781,26 @@ ol.brute li.best { background: var(--mint-soft); outline: 2px solid var(--mint);
 .rv-more summary { cursor: pointer; color: var(--primary); font-weight: 600; }
 .rv-more p { margin-top: 6px; }
 #rv-hash { overflow-wrap: anywhere; }
+
+/* Subnet Trainer */
+.bin-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 10px; }
+.bin-legend .key { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.bin-legend .key.net, .bin-bits .net { background: var(--primary-soft); color: var(--primary); }
+.bin-legend .key.host, .bin-bits .host { background: var(--sun-soft); color: var(--sun); }
+.bin { display: grid; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.bin-row { display: grid; grid-template-columns: 90px auto 1fr; gap: 12px; align-items: center; min-width: max-content; }
+.bin-label { font-size: .85rem; color: var(--dim); font-weight: 600; }
+.bin-bits { display: inline-flex; font-size: .9rem; }
+.bin-bits span { display: inline-block; width: 1.05em; text-align: center; border-radius: 3px; font-weight: 600; }
+.bin-bits .dot { width: .6em; background: none; color: var(--dim); }
+.bin-dec { font-size: .85rem; color: var(--dim); }
+.sn-qtext { font-size: 1.1rem; font-weight: 600; margin: 0 0 14px; overflow-wrap: anywhere; }
+.sn-opts { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.sn-opt { display: flex; align-items: center; gap: 10px; text-align: left; font: 600 1rem var(--font-mono); color: var(--ink); background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: border-color .15s, background-color .15s, transform .15s var(--ease); }
+.sn-opt:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+.sn-opt:disabled { cursor: default; opacity: .7; }
+.sn-opt.right { background: var(--mint-soft); border-color: var(--mint); opacity: 1; }
+.sn-opt.wrong { background: var(--coral-soft); border-color: var(--coral); opacity: 1; }
+.sn-key { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; background: var(--surface-2); font-size: .8rem; color: var(--dim); }
+@media (prefers-reduced-motion: reduce) { .sn-opt { transition: none; } }
+#sn-result tr:last-child td, #sn-result td .small { font-family: var(--font-body); }

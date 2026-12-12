@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Subnet Trainer | SyntaxSec</title>
+    <meta name="description" content="Subnet Trainer: a CIDR calculator with a colour-coded binary view, plus practice questions on IPv4 subnetting.">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+    <script>
+        /* Apply the saved theme and language before first paint (no flash, no reload needed later). */
+        (function () {
+            var d = document.documentElement;
+            try {
+                d.setAttribute('data-theme', localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
+                d.lang = localStorage.getItem('lang') === 'az' ? 'az' : 'en';
+                d.classList.add('auth-pending');
+            } catch (e) { d.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="subnet" data-access="user" data-title="sn.title">
+    <main>
+        <div class="wrap">
+            <section class="page-head">
+                <h1 data-i18n="sn.h1">Subnet Trainer</h1>
+                <p class="lead" data-i18n="sn.lead">Take an IPv4 network apart bit by bit, then practise until subnetting feels easy.</p>
+            </section>
+
+            <!-- Calculator -->
+            <section class="section">
+                <div class="panel">
+                    <h2 data-i18n="sn.calcH">CIDR calculator</h2>
+                    <p class="dim" data-i18n="sn.calcP">Type an IPv4 address and a prefix length. You can also type both at once, like 192.168.1.77/26.</p>
+                    <div class="split">
+                        <div>
+                            <div class="field"><label for="sn-ip" data-i18n="sn.ip">IP address</label>
+                                <input type="text" id="sn-ip" class="mono" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.77"></div>
+                            <div class="field"><label for="sn-prefix"><span data-i18n="sn.prefix">Prefix length</span>: <b class="mono">/<span id="sn-prefix-val">26</span></b></label>
+                                <input type="range" id="sn-prefix" min="0" max="32" value="26"></div>
+                            <div class="row small"><span class="dim" data-i18n="sn.try">Try:</span>
+                                <button class="chip" type="button" data-sn-example="192.168.1.77/26">192.168.1.77/26</button>
+                                <button class="chip" type="button" data-sn-example="10.20.30.40/8">10.20.30.40/8</button>
+                                <button class="chip" type="button" data-sn-example="172.16.5.130/20">172.16.5.130/20</button>
+                                <button class="chip" type="button" data-sn-example="203.0.113.9/30">203.0.113.9/30</button>
+                            </div>
+                            <p class="form-msg bad" id="sn-err" role="alert"></p>
+                        </div>
+                        <div>
+                            <table class="kv" id="sn-result" aria-live="polite"></table>
+                        </div>
+                    </div>
+                    <hr>
+                    <h3 data-i18n="sn.binH">In binary</h3>
+                    <p class="small dim" data-i18n="sn.binP">The prefix length is the number of network bits. The network bits say which network this is; the host bits number the devices inside it.</p>
+                    <div class="bin-legend small"><span class="key net"></span> <span data-i18n="sn.netBits">Network bits</span> <span class="key host"></span> <span data-i18n="sn.hostBits">Host bits</span></div>
+                    <div class="bin" id="sn-bin"></div>
+                </div>
+            </section>
+
+            <!-- Free practice -->
+            <section class="section">
+                <div class="panel">
+                    <h2 data-i18n="sn.prH">Free practice</h2>
+                    <p class="dim" data-i18n="sn.prP">Unlimited questions with instant feedback. Nothing is saved: this is for learning. Tip: press 1–4 to answer and Enter for the next question.</p>
+                    <div class="row small" style="margin-bottom:14px"><span class="dim" data-i18n="sn.session">This session:</span> <b id="sn-score">0 / 0</b></div>
+                    <div id="sn-q" class="sn-q" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <!-- Lesson -->
+            <section class="section">
+                <div class="panel">
+                    <h2 data-i18n="sn.lessonH">How subnetting works</h2>
+                    <ul class="prose small">
+                        <li data-i18n-html="sn.l1"></li>
+                        <li data-i18n-html="sn.l2"></li>
+                        <li data-i18n-html="sn.l3"></li>
+                        <li data-i18n-html="sn.l4"></li>
+                    </ul>
+                    <div class="notice info" style="margin-top:14px"><span aria-hidden="true">🔭</span><span class="grow" data-i18n="sn.ipv6">IPv4 only for now. IPv6 uses 128-bit addresses written in hexadecimal (like 2001:db8::/32), and the same prefix idea applies. A future version of this trainer will cover it.</span></div>
+                    <div class="chips" style="margin-top:14px">
+                        <a class="chip" href="modules.html#network-defense">🌐 <span data-i18n="sn.topic">Network defence topic</span></a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- Pinned version + SRI fingerprint. To update: change the version AND the integrity hash together, or the browser will refuse the file. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="script.js"></script>
+    <script src="js/subnet.js"></script>
+</body>
+</html>
