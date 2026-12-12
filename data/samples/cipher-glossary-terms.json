@@ -1,0 +1,88 @@
+{
+  "terms": [
+    {
+      "topic": "cryptography",
+      "slug": "caesar-cipher",
+      "term_en": "Caesar cipher",
+      "term_az": "Sezar şifri",
+      "summary_en": "A very old cipher that moves every letter the same number of places along the alphabet.",
+      "summary_az": "Hər hərfi əlifba boyunca eyni sayda yer sürüşdürən çox köhnə şifr.",
+      "content_en": "## How it works\n\nPick a shift from 1 to 25. With a shift of 3, **A** becomes **D**, **B** becomes **E**, and **Z** wraps round to **C**.\n\n## Why it breaks\n\n- There are only **25 keys**, so an attacker simply tries them all (a *brute-force* attack).\n- The letter pattern stays the same, so **frequency analysis** finds the shift at once.\n\nTry it in the Cipher Lab.",
+      "content_az": "## Necə işləyir\n\n1-dən 25-ə qədər sürüşmə seçin. 3 sürüşmə ilə **A** **D**, **B** **E** olur, **Z** isə dövr edib **C** olur.\n\n## Niyə sındırılır\n\n- Cəmi **25 açar** var, ona görə hücumçu sadəcə hamısını yoxlayır (*kobud güc* hücumu).\n- Hərf nümunəsi dəyişmir, ona görə **tezlik təhlili** sürüşməni dərhal tapır.\n\nŞifr Laboratoriyasında sınayın.",
+      "example_en": "“Attack at dawn” with a shift of 3 becomes “Dwwdfn dw gdzq”.",
+      "example_az": "3 sürüşmə ilə “Attack at dawn” “Dwwdfn dw gdzq” olur."
+    },
+    {
+      "topic": "cryptography",
+      "slug": "vigenere-cipher",
+      "term_en": "Vigenère cipher",
+      "term_az": "Vijener şifri",
+      "summary_en": "A cipher that uses a repeating keyword to give each letter a different Caesar shift.",
+      "summary_az": "Hər hərfə fərqli Sezar sürüşməsi vermək üçün təkrarlanan açar sözdən istifadə edən şifr.",
+      "content_en": "## How it works\n\nEach letter of the keyword is a shift (A = 0, B = 1 … Z = 25). The keyword repeats along the message, so the same letter can turn into different letters. For about 300 years it was called *“the unbreakable cipher”*.\n\n## Why it breaks\n\nThe keyword **repeats**. Once an attacker guesses its length (from repeating patterns, or with the *index of coincidence*), every column of letters is just a Caesar cipher that **frequency analysis** cracks.",
+      "content_az": "## Necə işləyir\n\nAçar sözün hər hərfi bir sürüşmədir (A = 0, B = 1 … Z = 25). Açar söz mesaj boyunca təkrarlanır, ona görə eyni hərf fərqli hərflərə çevrilə bilər. Təxminən 300 il ona *“sındırılmaz şifr”* deyiblər.\n\n## Niyə sındırılır\n\nAçar söz **təkrarlanır**. Hücumçu onun uzunluğunu təxmin etdikdən sonra (təkrarlanan nümunələrdən və ya *təsadüf indeksi* ilə), hər hərf sütunu sadəcə Sezar şifridir və **tezlik təhlili** onu sındırır.",
+      "example_en": "With the keyword LEMON, “ATTACK” becomes “LXFOPV”.",
+      "example_az": "LEMON açar sözü ilə “ATTACK” “LXFOPV” olur."
+    },
+    {
+      "topic": "cryptography",
+      "slug": "xor",
+      "term_en": "XOR (exclusive or)",
+      "term_az": "XOR (istisna edən “və ya”)",
+      "summary_en": "A bit operation used inside many ciphers: the same bits give 0, different bits give 1.",
+      "summary_az": "Bir çox şifrin daxilində istifadə olunan bit əməliyyatı: eyni bitlər 0, fərqli bitlər 1 verir.",
+      "content_en": "## How it works\n\nXOR-ing data with a key scrambles it; XOR-ing the result with the **same key** gives the data back.\n\n## The danger: key reuse\n\nIf a key is used twice, `message ⊕ ciphertext = key`. One known message gives away the key for every other message.\n\nA **one-time pad** (a truly random key as long as the message, used once) is unbreakable, but impractical. Real systems use ciphers such as **AES-GCM** or **ChaCha20-Poly1305**.",
+      "content_az": "## Necə işləyir\n\nMəlumatı açarla XOR etmək onu qarışdırır; nəticəni **eyni açarla** XOR etmək məlumatı geri qaytarır.\n\n## Təhlükə: açarın təkrar istifadəsi\n\nAçar iki dəfə istifadə olunsa, `mesaj ⊕ şifrlənmiş mətn = açar`. Bir məlum mesaj bütün digər mesajların açarını ələ verir.\n\n**Birdəfəlik bloknot** (mesaj qədər uzun, həqiqətən təsadüfi və bir dəfə işlənən açar) sındırılmazdır, amma praktik deyil. Real sistemlər **AES-GCM** və ya **ChaCha20-Poly1305** kimi şifrlərdən istifadə edir.",
+      "example_en": "Some malware hides its text with a short repeating XOR key; analysts recover it by XOR-ing with text they expect to find.",
+      "example_az": "Bəzi zərərli proqramlar mətnini qısa təkrarlanan XOR açarı ilə gizlədir; analitiklər onu tapmağı gözlədikləri mətnlə XOR edərək bərpa edirlər."
+    },
+    {
+      "topic": "cryptography",
+      "slug": "aes",
+      "term_en": "AES (Advanced Encryption Standard)",
+      "term_az": "AES (Qabaqcıl Şifrələmə Standartı)",
+      "summary_en": "The most widely used modern symmetric cipher: the same key encrypts and decrypts.",
+      "summary_az": "Ən geniş istifadə olunan müasir simmetrik şifr: eyni açar həm şifrələyir, həm deşifrə edir.",
+      "content_en": "## Where it is used\n\nHTTPS, Wi-Fi (WPA2/WPA3), disk encryption, messaging apps and password managers all use AES.\n\n## Modes matter\n\nAES encrypts 16-byte blocks; a **mode** decides how longer data is handled. **AES-GCM** also adds a *tag* that detects any change to the data, so it is the usual choice today.\n\n## What still goes wrong\n\nAES itself is not broken. Problems come from weak passwords, reused **IVs**, or keys stored where attackers can read them.",
+      "content_az": "## Harada istifadə olunur\n\nHTTPS, Wi-Fi (WPA2/WPA3), disk şifrələməsi, mesajlaşma tətbiqləri və parol menecerləri AES-dən istifadə edir.\n\n## Rejimlər önəmlidir\n\nAES 16 baytlıq blokları şifrələyir; daha uzun məlumatla necə işləməyi **rejim** müəyyən edir. **AES-GCM** məlumatdakı istənilən dəyişikliyi aşkar edən *teq* də əlavə edir, ona görə bu gün adi seçim odur.\n\n## Hələ də nə səhv gedir\n\nAES-in özü sındırılmayıb. Problemlər zəif parollardan, təkrar istifadə olunan **IV**-lərdən və ya hücumçunun oxuya biləcəyi yerdə saxlanan açarlardan yaranır.",
+      "example_en": "When the padlock shows in your browser, the page you are reading was most likely encrypted with AES-GCM.",
+      "example_az": "Brauzerinizdə kilid işarəsi görünəndə, oxuduğunuz səhifə çox güman ki, AES-GCM ilə şifrələnib."
+    },
+    {
+      "topic": "cryptography",
+      "slug": "iv-nonce",
+      "term_en": "IV / nonce",
+      "term_az": "IV / nonce",
+      "summary_en": "A random value used once per encryption, so the same message never encrypts the same way twice.",
+      "summary_az": "Hər şifrələmədə bir dəfə istifadə olunan təsadüfi dəyər; eyni mesaj heç vaxt iki dəfə eyni cür şifrələnmir.",
+      "content_en": "## Why it exists\n\nWithout an IV (initialisation vector), encrypting the same message twice gives the same result, which tells an attacker the messages are equal.\n\n## Rules\n\n- It does **not** need to be secret; it is stored next to the ciphertext.\n- It must **never repeat with the same key**. With AES-GCM, a repeated nonce can reveal messages and let attackers forge data.\n\n*Nonce* means “number used once”.",
+      "content_az": "## Niyə var\n\nIV (başlanğıc vektoru) olmadan eyni mesajı iki dəfə şifrələmək eyni nəticə verir və bu, hücumçuya mesajların eyni olduğunu bildirir.\n\n## Qaydalar\n\n- Onun sirr olması **lazım deyil**; şifrlənmiş mətnin yanında saxlanılır.\n- **Eyni açarla heç vaxt təkrarlanmamalıdır**. AES-GCM-də təkrarlanan nonce mesajları üzə çıxara və hücumçulara məlumat saxtalaşdırmağa imkan verə bilər.\n\n*Nonce* “bir dəfə istifadə olunan rəqəm” deməkdir.",
+      "example_en": "In the Cipher Lab, encrypting the same message twice gives two different packages, because each gets a new random IV.",
+      "example_az": "Şifr Laboratoriyasında eyni mesajı iki dəfə şifrələmək iki fərqli paket verir, çünki hər biri yeni təsadüfi IV alır."
+    },
+    {
+      "topic": "cryptography",
+      "slug": "pbkdf2",
+      "term_en": "PBKDF2",
+      "term_az": "PBKDF2",
+      "summary_en": "A deliberately slow function that turns a password into a strong encryption key.",
+      "summary_az": "Parolu güclü şifrələmə açarına çevirən qəsdən yavaş funksiya.",
+      "content_en": "## How it works\n\nPBKDF2 (Password-Based Key Derivation Function 2) hashes the password together with a **salt** many times, for example 600,000 rounds of SHA-256.\n\n## Why slow is good\n\nYou wait a fraction of a second once. An attacker who tries millions of passwords has to pay that cost for **every guess**.\n\nNewer alternatives such as **Argon2** and **scrypt** also use a lot of memory, which makes attacks with graphics cards harder.",
+      "content_az": "## Necə işləyir\n\nPBKDF2 (Parola əsaslanan açar törətmə funksiyası 2) parolu **duz (salt)** ilə birlikdə dəfələrlə heşləyir, məsələn SHA-256 ilə 600 000 dövr.\n\n## Yavaşlıq niyə yaxşıdır\n\nSiz bir dəfə saniyənin bir hissəsi qədər gözləyirsiniz. Milyonlarla parol sınayan hücumçu isə bu qiyməti **hər təxmin üçün** ödəməlidir.\n\n**Argon2** və **scrypt** kimi daha yeni alternativlər həm də çox yaddaş tələb edir, bu da video kartlarla hücumları çətinləşdirir.",
+      "example_en": "Password managers use functions like PBKDF2 or Argon2 to turn your master password into the key that unlocks your vault.",
+      "example_az": "Parol menecerləri əsas parolunuzu seyfinizi açan açara çevirmək üçün PBKDF2 və ya Argon2 kimi funksiyalardan istifadə edir."
+    },
+    {
+      "topic": "cryptography",
+      "slug": "frequency-analysis",
+      "term_en": "Frequency analysis",
+      "term_az": "Tezlik təhlili",
+      "summary_en": "Breaking a cipher by counting which letters appear most often.",
+      "summary_az": "Hansı hərflərin daha tez-tez göründüyünü saymaqla şifri sındırmaq.",
+      "content_en": "## The idea\n\nEvery language has a typical letter pattern. In English, **E**, **T** and **A** are the most common letters. A simple cipher hides the letters but keeps their pattern.\n\n## How it is used\n\nCount the letters in the ciphertext and match the most common ones to E, T, A … Described by the Arab scholar **al-Kindi** in the 9th century, it breaks Caesar and other substitution ciphers, and, with a little more work, Vigenère.\n\nModern ciphers such as AES produce output with no letter pattern at all.",
+      "content_az": "## İdeya\n\nHər dilin tipik hərf nümunəsi var. İngilis dilində ən çox rast gələn hərflər **E**, **T** və **A**-dır. Sadə şifr hərfləri gizlədir, amma onların nümunəsini saxlayır.\n\n## Necə istifadə olunur\n\nŞifrlənmiş mətndəki hərfləri sayın və ən çox rast gələnləri E, T, A … ilə uyğunlaşdırın. 9-cu əsrdə ərəb alimi **əl-Kindi** tərəfindən təsvir edilən bu üsul Sezar və digər əvəzetmə şifrlərini, bir az daha çox işlə isə Vijeneri sındırır.\n\nAES kimi müasir şifrlər heç bir hərf nümunəsi olmayan nəticə verir.",
+      "example_en": "In the Cipher Lab chart, a Caesar ciphertext with shift 3 shows its tallest bar at H, because H is the shifted E.",
+      "example_az": "Şifr Laboratoriyasının diaqramında 3 sürüşməli Sezar şifrlənmiş mətnində ən hündür sütun H-dadır, çünki H sürüşmüş E-dir."
+    }
+  ]
+}
