@@ -12,7 +12,8 @@
       "blog.like": "Helpful", "blog.dislike": "Not helpful", "blog.comments": "Comments", "blog.noComments": "No comments yet. Be the first to add one.",
       "blog.commentPh": "Write a comment…", "blog.post": "Post comment", "blog.posted": "Comment posted", "blog.commentFail": "Could not post the comment.",
       "blog.deleteComment": "Delete comment", "blog.commentDeleted": "Comment deleted", "blog.reactFail": "Could not save your reaction.",
-      "blog.offlineSocial": "Comments and reactions are available once the database is connected.", "blog.by": "By {name}"
+      "blog.offlineSocial": "Comments and reactions are available once the database is connected.", "blog.by": "By {name}",
+      "blog.slowDown": "You're going a bit fast. Please wait a minute and try again."
     },
     az: {
       "blog.title": "Bloq", "blog.h1": "Təhlükəsizlik bloqu", "blog.lead": "Tələbələr üçün qısa yazılar. Mövzuya görə süz, yazını aç və dərs vərəqi kimi çap et.",
@@ -21,7 +22,8 @@
       "blog.like": "Faydalıdır", "blog.dislike": "Faydalı deyil", "blog.comments": "Şərhlər", "blog.noComments": "Hələ şərh yoxdur. İlk şərhi siz yazın.",
       "blog.commentPh": "Şərh yazın…", "blog.post": "Şərhi göndər", "blog.posted": "Şərh göndərildi", "blog.commentFail": "Şərhi göndərmək mümkün olmadı.",
       "blog.deleteComment": "Şərhi sil", "blog.commentDeleted": "Şərh silindi", "blog.reactFail": "Reaksiyanı saxlamaq mümkün olmadı.",
-      "blog.offlineSocial": "Şərhlər və reaksiyalar verilənlər bazası qoşulduqdan sonra əlçatan olacaq.", "blog.by": "Müəllif: {name}"
+      "blog.offlineSocial": "Şərhlər və reaksiyalar verilənlər bazası qoşulduqdan sonra əlçatan olacaq.", "blog.by": "Müəllif: {name}",
+      "blog.slowDown": "Bir az tələsirsiniz. Bir dəqiqə gözləyin və yenidən cəhd edin."
     }
   });
 
@@ -119,6 +121,11 @@
       '<hr class="no-print"><section class="no-print">' + social + "</section>";
   }
 
+  /* The database refuses with "rate_limited" when someone comments or reacts
+     too often (see sql/T1_security_hardening.sql). The limit itself lives in
+     the database, so it cannot be skipped by changing this file. */
+  function isRateLimited(err) { return !!err && /rate_limited/.test(err.message || ""); }
+
   postEl.addEventListener("click", async function (e) {
     var react = e.target.closest("[data-react]"), del = e.target.closest("[data-del-comment]");
     var uid = SS.auth.user && SS.auth.user.id;
@@ -129,7 +136,7 @@
       var res = mine && mine.value === value
         ? await sb.from("blog_reactions").delete().eq("blog_id", state.post.id).eq("user_id", uid)
         : await sb.from("blog_reactions").upsert({ blog_id: state.post.id, user_id: uid, value: value }, { onConflict: "blog_id,user_id" });
-      if (res.error) SS.toast(SS.t("blog.reactFail"), "bad");
+      if (res.error) SS.toast(SS.t(isRateLimited(res.error) ? "blog.slowDown" : "blog.reactFail"), "bad");
       await loadSocial(); renderPost();
     }
     if (del) {
@@ -146,7 +153,7 @@
     if (!text) return;
     var btn = e.target.querySelector("button"); btn.disabled = true;
     var res = await sb.from("blog_comments").insert({ blog_id: state.post.id, user_id: SS.auth.user.id, content: text });
-    if (res.error) { console.error(res.error); SS.toast(SS.t("blog.commentFail"), "bad"); btn.disabled = false; return; }
+    if (res.error) { console.error(res.error); SS.toast(SS.t(isRateLimited(res.error) ? "blog.slowDown" : "blog.commentFail"), "bad"); btn.disabled = false; return; }
     SS.toast(SS.t("blog.posted"), "ok");
     await loadSocial(); renderPost();
   });
