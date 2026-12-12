@@ -254,7 +254,7 @@
     { href: "dashboard.html", key: "nav.home", page: "dashboard" },
     { href: "modules.html", key: "nav.learn", page: "learn", also: ["term"] },
     { href: "roadmaps.html", key: "nav.roadmaps", page: "roadmaps" },
-    { key: "nav.tools", pages: ["password", "phishing", "tools", "cipher"], menu: [
+    { key: "nav.tools", pages: ["password", "phishing", "tools", "cipher", "reveals"], menu: [
       { href: "password-checker.html", key: "nav.password", ico: "🔑", page: "password" },
       { href: "phishing-checker.html", key: "nav.phishing", ico: "🎣", page: "phishing" },
       { href: "tools.html#link", key: "nav.link", ico: "🔗" },
@@ -262,6 +262,7 @@
       { href: "tools.html#totp", key: "nav.totp", ico: "📱" },
       { href: "tools.html#jwt", key: "nav.jwt", ico: "🎫" },
       { href: "cipher-lab.html", key: "nav.cipher", ico: "🔐", page: "cipher" },
+      { href: "browser-reveals.html", key: "nav.reveals", ico: "🕵️", page: "reveals" },
       { href: "tools.html", key: "nav.alltools", ico: "🧰", page: "tools" }
     ] },
     { href: "daily.html", key: "nav.daily", page: "daily" },

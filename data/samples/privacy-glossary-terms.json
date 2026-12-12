@@ -1,0 +1,52 @@
+{
+  "terms": [
+    {
+      "topic": "data-theft",
+      "slug": "browser-fingerprinting",
+      "term_en": "Browser fingerprinting",
+      "term_az": "Brauzer barmaq izi (fingerprinting)",
+      "summary_en": "Recognising a browser by combining many small details about it, without using cookies.",
+      "summary_az": "Kukilərdən istifadə etmədən brauzer haqqında çoxlu kiçik məlumatı birləşdirərək onu tanımaq.",
+      "content_en": "## How it works\n\nA script reads details any website can see: the user agent, screen size, time zone, languages, CPU cores, graphics card, and how the browser draws a hidden picture (*canvas fingerprinting*). Each detail is common, but **together** they are often rare enough to identify one browser.\n\n## Why it matters\n\n- It works **without cookies**, so deleting cookies or using a private window doesn't stop it.\n- The same script on many sites can link your visits together.\n\n## How to reduce it\n\nUse a browser with fingerprinting protection (Firefox Strict mode, Brave, Tor Browser), block tracking scripts, and avoid unusual settings that make you stand out.\n\nTry the “What Your Browser Reveals” tool to see your own fingerprint.",
+      "content_az": "## Necə işləyir\n\nSkript istənilən saytın görə biləcəyi məlumatları oxuyur: user agent, ekran ölçüsü, saat qurşağı, dillər, prosessor nüvələri, video kart və brauzerin gizli şəkli necə çəkdiyi (*canvas barmaq izi*). Hər məlumat ayrılıqda geniş yayılıb, amma **birlikdə** çox vaxt bir brauzeri tanımaq üçün kifayət qədər nadir olur.\n\n## Niyə önəmlidir\n\n- O, **kukisiz** işləyir, ona görə kukiləri silmək və ya gizli pəncərədən istifadə etmək onu dayandırmır.\n- Çoxlu saytda olan eyni skript ziyarətlərinizi bir-birinə bağlaya bilər.\n\n## Necə azaltmaq olar\n\nBarmaq izi qorunması olan brauzerdən istifadə edin (Firefox Strict rejimi, Brave, Tor Browser), izləmə skriptlərini bloklayın və sizi seçdirən qeyri-adi parametrlərdən qaçın.\n\nÖz barmaq izinizi görmək üçün “Brauzeriniz nəyi açır” alətini sınayın.",
+      "example_en": "An advertising script on two unrelated news sites calculates the same fingerprint on both and learns that the same person read them.",
+      "example_az": "Bir-biri ilə əlaqəsi olmayan iki xəbər saytındakı reklam skripti hər ikisində eyni barmaq izini hesablayır və onları eyni adamın oxuduğunu öyrənir."
+    },
+    {
+      "topic": "data-theft",
+      "slug": "tracking-cookie",
+      "term_en": "Tracking cookie",
+      "term_az": "İzləmə kukisi",
+      "summary_en": "A cookie set by an outside company to recognise you as you move between websites.",
+      "summary_az": "Saytlar arasında gəzərkən sizi tanımaq üçün kənar şirkətin qoyduğu kuki.",
+      "content_en": "## First-party vs third-party\n\n- A **first-party cookie** comes from the site you are visiting, for example to keep you logged in.\n- A **third-party cookie** comes from another company whose script or advert is embedded in the page. The same company can read it on every site that embeds it, building a history of where you go.\n\n## How to reduce it\n\nBlock third-party cookies in your browser settings, clear cookies regularly, and use tracking protection. Many browsers now block third-party cookies by default, which is one reason trackers turned to **fingerprinting**.",
+      "content_az": "## Birinci tərəf və üçüncü tərəf\n\n- **Birinci tərəf kukisi** ziyarət etdiyiniz saytdan gəlir, məsələn, sizi daxil olmuş vəziyyətdə saxlamaq üçün.\n- **Üçüncü tərəf kukisi** skripti və ya reklamı səhifəyə yerləşdirilmiş başqa şirkətdən gəlir. Eyni şirkət onu yerləşdirildiyi hər saytda oxuya və harada olduğunuzun tarixçəsini qura bilər.\n\n## Necə azaltmaq olar\n\nBrauzer parametrlərində üçüncü tərəf kukilərini bloklayın, kukiləri mütəmadi silin və izləmə qorunmasından istifadə edin. Bir çox brauzer artıq üçüncü tərəf kukilərini standart olaraq bloklayır və izləyicilərin **barmaq izinə** keçməsinin bir səbəbi də budur.",
+      "example_en": "You look at running shoes on one shop, then see adverts for the same shoes on a news site: an ad company's cookie recognised you on both.",
+      "example_az": "Bir mağazada qaçış ayaqqabılarına baxırsınız, sonra xəbər saytında eyni ayaqqabıların reklamını görürsünüz: reklam şirkətinin kukisi sizi hər ikisində tanıdı."
+    },
+    {
+      "topic": "data-theft",
+      "slug": "user-agent",
+      "term_en": "User agent",
+      "term_az": "User agent",
+      "summary_en": "The text a browser sends with every request, naming the browser, its version and the operating system.",
+      "summary_az": "Brauzerin hər sorğu ilə göndərdiyi, brauzeri, onun versiyasını və əməliyyat sistemini bildirən mətn.",
+      "content_en": "## What it looks like\n\n`Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/… Safari/537.36`\n\nThe odd mix of names is history: browsers copied each other's names so that websites would not block them.\n\n## Why it matters\n\n- Sites use it to serve the right page and to collect statistics.\n- It is a strong part of a **browser fingerprint**.\n- It can be changed freely, so a server must never trust it for security decisions.\n\nNewer browsers share less detail here and offer *User-Agent Client Hints* instead.",
+      "content_az": "## Necə görünür\n\n`Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/… Safari/537.36`\n\nAdların qəribə qarışığı tarixdən gəlir: brauzerlər saytlar onları bloklamasın deyə bir-birinin adlarını köçürüblər.\n\n## Niyə önəmlidir\n\n- Saytlar ondan düzgün səhifəni vermək və statistika toplamaq üçün istifadə edir.\n- O, **brauzer barmaq izinin** güclü hissəsidir.\n- Onu sərbəst dəyişmək olar, ona görə server təhlükəsizlik qərarları üçün ona heç vaxt etibar etməməlidir.\n\nYeni brauzerlər burada daha az məlumat paylaşır və əvəzinə *User-Agent Client Hints* təklif edir.",
+      "example_en": "A site shows “Download for Windows” because your user agent says Windows.",
+      "example_az": "Sayt “Windows üçün yüklə” göstərir, çünki user agent-iniz Windows olduğunu bildirir."
+    },
+    {
+      "topic": "data-theft",
+      "slug": "global-privacy-control",
+      "term_en": "Global Privacy Control (GPC)",
+      "term_az": "Global Privacy Control (GPC)",
+      "summary_en": "A browser signal that tells websites not to sell or share your personal data.",
+      "summary_az": "Saytlara şəxsi məlumatlarınızı satmamağı və paylaşmamağı bildirən brauzer siqnalı.",
+      "content_en": "## How it works\n\nWhen it is on, the browser sends `Sec-GPC: 1` with every request, and pages can read `navigator.globalPrivacyControl`.\n\n## Why it is different from Do Not Track\n\nThe older **Do Not Track** signal was only a request, and almost every site ignored it. In some places, such as California, the law requires businesses to treat GPC as a real opt-out from selling or sharing data.\n\n## Where to find it\n\nBrave and DuckDuckGo send it by default; Firefox has a setting for it; other browsers can add it with an extension.",
+      "content_az": "## Necə işləyir\n\nAktiv olanda brauzer hər sorğu ilə `Sec-GPC: 1` göndərir və səhifələr `navigator.globalPrivacyControl` dəyərini oxuya bilir.\n\n## Do Not Track-dan nə ilə fərqlənir\n\nKöhnə **Do Not Track** siqnalı sadəcə xahiş idi və demək olar ki, hər sayt ona məhəl qoymurdu. Bəzi yerlərdə, məsələn Kaliforniyada, qanun bizneslərdən GPC-ni məlumat satışından və paylaşılmasından real imtina kimi qəbul etməyi tələb edir.\n\n## Harada tapmaq olar\n\nBrave və DuckDuckGo onu standart olaraq göndərir; Firefox-da onun üçün parametr var; digər brauzerlərə onu genişlənmə ilə əlavə etmək olar.",
+      "example_en": "With GPC on, a shopping site that follows the rule must not sell your browsing data to advertisers.",
+      "example_az": "GPC aktiv olanda, qaydaya əməl edən alış-veriş saytı baxış məlumatlarınızı reklamçılara satmamalıdır."
+    }
+  ]
+}

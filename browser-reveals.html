@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What Your Browser Reveals | SyntaxSec</title>
+    <meta name="description" content="See what any website can learn about your browser and device without asking, and how browser fingerprinting can follow you across sites.">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+    <script>
+        /* Apply the saved theme and language before first paint (no flash, no reload needed later). */
+        (function () {
+            var d = document.documentElement;
+            try {
+                d.setAttribute('data-theme', localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
+                d.lang = localStorage.getItem('lang') === 'az' ? 'az' : 'en';
+                d.classList.add('auth-pending');
+            } catch (e) { d.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="reveals" data-access="user" data-title="rv.title">
+    <main>
+        <div class="wrap">
+            <section class="page-head">
+                <h1 data-i18n="rv.h1">What your browser reveals</h1>
+                <p class="lead" data-i18n="rv.lead">Every website you open can read these details without asking, and without cookies. Here is what yours shows.</p>
+            </section>
+
+            <div class="notice ok" style="margin-bottom:22px"><span aria-hidden="true">🔒</span>
+                <span class="grow"><b data-i18n="rv.safeH">Nothing is sent or stored.</b> <span data-i18n="rv.safeP">Everything below is read and shown only inside this page. It is not sent to SyntaxSec, not saved in your account and not kept after you close the tab.</span></span></div>
+
+            <!-- Fingerprint -->
+            <section class="section">
+                <div class="panel">
+                    <h2 data-i18n="rv.fpH">Your browser fingerprint</h2>
+                    <p class="dim" data-i18n="rv.fpP">All the values below, combined and hashed with SHA-256. Change one value and the hash changes completely.</p>
+                    <div class="out big mono" id="rv-hash" aria-live="polite">…</div>
+                    <div class="row" style="margin-top:10px">
+                        <button class="btn sm ghost" type="button" id="rv-copy" data-i18n="common.copy">Copy</button>
+                        <span class="small dim" id="rv-short"></span>
+                    </div>
+                    <div class="notice info" style="margin-top:16px"><span aria-hidden="true">🧪</span><span class="grow" data-i18n="rv.tryPrivate">Try this: copy the hash, open this page in a private window and compare. It is usually the same, even though a private window starts with no cookies.</span></div>
+                    <hr>
+                    <h3 data-i18n="rv.howH">How a fingerprint follows you</h3>
+                    <p class="small" data-i18n="rv.how1"></p>
+                    <p class="small" data-i18n="rv.how2"></p>
+                    <p class="small dim" data-i18n="rv.uniqueP"></p>
+                    <div class="chips">
+                        <a class="chip" href="https://coveryourtracks.eff.org/" target="_blank" rel="noopener noreferrer">Cover Your Tracks (EFF) ↗</a>
+                        <a class="chip" href="https://amiunique.org/" target="_blank" rel="noopener noreferrer">AmIUnique ↗</a>
+                    </div>
+                    <p class="small dim" style="margin-top:8px" data-i18n="rv.extNote">These research sites run their own tests and do collect test data. Opening them is your choice.</p>
+                </div>
+            </section>
+
+            <!-- Items -->
+            <section class="section">
+                <h2 data-i18n="rv.listH">What this page can see</h2>
+                <p class="dim" data-i18n="rv.listP">Open “Why sites use it and how to reduce it” on any item to learn more.</p>
+                <div class="rv-list" id="rv-list"></div>
+            </section>
+
+            <!-- IP + defences -->
+            <section class="section">
+                <div class="panel">
+                    <h2 data-i18n="rv.ipH">What every site also sees: your IP address</h2>
+                    <p class="small" data-i18n="rv.ipP">Your IP address is sent with every request, so every website knows it, and it often shows your city and internet provider. This page doesn't display it, because that would mean asking an outside service. A VPN or Tor hides it from the sites you visit.</p>
+                    <hr>
+                    <h3 data-i18n="rv.defH">The best defences</h3>
+                    <ul class="prose small">
+                        <li data-i18n="rv.def1"></li>
+                        <li data-i18n="rv.def2"></li>
+                        <li data-i18n="rv.def3"></li>
+                        <li data-i18n="rv.def4"></li>
+                    </ul>
+                    <div class="chips" style="margin-top:12px">
+                        <a class="chip" href="modules.html#data-theft">🗂️ <span data-i18n="rv.topic">Data theft topic</span></a>
+                        <a class="chip" href="security.html">🛡️ <span data-i18n="nav.security"></span></a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- Pinned version + SRI fingerprint. To update: change the version AND the integrity hash together, or the browser will refuse the file. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="script.js"></script>
+    <script src="js/hash.js"></script>
+    <script src="js/reveals.js"></script>
+</body>
+</html>
