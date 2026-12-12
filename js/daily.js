@@ -245,7 +245,7 @@
     }
     if (!inv.total) { list.innerHTML = '<div class="empty"><span class="emoji">🎒</span><p style="margin:0">' + esc(t("inv.empty")) + "</p></div>"; return; }
     list.innerHTML = inv.groups.map(function (g) {
-      return '<div class="inv-group"><div class="row"><span class="badge rarity r-' + g.rarity + '">' + esc(t("rarity." + g.rarity)) + "</span>" +
+      return '<div class="inv-group"><div class="row"><span class="badge rarity r-' + esc(g.rarity) + '">' + esc(t("rarity." + g.rarity)) + "</span>" +
         '<span class="small dim">' + esc(D.countLabel(g.total)) + '</span></div><div class="item-grid">' +
         g.items.map(function (x) { return D.itemHtml(x.item, '<span class="item-count" aria-label="' + esc(D.countLabel(x.count)) + '">×' + x.count + "</span>"); }).join("") +
         "</div></div>";
