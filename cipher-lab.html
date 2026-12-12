@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cipher Lab | SyntaxSec</title>
+    <meta name="description" content="Cipher Lab: try Caesar, Vigenère, XOR and AES-GCM, watch letter frequencies, and see why classical ciphers break.">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+    <script>
+        /* Apply the saved theme and language before first paint (no flash, no reload needed later). */
+        (function () {
+            var d = document.documentElement;
+            try {
+                d.setAttribute('data-theme', localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
+                d.lang = localStorage.getItem('lang') === 'az' ? 'az' : 'en';
+                d.classList.add('auth-pending');
+            } catch (e) { d.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="cipher" data-access="user" data-title="cipher.title">
+    <main>
+        <div class="wrap">
+            <section class="page-head">
+                <h1 data-i18n="cipher.h1">Cipher Lab</h1>
+                <p class="lead" data-i18n="cipher.lead">See why old ciphers break and why modern encryption is different. Everything runs in your browser; nothing you type is sent anywhere.</p>
+            </section>
+
+            <div class="tabs" role="tablist" id="cipher-tabs">
+                <button class="tab" type="button" role="tab" data-tab="caesar" aria-selected="true">🏛️ <span data-i18n="cipher.tCaesar">Caesar</span></button>
+                <button class="tab" type="button" role="tab" data-tab="vigenere" aria-selected="false">🔑 <span data-i18n="cipher.tVig">Vigenère</span></button>
+                <button class="tab" type="button" role="tab" data-tab="xor" aria-selected="false">⊕ <span data-i18n="cipher.tXor">XOR</span></button>
+                <button class="tab" type="button" role="tab" data-tab="aes" aria-selected="false">🛡️ <span data-i18n="cipher.tAes">AES-GCM</span></button>
+            </div>
+
+            <!-- Caesar -->
+            <section class="tab-panel section" id="panel-caesar">
+                <div class="panel">
+                    <h2 data-i18n="cz.h">Caesar cipher</h2>
+                    <p class="dim" data-i18n="cz.p">Every letter moves the same number of places along the alphabet.</p>
+                    <div class="split">
+                        <div>
+                            <label for="cz-in" data-i18n="cipher.input">Input</label>
+                            <textarea id="cz-in" class="mono" rows="4" spellcheck="false"></textarea>
+                            <div class="row" style="margin-top:12px">
+                                <div class="chips" role="group" data-i18n-aria="cipher.mode" id="cz-mode">
+                                    <button class="chip" type="button" data-mode="enc" aria-pressed="true" data-i18n="cipher.encrypt">Encrypt</button>
+                                    <button class="chip" type="button" data-mode="dec" aria-pressed="false" data-i18n="cipher.decrypt">Decrypt</button>
+                                </div>
+                            </div>
+                            <label for="cz-shift" style="margin-top:14px"><span data-i18n="cz.shift">Shift</span>: <b id="cz-shift-val">3</b></label>
+                            <input type="range" id="cz-shift" min="1" max="25" value="3">
+                        </div>
+                        <div>
+                            <div class="label" data-i18n="cipher.output">Result</div>
+                            <div class="out" id="cz-out" aria-live="polite"></div>
+                            <div class="row" style="margin-top:10px"><button class="btn sm ghost" type="button" data-copy="cz-out" data-i18n="common.copy">Copy</button></div>
+                        </div>
+                    </div>
+                    <hr>
+                    <h3 data-i18n="cz.bruteH">Brute force: all 25 shifts</h3>
+                    <p class="small dim" data-i18n="cz.bruteP">An attacker doesn't need the key: they just try every shift. The most English-looking result is marked.</p>
+                    <ol class="brute" id="cz-brute"></ol>
+                </div>
+                <div class="panel lesson" data-lesson="cz"></div>
+            </section>
+
+            <!-- Vigenère -->
+            <section class="tab-panel section" id="panel-vigenere" hidden>
+                <div class="panel">
+                    <h2 data-i18n="vg.h">Vigenère cipher</h2>
+                    <p class="dim" data-i18n="vg.p">A keyword gives a different Caesar shift to each letter, repeating the keyword over and over.</p>
+                    <div class="split">
+                        <div>
+                            <label for="vg-in" data-i18n="cipher.input">Input</label>
+                            <textarea id="vg-in" class="mono" rows="5" spellcheck="false"></textarea>
+                            <div class="field" style="margin-top:12px"><label for="vg-key" data-i18n="vg.key">Keyword (letters A–Z)</label>
+                                <input type="text" id="vg-key" class="mono" maxlength="40" autocomplete="off" spellcheck="false" value="LEMON"></div>
+                            <div class="chips" role="group" data-i18n-aria="cipher.mode" id="vg-mode">
+                                <button class="chip" type="button" data-mode="enc" aria-pressed="true" data-i18n="cipher.encrypt">Encrypt</button>
+                                <button class="chip" type="button" data-mode="dec" aria-pressed="false" data-i18n="cipher.decrypt">Decrypt</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="label" data-i18n="cipher.output">Result</div>
+                            <div class="out" id="vg-out" aria-live="polite"></div>
+                            <div class="row" style="margin-top:10px"><button class="btn sm ghost" type="button" data-copy="vg-out" data-i18n="common.copy">Copy</button></div>
+                        </div>
+                    </div>
+                    <hr>
+                    <h3 data-i18n="vg.crackH">Break it without the key</h3>
+                    <p class="small dim" data-i18n="vg.crackP">This guesses the keyword length from repeating patterns, then cracks each position like a Caesar cipher. It works best with 200 or more letters.</p>
+                    <button class="btn sm" type="button" id="vg-crack" data-i18n="vg.crackBtn">Try to break the ciphertext</button>
+                    <div id="vg-crack-out" class="stack" style="margin-top:14px" aria-live="polite"></div>
+                </div>
+                <div class="panel lesson" data-lesson="vg"></div>
+            </section>
+
+            <!-- XOR -->
+            <section class="tab-panel section" id="panel-xor" hidden>
+                <div class="panel">
+                    <h2 data-i18n="xr.h">XOR cipher</h2>
+                    <p class="dim" data-i18n="xr.p">Each byte of the message is combined with a byte of the key using XOR. Doing it twice with the same key gives the message back.</p>
+                    <div class="split">
+                        <div>
+                            <label for="xr-in" data-i18n="cipher.input">Input</label>
+                            <textarea id="xr-in" class="mono" rows="4" spellcheck="false"></textarea>
+                            <div class="chips" role="group" data-i18n-aria="xr.format" id="xr-format" style="margin-top:12px">
+                                <button class="chip" type="button" data-format="text" aria-pressed="true" data-i18n="xr.asText">Input is text</button>
+                                <button class="chip" type="button" data-format="hex" aria-pressed="false" data-i18n="xr.asHex">Input is hex</button>
+                            </div>
+                            <div class="field" style="margin-top:12px"><label for="xr-key" data-i18n="xr.key">Key (text)</label>
+                                <input type="text" id="xr-key" class="mono" maxlength="64" autocomplete="off" spellcheck="false" value="key"></div>
+                        </div>
+                        <div>
+                            <div class="label" data-i18n="xr.outHex">Result as hex</div>
+                            <div class="out" id="xr-out" aria-live="polite"></div>
+                            <div class="row" style="margin-top:10px">
+                                <button class="btn sm ghost" type="button" data-copy="xr-out" data-i18n="common.copy">Copy</button>
+                                <button class="btn sm ghost" type="button" id="xr-swap" data-i18n="xr.swap">Use result as input</button>
+                            </div>
+                            <div class="label" style="margin-top:14px" data-i18n="xr.outText">Result as text</div>
+                            <div class="out" id="xr-out-text"></div>
+                        </div>
+                    </div>
+                    <hr>
+                    <h3 data-i18n="xr.reuseH">Why a key must never be reused</h3>
+                    <p class="small dim" data-i18n="xr.reuseP">If an attacker knows (or guesses) part of a message, XOR-ing it with the ciphertext reveals the key, and then every other message sent with that key.</p>
+                    <button class="btn sm" type="button" id="xr-reuse" data-i18n="xr.reuseBtn">XOR the message with its ciphertext</button>
+                    <div id="xr-reuse-out" style="margin-top:12px" aria-live="polite"></div>
+                </div>
+                <div class="panel lesson" data-lesson="xr"></div>
+            </section>
+
+            <!-- AES-GCM -->
+            <section class="tab-panel section" id="panel-aes" hidden>
+                <div class="panel">
+                    <h2 data-i18n="ae.h">AES-GCM with a password</h2>
+                    <p class="dim" data-i18n="ae.p">Real, modern encryption done by your browser's built-in Web Crypto. A key is made from your password with PBKDF2, then AES-GCM encrypts and seals the message.</p>
+                    <div id="ae-nocrypto" hidden></div>
+                    <div class="split">
+                        <div>
+                            <div class="field"><label for="ae-pass" data-i18n="ae.pass">Password</label>
+                                <input type="password" id="ae-pass" autocomplete="new-password" spellcheck="false"></div>
+                            <label for="ae-in" data-i18n="ae.plain">Message</label>
+                            <textarea id="ae-in" rows="4" spellcheck="false"></textarea>
+                            <div class="row" style="margin-top:12px"><button class="btn" type="button" id="ae-enc" data-i18n="cipher.encrypt">Encrypt</button></div>
+                            <p class="form-msg" id="ae-enc-msg" role="status"></p>
+                        </div>
+                        <div>
+                            <table class="kv" id="ae-parts">
+                                <tr><th data-i18n="ae.salt">Salt</th><td id="ae-salt">—</td></tr>
+                                <tr><th data-i18n="ae.iv">IV (nonce)</th><td id="ae-iv">—</td></tr>
+                                <tr><th data-i18n="ae.ct">Ciphertext + tag</th><td id="ae-ct">—</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                    <hr>
+                    <h3 data-i18n="ae.decH">Decrypt</h3>
+                    <p class="small dim" data-i18n="ae.decP">The package below is salt + IV + ciphertext together. Decrypting needs the same password.</p>
+                    <label for="ae-pkg" data-i18n="ae.pkg">Encrypted package (base64)</label>
+                    <textarea id="ae-pkg" class="mono" rows="3" spellcheck="false"></textarea>
+                    <div class="row" style="margin-top:12px">
+                        <button class="btn" type="button" id="ae-dec" data-i18n="cipher.decrypt">Decrypt</button>
+                        <button class="btn sm ghost" type="button" data-copy="ae-pkg" data-i18n="common.copy">Copy</button>
+                        <button class="btn sm soft" type="button" id="ae-tamper" data-i18n="ae.tamper">Change one character and decrypt</button>
+                    </div>
+                    <div id="ae-dec-out" style="margin-top:14px" aria-live="polite"></div>
+                    <hr>
+                    <h3 data-i18n="ae.partsH">What the parts mean</h3>
+                    <ul class="prose small">
+                        <li data-i18n-html="ae.exPbkdf2"></li>
+                        <li data-i18n-html="ae.exSalt"></li>
+                        <li data-i18n-html="ae.exIv"></li>
+                        <li data-i18n-html="ae.exTag"></li>
+                    </ul>
+                    <p class="small dim" data-i18n="ae.note">A learning tool: for real secrets, use established tools such as a password manager or full-disk encryption.</p>
+                </div>
+                <div class="panel lesson" data-lesson="ae"></div>
+            </section>
+
+            <!-- Letter frequency -->
+            <section class="section">
+                <div class="panel">
+                    <h2 data-i18n="fq.h">Letter frequency</h2>
+                    <p class="dim" id="fq-p"></p>
+                    <div class="freq-legend small"><span class="key en"></span> <span data-i18n="fq.english">Typical English</span> <span class="key tx"></span> <span data-i18n="fq.text">This ciphertext</span> <span class="dim" id="fq-count"></span></div>
+                    <div class="freq" id="fq-chart" aria-hidden="true"></div>
+                    <table class="sr-only" id="fq-table"></table>
+                    <p class="small dim" style="margin-top:14px" data-i18n="fq.az">Note on Azerbaijani: these classical ciphers only shift the 26 letters A–Z. Letters such as ə, ğ, ı, ö, ş, ü and ç pass through unchanged, which leaks part of the message. A real Azerbaijani version would need the 32-letter alphabet and its own frequency table.</p>
+                </div>
+            </section>
+
+            <!-- Learn more -->
+            <section class="section">
+                <div class="panel">
+                    <h2 data-i18n="cipher.moreH">Learn more</h2>
+                    <div class="chips">
+                        <a class="chip" href="modules.html#cryptography">🔐 <span data-i18n="cipher.topic">Cryptography topic</span></a>
+                        <a class="chip" href="modules.html?q=Encryption" data-i18n="cipher.termEnc">Encryption</a>
+                        <a class="chip" href="modules.html?q=Salt" data-i18n="cipher.termSalt">Salt</a>
+                        <a class="chip" href="modules.html?q=Hashing" data-i18n="cipher.termHash">Hashing</a>
+                        <a class="chip" href="modules.html?q=Digital%20signature" data-i18n="cipher.termSig">Digital signature</a>
+                        <a class="chip" href="tools.html#hash">🧪 <span data-i18n="nav.hash"></span></a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- Pinned version + SRI fingerprint. To update: change the version AND the integrity hash together, or the browser will refuse the file. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="script.js"></script>
+    <script src="js/hash.js"></script>
+    <script src="js/cipher.js"></script>
+</body>
+</html>

@@ -88,7 +88,7 @@
     en: {
       "nav.home": "Home", "nav.learn": "Learn", "nav.roadmaps": "Roadmaps", "nav.tools": "Tools",
       "nav.password": "Password Audit", "nav.phishing": "Phishing Mail Checker", "nav.link": "Link Inspector",
-      "nav.hash": "Hash & Encoding Playground", "nav.totp": "2FA Guide & TOTP Simulator", "nav.jwt": "JWT Inspector", "nav.alltools": "All tools",
+      "nav.hash": "Hash & Encoding Playground", "nav.totp": "2FA Guide & TOTP Simulator", "nav.jwt": "JWT Inspector", "nav.cipher": "Cipher Lab", "nav.alltools": "All tools",
       "nav.quiz": "Quiz", "nav.daily": "Daily", "nav.blog": "Blog", "nav.security": "Security", "nav.admin": "Admin", "nav.login": "Log in", "nav.logout": "Log out",
       "nav.start": "Get started", "nav.menu": "Menu", "nav.theme": "Switch between light and dark theme",
       "nav.lang": "Switch language", "nav.account": "Signed in as {name}",
@@ -139,7 +139,7 @@
     az: {
       "nav.home": "Ana səhifə", "nav.learn": "Öyrən", "nav.roadmaps": "Yol xəritələri", "nav.tools": "Alətlər",
       "nav.password": "Parol Auditi", "nav.phishing": "Fişinq Məktub Yoxlayıcısı", "nav.link": "Keçid Müfəttişi",
-      "nav.hash": "Heş və Kodlaşdırma Laboratoriyası", "nav.totp": "2FA Bələdçisi və TOTP Simulyatoru", "nav.jwt": "JWT Müfəttişi", "nav.alltools": "Bütün alətlər",
+      "nav.hash": "Heş və Kodlaşdırma Laboratoriyası", "nav.totp": "2FA Bələdçisi və TOTP Simulyatoru", "nav.jwt": "JWT Müfəttişi", "nav.cipher": "Şifr Laboratoriyası", "nav.alltools": "Bütün alətlər",
       "nav.quiz": "Viktorina", "nav.daily": "Gündəlik", "nav.blog": "Bloq", "nav.security": "Təhlükəsizlik", "nav.admin": "Admin", "nav.login": "Daxil ol", "nav.logout": "Çıxış",
       "nav.start": "Başla", "nav.menu": "Menyu", "nav.theme": "İşıqlı və qaranlıq mövzu arasında keç",
       "nav.lang": "Dili dəyiş", "nav.account": "{name} kimi daxil olmusunuz",
