@@ -81,7 +81,7 @@
 
       "title.h": "Title", "title.p": "Titles unlock as you answer questions and keep streaks. Choose one to show next to your name.",
       "title.none": "No title", "title.locked": "Locked", "title.saved": "Title saved.", "title.saving": "Saving…",
-      "title.req.streak": "{n}-day streak", "title.req.completed": "{n} questions answered", "title.req.items": "{n} items collected",
+      "title.req.streak": "{n}-day streak", "title.req.completed": "{n} questions answered", "title.req.items": "{n} items collected", "title.req.subnet": "Best Subnet Trainer score: {n}",
       "title.req.start": "Unlocked from the start",
 
       "cat.passwords": "Passwords", "cat.phishing": "Phishing", "cat.web": "Web security", "cat.network": "Networks",
@@ -161,7 +161,7 @@
 
       "title.h": "Titul", "title.p": "Titullar suallara cavab verdikcə və seriya saxladıqca açılır. Adının yanında göstərmək üçün birini seç.",
       "title.none": "Titulsuz", "title.locked": "Kilidli", "title.saved": "Titul yadda saxlanıldı.", "title.saving": "Yadda saxlanılır…",
-      "title.req.streak": "{n} günlük seriya", "title.req.completed": "{n} suala cavab", "title.req.items": "{n} əşya toplamaq",
+      "title.req.streak": "{n} günlük seriya", "title.req.completed": "{n} suala cavab", "title.req.items": "{n} əşya toplamaq", "title.req.subnet": "Alt şəbəkə məşqçisində ən yaxşı nəticə: {n}",
       "title.req.start": "Əvvəldən açıqdır",
 
       "cat.passwords": "Parollar", "cat.phishing": "Fişinq", "cat.web": "Veb təhlükəsizliyi", "cat.network": "Şəbəkələr",

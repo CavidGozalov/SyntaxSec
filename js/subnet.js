@@ -288,8 +288,10 @@
     var html = '<p class="sn-qtext">' + e(SS.t("sn.q." + q.type, q.params)) + '</p><div class="sn-opts' + (q.options.length === 2 ? " two" : "") + '">' +
       q.options.map(function (o, i) {
         var cls = "sn-opt";
-        if (answered && i === state.correct) cls += " right";
-        else if (answered && i === state.picked) cls += " wrong";
+        var checked = state.correct !== null && state.correct !== undefined;
+        if (answered && !checked && i === state.picked) cls += " picked";   /* waiting for the database */
+        else if (checked && i === state.correct) cls += " right";
+        else if (checked && i === state.picked) cls += " wrong";
         return '<button type="button" class="' + cls + '" data-sn-opt="' + i + '"' + (answered ? " disabled" : "") + '><span class="sn-key" aria-hidden="true">' + (i + 1) + "</span>" + e(optionText(q, o)) + "</button>";
       }).join("") + "</div>";
     if (answered && state.correct !== null && state.correct !== undefined) {
@@ -323,17 +325,228 @@
   /* Keys 1–4 answer and Enter moves on, while the practice box is on screen. */
   document.addEventListener("keydown", function (ev) {
     if (ev.altKey || ev.ctrlKey || ev.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) return;
-    var box = SS.$(".sn-q:not([hidden])"); if (!box) return;
-    var rect = box.getBoundingClientRect();
-    if (rect.bottom < 0 || rect.top > innerHeight) return;
+    /* The box that is really showing (a hidden parent hides it too) and on screen.
+       During a ranked round the free practice box is hidden, so only the round answers. */
+    var focused = document.activeElement && document.activeElement.closest && document.activeElement.closest(".sn-q");
+    var box = focused || SS.$$(".sn-q").filter(function (b) {
+      if (!b.getClientRects().length) return false;
+      var rect = b.getBoundingClientRect();
+      return rect.bottom >= 0 && rect.top <= innerHeight;
+    })[0];
+    if (!box) return;
     if (/^[1-4]$/.test(ev.key)) { var b = box.querySelector('[data-sn-opt="' + (Number(ev.key) - 1) + '"]:not([disabled])'); if (b) { ev.preventDefault(); b.click(); } }
   });
 
-  document.addEventListener("langchange", function () { renderCalc(); drawPractice(); });
+  /* ------------------------------------------------------------ ranked round
+     The database (sql/T7_subnet_trainer.sql) makes each question, keeps the
+     right answer hidden, checks the answer and owns the clock. This page only
+     shows the question, sends the number of the option picked, and draws a
+     countdown for you to look at. The real time limit is in the database. */
+  SS.addStrings({
+    en: {
+      "rk.h": "Ranked round",
+      "rk.p": "60 seconds, as many correct answers as you can. The database makes the questions and checks every answer, so the score is real. Your best score can unlock titles.",
+      "rk.start": "Start a 60-second round", "rk.again": "Play again",
+      "rk.sec": "s", "rk.score": "Score",
+      "rk.paused": "Paused while a ranked round is running.",
+      "rk.best": "Best score", "rk.rounds": "Rounds played", "rk.answered": "Questions answered", "rk.accuracy": "Accuracy",
+      "rk.needs": "best score {n}",
+      "rk.unlocked": "Title unlocked: {name}!",
+      "rk.timeUp": "Time's up!",
+      "rk.endScore": "{score} correct out of {answered} answered.",
+      "rk.accRound": "Accuracy this round: {p}",
+      "rk.newBest": "🎉 New personal best!",
+      "rk.bestIs": "Your best score: {n}",
+      "rk.titlesWon": "Unlocked this round:",
+      "rk.titleHint": "You can show a title on your profile page.",
+      "rk.e.too_many_rounds": "You have started 20 rounds in the last hour. Take a short break and try again later.",
+      "rk.e.too_fast": "That answer came too fast. Read the question first.",
+      "rk.e.round_not_found": "This round could not be found. Start a new one.",
+      "rk.e.bad_choice": "Choose one of the options.",
+      "rk.e.network": "Cannot reach the server. Check your connection and try again.",
+      "rk.e.needSql": "Ranked rounds are not enabled in the database yet. The site administrator needs to run sql/T7_subnet_trainer.sql in Supabase.",
+      "rk.e.signIn": "Your session has ended. Log in again.",
+      "rk.e.generic": "Something went wrong. Please try again."
+    },
+    az: {
+      "rk.h": "Reytinq raundu",
+      "rk.p": "60 saniyə ərzində bacardığınız qədər düzgün cavab. Sualları verilənlər bazası yaradır və hər cavabı yoxlayır, ona görə nəticə realdır. Ən yaxşı nəticəniz titulları aça bilər.",
+      "rk.start": "60 saniyəlik raund başlat", "rk.again": "Yenidən oyna",
+      "rk.sec": "san", "rk.score": "Xal",
+      "rk.paused": "Reytinq raundu gedərkən dayandırılıb.",
+      "rk.best": "Ən yaxşı nəticə", "rk.rounds": "Oynanılan raundlar", "rk.answered": "Cavablandırılan suallar", "rk.accuracy": "Dəqiqlik",
+      "rk.needs": "ən yaxşı nəticə {n}",
+      "rk.unlocked": "Titul açıldı: {name}!",
+      "rk.timeUp": "Vaxt bitdi!",
+      "rk.endScore": "{answered} cavabdan {score} düzgün.",
+      "rk.accRound": "Bu raundda dəqiqlik: {p}",
+      "rk.newBest": "🎉 Yeni şəxsi rekord!",
+      "rk.bestIs": "Ən yaxşı nəticəniz: {n}",
+      "rk.titlesWon": "Bu raundda açılanlar:",
+      "rk.titleHint": "Titulu profil səhifənizdə göstərə bilərsiniz.",
+      "rk.e.too_many_rounds": "Son bir saatda 20 raund başlatmısınız. Qısa fasilə verin və sonra yenidən cəhd edin.",
+      "rk.e.too_fast": "Bu cavab çox tez gəldi. Əvvəlcə sualı oxuyun.",
+      "rk.e.round_not_found": "Bu raund tapılmadı. Yenisini başladın.",
+      "rk.e.bad_choice": "Variantlardan birini seçin.",
+      "rk.e.network": "Serverə qoşulmaq mümkün deyil. Bağlantınızı yoxlayın və yenidən cəhd edin.",
+      "rk.e.needSql": "Reytinq raundları verilənlər bazasında hələ aktiv deyil. Sayt administratoru Supabase-də sql/T7_subnet_trainer.sql faylını işə salmalıdır.",
+      "rk.e.signIn": "Sessiyanız bitib. Yenidən daxil olun.",
+      "rk.e.generic": "Xəta baş verdi. Yenidən cəhd edin."
+    }
+  });
+
+  var ROUND_SECONDS = 60, FLASH_MS = 600;
+  var rk = { mode: "idle", round: null, state: null, endAt: 0, timer: null, busy: false, pending: null,
+             score: 0, answered: 0, newTitles: [], stats: null, prevBest: 0, errKey: "" };
+
+  async function call(fn, args) {
+    var sb = window._supabase;
+    if (!sb) throw new Error("offline");
+    var res = await sb.rpc(fn, args || {});
+    if (res.error) throw res.error;
+    return res.data;
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function errKey(err) {
+    var msg = String((err && err.message) || ""), code = String((err && err.code) || "");
+    if (["too_many_rounds", "too_fast", "round_not_found", "bad_choice"].indexOf(msg) !== -1) return "rk.e." + msg;
+    if (msg === "offline" || /failed to fetch|networkerror|load failed|network request failed/i.test(msg)) return "rk.e.network";
+    if (/PGRST20[0-9]|42883|42P01/.test(code) || /could not find the function|schema cache/i.test(msg)) return "rk.e.needSql";
+    if (code === "42501" || /not_logged_in|permission denied|jwt/i.test(msg)) return "rk.e.signIn";
+    return "rk.e.generic";
+  }
+  function showErr(key) { rk.errKey = key || ""; $("rk-err").textContent = key ? SS.t(key) : ""; }
+
+  /* idle: start button · play: timer + question · end: summary + start button */
+  function setMode(mode) {
+    rk.mode = mode;
+    $("rk-idle").hidden = mode === "play";
+    $("rk-play").hidden = mode !== "play";
+    $("rk-end").hidden = mode !== "end";
+    $("sn-q").hidden = mode === "play";
+    $("sn-paused").hidden = mode !== "play";
+    $("rk-start").lastElementChild.textContent = SS.t(mode === "end" ? "rk.again" : "rk.start");
+    $("rk-start").lastElementChild.setAttribute("data-i18n", mode === "end" ? "rk.again" : "rk.start");
+  }
+
+  function renderStats() {
+    var s = rk.stats;
+    if (!s) { $("rk-stats").innerHTML = ""; $("rk-titles").innerHTML = ""; return; }
+    var acc = s.total_answered ? Math.round(100 * s.correct / s.total_answered) + "%" : "—";
+    $("rk-stats").innerHTML = [["rk.best", num(s.best_score)], ["rk.rounds", num(s.rounds_played)], ["rk.answered", num(s.total_answered)], ["rk.accuracy", acc]]
+      .map(function (x) { return '<div class="rk-stat"><b>' + e(x[1]) + "</b><span>" + e(SS.t(x[0])) + "</span></div>"; }).join("");
+    $("rk-titles").innerHTML = (s.titles || []).map(function (t) {
+      return '<span class="badge ' + (t.unlocked ? "mint" : "plain") + '">' + (t.unlocked ? "✅ " : "🔒 ") + e(SS.L(t, "name")) +
+        " · " + e(SS.t("rk.needs", { n: t.requirement_value })) + "</span>";
+    }).join("");
+  }
+  async function loadStats() {
+    try { rk.stats = await call("subnet_my_stats"); renderStats(); }
+    catch (err) { console.error(err); showErr(errKey(err)); }
+  }
+
+  function drawRanked() {
+    if (rk.mode !== "play" || !rk.state) return;
+    $("rk-score").textContent = String(rk.score);
+    /* A clicked button is disabled while the answer is checked, which drops the
+       focus to the page. Bring keyboard users back to the new question's options. */
+    var a = document.activeElement, lost = !a || a === document.body || $("rk-q").contains(a);
+    renderQuestion($("rk-q"), rk.state, pick, null);
+    if (lost && rk.state.picked === null) { var first = $("rk-q").querySelector("[data-sn-opt]"); if (first) first.focus({ preventScroll: true }); }
+  }
+
+  function tick() {
+    var left = Math.max(0, (rk.endAt - Date.now()) / 1000);
+    $("rk-time").textContent = String(Math.ceil(left));
+    $("rk-bar-fill").style.width = (left / ROUND_SECONDS * 100) + "%";
+    $("rk-bar").setAttribute("aria-valuenow", String(Math.ceil(left)));
+    $("rk-bar").classList.toggle("low", left <= 10);
+    if (left <= 0) finish();
+  }
+
+  async function start() {
+    if (rk.busy || rk.mode === "play") return;
+    rk.busy = true; showErr(""); $("rk-start").disabled = true;
+    try {
+      var d = await call("subnet_round_start");
+      rk.round = d.round_id; rk.score = 0; rk.answered = 0; rk.newTitles = [];
+      rk.prevBest = rk.stats ? rk.stats.best_score : 0;
+      rk.endAt = Date.now() + (d.seconds || ROUND_SECONDS) * 1000;
+      rk.state = { q: d.question, picked: null, correct: null };
+      setMode("play");
+      drawRanked();
+      var first = $("rk-q").querySelector("[data-sn-opt]"); if (first) first.focus();
+      clearInterval(rk.timer); rk.timer = setInterval(tick, 200); tick();
+    } catch (err) { console.error(err); showErr(errKey(err)); }
+    finally { rk.busy = false; $("rk-start").disabled = false; }
+  }
+
+  async function pick(i) {
+    if (rk.busy || rk.mode !== "play" || rk.state.picked !== null) return;
+    rk.busy = true;
+    rk.state.picked = i; drawRanked();                       /* options lock while the database checks */
+    var sentAt = Date.now();
+    rk.pending = call("subnet_round_answer", { p_round: rk.round, p_choice: i });
+    try {
+      var d = await rk.pending;
+      rk.score = d.score; rk.answered = d.answered;
+      (d.new_titles || []).forEach(function (t) { rk.newTitles.push(t); SS.toast(SS.t("rk.unlocked", { name: SS.L(t, "name") }), "ok"); });
+      if (d.late) { rk.busy = false; return finish(); }
+      /* Never let the page's clock run longer than the database's. */
+      if (typeof d.seconds_left === "number") rk.endAt = Math.min(rk.endAt, sentAt + d.seconds_left * 1000);
+      rk.state.correct = d.answer; drawRanked();
+      await wait(FLASH_MS);
+      if (rk.mode !== "play") return;
+      if (d.done || !d.question) { rk.busy = false; return finish(); }
+      rk.state = { q: d.question, picked: null, correct: null };
+      drawRanked();
+    } catch (err) {
+      var key = errKey(err);
+      if (key === "rk.e.too_fast" && rk.mode === "play") { rk.state.picked = null; drawRanked(); showErr(key); }
+      else { console.error(err); showErr(key); if (rk.mode === "play") { rk.busy = false; finish(); } }
+    } finally { rk.busy = false; rk.pending = null; }
+  }
+
+  async function finish() {
+    if (rk.mode !== "play") return;
+    rk.mode = "ending";                                      /* blocks new answers */
+    clearInterval(rk.timer);
+    if (rk.pending) { try { await rk.pending; } catch (err) { /* already reported */ } }
+    try { rk.stats = await call("subnet_my_stats"); } catch (err) { console.error(err); }
+    renderStats();
+    setMode("end");
+    renderEnd();
+    $("rk-start").focus();
+  }
+
+  function renderEnd() {
+    var best = rk.stats ? rk.stats.best_score : rk.score;
+    var acc = rk.answered ? Math.round(100 * rk.score / rk.answered) + "%" : "—";
+    var html = '<div class="rk-end"><p class="rk-endh">⏱️ ' + e(SS.t("rk.timeUp")) + '</p><div class="rk-big">' + e(String(rk.score)) + "</div>" +
+      "<p>" + e(SS.t("rk.endScore", { score: rk.score, answered: rk.answered })) + " " + e(SS.t("rk.accRound", { p: acc })) + "</p>" +
+      "<p><b>" + e(rk.score > rk.prevBest && rk.score === best ? SS.t("rk.newBest") : SS.t("rk.bestIs", { n: best })) + "</b></p>";
+    if (rk.newTitles.length) {
+      html += '<div class="notice ok"><span aria-hidden="true">🏅</span><span class="grow"><b>' + e(SS.t("rk.titlesWon")) + "</b> " +
+        rk.newTitles.map(function (t) { return e(SS.L(t, "name")); }).join(", ") +
+        ' · <a href="profile.html">' + e(SS.t("rk.titleHint")) + "</a></span></div>";
+    }
+    $("rk-end").innerHTML = html + "</div>";
+  }
+
+  $("rk-start").addEventListener("click", start);
+
+  document.addEventListener("langchange", function () {
+    renderCalc(); drawPractice(); renderStats(); showErr(rk.errKey);
+    if (rk.mode === "play") drawRanked();
+    if (rk.mode === "end") renderEnd();
+  });
 
   /* Shared with the ranked rounds (part 3). */
   SS.subnet = { parseIp: parseIp, ipText: ipText, info: info, renderQuestion: renderQuestion, explain: explain };
 
   renderCalc();
   nextPractice();
+  setMode("idle");
+  loadStats();
 })();

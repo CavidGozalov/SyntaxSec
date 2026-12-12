@@ -1,0 +1,52 @@
+{
+  "terms": [
+    {
+      "topic": "network-defense",
+      "slug": "cidr",
+      "term_en": "CIDR (Classless Inter-Domain Routing)",
+      "term_az": "CIDR (sinifsiz domenlərarası marşrutlaşdırma)",
+      "summary_en": "A short way to write a network: an IP address, a slash, and how many bits belong to the network, like 192.168.1.0/24.",
+      "summary_az": "Şəbəkəni qısa yazmaq üsulu: IP ünvanı, çəp xətt və neçə bitin şəbəkəyə aid olduğu, məsələn 192.168.1.0/24.",
+      "content_en": "## How it works\n\nAn IPv4 address has **32 bits**. The number after the slash (the *prefix length*) says how many of those bits, counted from the left, name the **network**. The remaining bits number the **hosts** inside it.\n\n- **/24** → 24 network bits, 8 host bits → 256 addresses\n- **/26** → 26 network bits, 6 host bits → 64 addresses\n- **/16** → 16 network bits, 16 host bits → 65,536 addresses\n\n## Why it matters\n\nBefore CIDR, networks came only in three fixed sizes (classes A, B and C), which wasted huge numbers of addresses. CIDR lets networks be any size, so addresses are shared out more carefully.\n\nIn security, CIDR is everywhere: **firewall rules**, **allow-lists**, cloud security groups and VPN settings all use it. A rule for `10.0.0.0/8` covers over 16 million addresses, so one wrong number can open far more than you meant.",
+      "content_az": "## Necə işləyir\n\nIPv4 ünvanı **32 bitdən** ibarətdir. Çəp xəttdən sonrakı rəqəm (*prefiks uzunluğu*) soldan sayılmaqla bu bitlərin neçəsinin **şəbəkəni** adlandırdığını göstərir. Qalan bitlər onun içindəki **hostları** nömrələyir.\n\n- **/24** → 24 şəbəkə biti, 8 host biti → 256 ünvan\n- **/26** → 26 şəbəkə biti, 6 host biti → 64 ünvan\n- **/16** → 16 şəbəkə biti, 16 host biti → 65 536 ünvan\n\n## Niyə vacibdir\n\nCIDR-dən əvvəl şəbəkələr yalnız üç sabit ölçüdə olurdu (A, B və C sinifləri) və bu, çoxlu ünvanın boşa getməsinə səbəb olurdu. CIDR şəbəkələrin istənilən ölçüdə olmasına imkan verir.\n\nTəhlükəsizlikdə CIDR hər yerdədir: **firewall qaydaları**, **icazə siyahıları**, bulud təhlükəsizlik qrupları və VPN ayarları ondan istifadə edir. `10.0.0.0/8` üçün qayda 16 milyondan çox ünvanı əhatə edir, ona görə bir səhv rəqəm nəzərdə tutduğunuzdan qat-qat çoxunu aça bilər.",
+      "example_en": "A firewall rule allows SSH only from 203.0.113.0/28. That is 16 addresses (203.0.113.0 – 203.0.113.15), the office's small block. Writing /18 by mistake would allow 16,384 addresses instead.",
+      "example_az": "Firewall qaydası SSH-a yalnız 203.0.113.0/28 ünvanlarından icazə verir. Bu, ofisin kiçik bloku olan 16 ünvandır (203.0.113.0 – 203.0.113.15). Səhvən /18 yazmaq isə 16 384 ünvana icazə verərdi."
+    },
+    {
+      "topic": "network-defense",
+      "slug": "subnet-mask",
+      "term_en": "Subnet mask",
+      "term_az": "Alt şəbəkə maskası",
+      "summary_en": "A 32-bit number that marks which part of an IP address is the network and which part is the host, like 255.255.255.0.",
+      "summary_az": "IP ünvanının hansı hissəsinin şəbəkə, hansı hissəsinin host olduğunu göstərən 32 bitlik ədəd, məsələn 255.255.255.0.",
+      "content_en": "## How it works\n\nIn binary, a mask is a run of **1s** (network bits) followed by **0s** (host bits). It is the same information as the CIDR prefix, written differently:\n\n| Prefix | Mask |\n|---|---|\n| /8 | 255.0.0.0 |\n| /16 | 255.255.0.0 |\n| /24 | 255.255.255.0 |\n| /26 | 255.255.255.192 |\n\nA device finds its network address by doing a bitwise **AND** of its IP and the mask: host bits become 0, network bits stay.\n\n## Shortcut\n\nThe **block size** is 256 minus the last mask number that isn't 255. For 255.255.255.192 that is 64, so networks start at .0, .64, .128 and .192.\n\n## Why it matters\n\nA wrong mask makes a device think other machines are (or are not) on its local network. Traffic then goes to the wrong place, which can break things or bypass a firewall that only watches routed traffic.",
+      "content_az": "## Necə işləyir\n\nİkilik sistemdə maska ardıcıl **1-lərdən** (şəbəkə bitləri) və onlardan sonra gələn **0-lardan** (host bitləri) ibarətdir. Bu, CIDR prefiksi ilə eyni məlumatdır, sadəcə başqa cür yazılır:\n\n| Prefiks | Maska |\n|---|---|\n| /8 | 255.0.0.0 |\n| /16 | 255.255.0.0 |\n| /24 | 255.255.255.0 |\n| /26 | 255.255.255.192 |\n\nCihaz öz şəbəkə ünvanını IP ünvanı ilə maskanın bit-bit **AND** əməliyyatı ilə tapır: host bitləri 0 olur, şəbəkə bitləri qalır.\n\n## Qısa yol\n\n**Blok ölçüsü** 256 çıxılsın maskanın 255 olmayan son rəqəmidir. 255.255.255.192 üçün bu 64-dür, yəni şəbəkələr .0, .64, .128 və .192-dən başlayır.\n\n## Niyə vacibdir\n\nSəhv maska cihazı başqa maşınların onun yerli şəbəkəsində olduğuna (və ya olmadığına) inandırır. Trafik yanlış yerə gedir, bu da işləri poza və ya yalnız marşrutlaşdırılan trafikə baxan firewall-u yan keçə bilər.",
+      "example_en": "IP 192.168.1.77 with mask 255.255.255.192: 77 AND 192 = 64, so the network is 192.168.1.64/26 and holds hosts .65 to .126.",
+      "example_az": "192.168.1.77 IP ünvanı və 255.255.255.192 maskası: 77 AND 192 = 64, deməli şəbəkə 192.168.1.64/26-dır və .65-dən .126-ya qədər hostları saxlayır."
+    },
+    {
+      "topic": "network-defense",
+      "slug": "broadcast-address",
+      "term_en": "Broadcast address",
+      "term_az": "Yayım (broadcast) ünvanı",
+      "summary_en": "The last address of an IPv4 network. A packet sent to it reaches every device on that network.",
+      "summary_az": "IPv4 şəbəkəsinin son ünvanı. Ona göndərilən paket həmin şəbəkədəki bütün cihazlara çatır.",
+      "content_en": "## How it works\n\nTake the network address and set **all host bits to 1**: that is the broadcast address. In 192.168.1.0/24 it is 192.168.1.255.\n\nThe broadcast address and the network address (all host bits 0) cannot be given to a device. That is why a network with *h* host bits has **2^h − 2** usable host addresses. (/31 and /32 are special cases.)\n\n## Why it matters\n\nBroadcasts are used by things like **ARP** and **DHCP** to find other devices. Attackers have abused them too:\n\n- In a **Smurf attack**, an attacker sent pings to a broadcast address with the victim's IP as the fake sender, so every device replied to the victim at once.\n- Modern routers block *directed broadcasts* from outside by default for exactly this reason.\n\nIPv6 has no broadcast address at all; it uses multicast instead.",
+      "content_az": "## Necə işləyir\n\nŞəbəkə ünvanını götürün və **bütün host bitlərini 1 edin**: bu, yayım ünvanıdır. 192.168.1.0/24-də o, 192.168.1.255-dir.\n\nYayım ünvanı və şəbəkə ünvanı (bütün host bitləri 0) heç bir cihaza verilə bilməz. Buna görə *h* host biti olan şəbəkədə **2^h − 2** istifadə oluna bilən host ünvanı var. (/31 və /32 xüsusi hallardır.)\n\n## Niyə vacibdir\n\nYayımlardan **ARP** və **DHCP** kimi protokollar digər cihazları tapmaq üçün istifadə edir. Hücumçular da onlardan sui-istifadə ediblər:\n\n- **Smurf hücumunda** hücumçu qurbanın IP ünvanını saxta göndərən kimi göstərərək yayım ünvanına ping göndərirdi və şəbəkədəki bütün cihazlar eyni anda qurbana cavab verirdi.\n- Məhz buna görə müasir marşrutlaşdırıcılar xaricdən gələn *yönləndirilmiş yayımları* standart olaraq bloklayır.\n\nIPv6-da ümumiyyətlə yayım ünvanı yoxdur; onun əvəzinə multicast istifadə olunur.",
+      "example_en": "In 10.0.5.64/27 the host bits are the last 5. Setting them all to 1 gives 10.0.5.95, the broadcast address. Usable hosts are 10.0.5.65 to 10.0.5.94 (30 hosts).",
+      "example_az": "10.0.5.64/27 şəbəkəsində host bitləri son 5 bitdir. Onların hamısını 1 etmək 10.0.5.95 yayım ünvanını verir. İstifadə oluna bilən hostlar 10.0.5.65-dən 10.0.5.94-ə qədərdir (30 host)."
+    },
+    {
+      "topic": "network-defense",
+      "slug": "private-ip-ranges",
+      "term_en": "Private IP ranges (RFC 1918)",
+      "term_az": "Özəl IP aralıqları (RFC 1918)",
+      "summary_en": "Three IPv4 blocks set aside for internal networks: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. They are not routed on the public internet.",
+      "summary_az": "Daxili şəbəkələr üçün ayrılmış üç IPv4 bloku: 10.0.0.0/8, 172.16.0.0/12 və 192.168.0.0/16. Onlar ictimai internetdə marşrutlaşdırılmır.",
+      "content_en": "## The three ranges\n\n| Block | Covers | Addresses |\n|---|---|---|\n| 10.0.0.0/8 | 10.0.0.0 – 10.255.255.255 | 16,777,216 |\n| 172.16.0.0/12 | 172.16.0.0 – 172.31.255.255 | 1,048,576 |\n| 192.168.0.0/16 | 192.168.0.0 – 192.168.255.255 | 65,536 |\n\nAny home or company can reuse them. Your router uses **NAT** to share one public address among all the private ones inside.\n\n## Why it matters\n\n- A private address is **not a security control**. NAT hides inside addresses, but it is not a firewall.\n- If an outside packet arrives at your edge claiming to come *from* a private range, it is almost certainly **spoofed**: block it (*ingress filtering*).\n- **SSRF** attacks trick a server into requesting internal addresses like 10.x.x.x or 169.254.169.254 (cloud metadata). Apps that fetch URLs must refuse private and special ranges.\n\nOther special ranges you'll meet: 127.0.0.0/8 (loopback), 169.254.0.0/16 (link-local) and 100.64.0.0/10 (carrier-grade NAT).",
+      "content_az": "## Üç aralıq\n\n| Blok | Əhatə edir | Ünvanlar |\n|---|---|---|\n| 10.0.0.0/8 | 10.0.0.0 – 10.255.255.255 | 16 777 216 |\n| 172.16.0.0/12 | 172.16.0.0 – 172.31.255.255 | 1 048 576 |\n| 192.168.0.0/16 | 192.168.0.0 – 192.168.255.255 | 65 536 |\n\nİstənilən ev və ya şirkət onlardan təkrar istifadə edə bilər. Marşrutlaşdırıcınız **NAT** vasitəsilə bir ictimai ünvanı içəridəki bütün özəl ünvanlar arasında bölüşdürür.\n\n## Niyə vacibdir\n\n- Özəl ünvan **təhlükəsizlik vasitəsi deyil**. NAT daxili ünvanları gizlədir, amma firewall deyil.\n- Əgər kənardan gələn paket özəl aralıqdan *gəldiyini* iddia edirsə, o, demək olar ki, mütləq **saxtadır**: onu bloklayın (*ingress filtering*).\n- **SSRF** hücumları serveri 10.x.x.x və ya 169.254.169.254 (bulud metadata) kimi daxili ünvanlara sorğu göndərməyə aldadır. URL yükləyən tətbiqlər özəl və xüsusi aralıqlardan imtina etməlidir.\n\nRastlaşacağınız digər xüsusi aralıqlar: 127.0.0.0/8 (loopback), 169.254.0.0/16 (link-local) və 100.64.0.0/10 (provayder səviyyəsində NAT).",
+      "example_en": "172.20.4.9 is private (inside 172.16.0.0/12), but 172.32.4.9 is public: the /12 block stops at 172.31.255.255.",
+      "example_az": "172.20.4.9 özəl ünvandır (172.16.0.0/12 daxilində), amma 172.32.4.9 ictimaidir: /12 bloku 172.31.255.255-də bitir."
+    }
+  ]
+}

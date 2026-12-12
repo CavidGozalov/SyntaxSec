@@ -61,6 +61,27 @@
                 </div>
             </section>
 
+            <!-- Ranked round: questions, answers and the clock all live in the database -->
+            <section class="section">
+                <div class="panel" id="rk">
+                    <h2>🏆 <span data-i18n="rk.h">Ranked round</span></h2>
+                    <p class="dim" data-i18n="rk.p">60 seconds, as many correct answers as you can. The database makes the questions and checks every answer, so the score is real. Your best score can unlock titles.</p>
+                    <div class="rk-stats" id="rk-stats" aria-live="polite"></div>
+                    <div class="rk-titles" id="rk-titles"></div>
+                    <p class="form-msg bad" id="rk-err" role="alert"></p>
+                    <div id="rk-play" hidden>
+                        <div class="rk-bar-row">
+                            <div class="rk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-labelledby="rk-time-label" id="rk-bar"><span id="rk-bar-fill"></span></div>
+                            <span class="mono" id="rk-time-label"><span id="rk-time">60</span> <span data-i18n="rk.sec">s</span></span>
+                            <span class="rk-score"><span data-i18n="rk.score">Score</span>: <b id="rk-score">0</b></span>
+                        </div>
+                        <div id="rk-q" class="sn-q" aria-live="polite"></div>
+                    </div>
+                    <div id="rk-end" hidden aria-live="polite"></div>
+                    <div id="rk-idle" class="row"><button class="btn" type="button" id="rk-start">▶ <span data-i18n="rk.start">Start a 60-second round</span></button></div>
+                </div>
+            </section>
+
             <!-- Free practice -->
             <section class="section">
                 <div class="panel">
@@ -68,6 +89,7 @@
                     <p class="dim" data-i18n="sn.prP">Unlimited questions with instant feedback. Nothing is saved: this is for learning. Tip: press 1–4 to answer and Enter for the next question.</p>
                     <div class="row small" style="margin-bottom:14px"><span class="dim" data-i18n="sn.session">This session:</span> <b id="sn-score">0 / 0</b></div>
                     <div id="sn-q" class="sn-q" aria-live="polite"></div>
+                    <div class="notice info" id="sn-paused" hidden><span aria-hidden="true">⏸️</span><span class="grow" data-i18n="rk.paused">Paused while a ranked round is running.</span></div>
                 </div>
             </section>
 
