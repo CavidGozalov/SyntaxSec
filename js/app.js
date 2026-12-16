@@ -252,10 +252,11 @@
   var SECURITY_LINK = { href: "security.html", key: "nav.security", page: "security" };
   var LINKS = [
     { href: "dashboard.html", key: "nav.home", page: "dashboard" },
-    { key: "nav.learn", pages: ["learn", "term", "roadmaps", "protocols"], menu: [
+    { key: "nav.learn", pages: ["learn", "term", "roadmaps", "protocols", "scenarios"], menu: [
       { href: "modules.html", key: "nav.terms", ico: "📖", page: "learn", also: ["term"] },
       { href: "roadmaps.html", key: "nav.roadmaps", ico: "🗺️", page: "roadmaps" },
-      { href: "protocols.html", key: "nav.protocols", ico: "📡", page: "protocols" }
+      { href: "protocols.html", key: "nav.protocols", ico: "📡", page: "protocols" },
+      { href: "scenarios.html", key: "nav.scenarios", ico: "🧭", page: "scenarios" }
     ] },
     { key: "nav.tools", pages: ["password", "phishing", "tools", "cipher", "reveals", "subnet"], menu: [
       { href: "password-checker.html", key: "nav.password", ico: "🔑", page: "password" },

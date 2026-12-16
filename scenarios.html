@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What Would You Do? | SyntaxSec</title>
+    <meta name="description" content="What Would You Do? Choose-your-path security stories where every choice has consequences.">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+    <script>
+        /* Apply the saved theme and language before first paint (no flash, no reload needed later). */
+        (function () {
+            var d = document.documentElement;
+            try {
+                d.setAttribute('data-theme', localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
+                d.lang = localStorage.getItem('lang') === 'az' ? 'az' : 'en';
+                d.classList.add('auth-pending');
+            } catch (e) { d.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="scenarios" data-access="user" data-title="sc.title">
+    <main>
+        <div class="wrap">
+            <section class="page-head">
+                <h1 data-i18n="sc.h1">What would you do?</h1>
+                <p class="lead" data-i18n="sc.lead">Short security stories where you make the decisions. Every choice has a consequence, and every ending has a lesson.</p>
+            </section>
+
+            <p class="form-msg bad" id="sc-err" role="alert"></p>
+
+            <!-- List of scenarios -->
+            <section class="section" id="sc-list-view">
+                <div class="grid two" id="sc-list"><p class="dim" data-i18n="sc.loading">Loading…</p></div>
+            </section>
+
+            <!-- Player -->
+            <section class="section" id="sc-player" hidden>
+                <p><a href="#" id="sc-back">← <span data-i18n="sc.all">All scenarios</span></a></p>
+                <div class="row between sc-head">
+                    <h2 id="sc-title"></h2>
+                    <span id="sc-best"></span>
+                </div>
+                <div class="panel sc-panel" id="sc-stage"></div>
+                <p class="small dim sc-keys" data-i18n="sc.keys">Tip: press 1–4 to pick a choice and Enter to continue.</p>
+            </section>
+        </div>
+    </main>
+    <!-- Pinned version + SRI fingerprint. To update: change the version AND the integrity hash together, or the browser will refuse the file. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="script.js"></script>
+    <script src="js/scenarios.js"></script>
+</body>
+</html>

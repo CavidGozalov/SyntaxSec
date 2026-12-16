@@ -862,3 +862,42 @@ ol.brute li.best { background: var(--mint-soft); outline: 2px solid var(--mint);
 .wt-keys { margin: 14px 0 0; }
 @media (hover: none) { .wt-keys { display: none; } }
 @media (prefers-reduced-motion: reduce) { .wt-pkt.go { transition: none; } }
+
+/* ---------- Task 9: "What Would You Do?" scenarios ---------- */
+.sc-card .row { margin-top: 10px; flex-wrap: wrap; }
+.sc-head h2 { margin: 0; }
+.sc-stepno { margin: 0 0 6px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.sc-text { font-size: 1.08rem; line-height: 1.55; font-weight: 500; margin: 0 0 16px; }
+.sc-text:focus, .sc-ending h3:focus { outline: none; }
+.sc-choices { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
+.sc-choice { width: 100%; display: flex; gap: 12px; align-items: flex-start; text-align: left; font: inherit; color: var(--ink);
+  background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer;
+  transition: border-color .15s, transform .15s, opacity .15s; }
+.sc-choice:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+.sc-choice:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.sc-choice .k { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-weight: 700; font-size: .85rem;
+  background: var(--primary-soft); color: var(--primary); }
+.sc-choice:disabled { cursor: default; }
+.sc-choice.picked { border-color: var(--primary); background: var(--primary-soft); }
+.sc-choice.picked .k { background: var(--primary); color: var(--primary-ink); }
+.sc-choice.faded { opacity: .5; }
+.sc-feedback { margin-top: 18px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); animation: sc-in .25s ease-out; }
+.sc-feedback p { margin: 0 0 10px; }
+.sc-f-h { font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); margin: 0 0 4px !important; }
+.sc-feedback .btn { margin-top: 4px; }
+.sc-ending { padding: 18px; border-radius: 14px; border: 1.5px solid var(--line); animation: sc-in .25s ease-out; }
+.sc-ending h3 { margin: 10px 0 6px; }
+.sc-ending.good { border-color: var(--mint); background: var(--mint-soft); }
+.sc-ending.ok { border-color: var(--sun); background: var(--sun-soft); }
+.sc-ending.bad { border-color: var(--coral); background: var(--coral-soft); }
+.sc-lesson { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--surface); }
+.sc-lesson p:last-child { margin: 0; }
+.sc-path { margin: 6px 0 0; padding-left: 22px; display: grid; gap: 4px; }
+.sc-keys { margin-top: 10px; }
+@keyframes sc-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sc-feedback, .sc-ending { animation: none; }
+  .sc-choice { transition: none; }
+  .sc-choice:hover:not(:disabled) { transform: none; }
+}
+@media (hover: none) { .sc-keys { display: none; } }

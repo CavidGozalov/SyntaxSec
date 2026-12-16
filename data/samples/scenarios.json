@@ -1,0 +1,362 @@
+{
+  "scenarios": [
+    {
+      "slug": "usb-in-the-car-park",
+      "icon": "💾",
+      "topic": "social-engineering",
+      "sort_order": 1,
+      "title_en": "A USB stick in the car park",
+      "title_az": "Avtomobil dayanacağında USB fleş",
+      "summary_en": "You find a USB stick labelled \"Salaries 2025 — confidential\" next to your car at work. What do you do with it?",
+      "summary_az": "İş yerində maşınınızın yanında üzərində \"Maaşlar 2025 — məxfi\" yazılmış USB fleş tapırsınız. Onunla nə edəcəksiniz?",
+      "terms": ["attack-t1684", "baiting"],
+      "spot_the_fake": false,
+      "nodes": {
+        "start": {
+          "text": {
+            "en": "It's Monday morning. As you lock your car in the company car park, you notice a USB stick on the ground. A label on it says \"Salaries 2025 — confidential\". Nobody else is around.",
+            "az": "Bazar ertəsi səhərdir. Şirkətin dayanacağında maşını bağlayarkən yerdə USB fleş görürsünüz. Üzərindəki etiketdə \"Maaşlar 2025 — məxfi\" yazılıb. Ətrafda heç kim yoxdur."
+          },
+          "choices": [
+            {
+              "label": { "en": "Plug it into my work laptop to find out who it belongs to", "az": "Kimin olduğunu bilmək üçün iş noutbukuma taxım" },
+              "consequence": { "en": "A black window flashes for a second and closes. Then nothing seems to happen.", "az": "Bir saniyəlik qara pəncərə açılıb bağlanır. Sonra elə bil heç nə baş vermir." },
+              "explain": { "en": "A \"lost\" stick with a tempting label is a classic trap called baiting. Some sticks pretend to be a keyboard and type commands in a second; others carry malware that runs when you open a file.", "az": "Cəlbedici etiketli \"itirilmiş\" fleş baiting (yemləmə) adlanan klassik tələdir. Bəzi fleşlər özünü klaviatura kimi göstərib bir saniyədə əmrlər yazır, bəziləri isə faylı açdığınız an işə düşən zərərli proqram daşıyır." },
+              "next": "plugged"
+            },
+            {
+              "label": { "en": "Take it to the IT or security team without plugging it in", "az": "Heç yerə taxmadan İT və ya təhlükəsizlik komandasına aparım" },
+              "consequence": { "en": "The security team thanks you and checks the stick on an isolated computer.", "az": "Təhlükəsizlik komandası sizə təşəkkür edir və fleşi təcrid olunmuş kompüterdə yoxlayır." },
+              "explain": { "en": "Unknown devices should be checked by people with a safe, isolated setup. Handing it in also lets them warn colleagues if it turns out to be an attack.", "az": "Naməlum cihazları təhlükəsiz, təcrid olunmuş mühiti olan mütəxəssislər yoxlamalıdır. Onu təhvil vermək həm də hücum olduğu üzə çıxsa, həmkarları xəbərdar etməyə imkan verir." },
+              "next": "end_good"
+            },
+            {
+              "label": { "en": "Take it home and check it on my personal computer, to be safe", "az": "Ehtiyat üçün evə aparıb şəxsi kompüterimdə yoxlayım" },
+              "consequence": { "en": "At home, the stick shows one folder with a file called \"salaries.xlsx.exe\".", "az": "Evdə fleşdə bir qovluq və içində \"salaries.xlsx.exe\" adlı fayl görünür." },
+              "explain": { "en": "A personal computer isn't a safe place either: it holds your own accounts and passwords, and you may use it for work too. Notice the double extension: it looks like a spreadsheet but is really a program (.exe).", "az": "Şəxsi kompüter də təhlükəsiz yer deyil: orada öz hesablarınız və parollarınız var, bəlkə də onu iş üçün də istifadə edirsiniz. İkiqat uzantıya diqqət edin: cədvələ oxşayır, amma əslində proqramdır (.exe)." },
+              "next": "home"
+            },
+            {
+              "label": { "en": "Leave it where it is; it's not my problem", "az": "Olduğu yerdə qoyum, bu mənim problemim deyil" },
+              "consequence": { "en": "Later, from your office window, you see a colleague bend down and pick it up.", "az": "Sonra ofisin pəncərəsindən bir həmkarınızın əyilib onu götürdüyünü görürsünüz." },
+              "explain": { "en": "You didn't put yourself at risk, but the trap is still there for the next person. Attackers drop several sticks because they only need one curious person.", "az": "Özünüzü riskə atmadınız, amma tələ növbəti insan üçün hələ də oradadır. Hücumçular bir neçə fleş atır, çünki onlara sadəcə bir maraqlı insan lazımdır." },
+              "next": "leave"
+            }
+          ]
+        },
+        "plugged": {
+          "text": {
+            "en": "A minute later your antivirus shows a pop-up: \"Suspicious script blocked\". Your laptop is still connected to the office network.",
+            "az": "Bir dəqiqə sonra antivirus bildiriş göstərir: \"Şübhəli skript bloklandı\". Noutbukunuz hələ də ofis şəbəkəsinə qoşulub."
+          },
+          "choices": [
+            {
+              "label": { "en": "Close the pop-up and carry on; it says it was blocked", "az": "Bildirişi bağlayıb işimə davam edim, axı bloklandığını yazır" },
+              "consequence": { "en": "You get back to your emails. The stick stays in the laptop.", "az": "E-poçtlarınıza qayıdırsınız. Fleş noutbukda qalır." },
+              "explain": { "en": "\"Blocked\" often means one part of the attack was stopped, not all of it. Without a report, nobody checks what else ran.", "az": "\"Bloklandı\" çox vaxt hücumun bütövlükdə yox, yalnız bir hissəsinin dayandırıldığını bildirir. Xəbər verilməsə, başqa nəyin işə düşdüyünü heç kim yoxlamır." },
+              "next": "end_bad"
+            },
+            {
+              "label": { "en": "Unplug the stick, disconnect from the network and call IT right away", "az": "Fleşi çıxarım, şəbəkədən ayrılım və dərhal İT-yə zəng edim" },
+              "consequence": { "en": "IT takes the laptop, checks it and finds a hidden program that was trying to connect out. They remove it.", "az": "İT noutbuku götürür, yoxlayır və xaricə qoşulmağa çalışan gizli proqram tapır. Onu silirlər." },
+              "explain": { "en": "Disconnecting stops the malware from talking to the attacker or spreading. Reporting fast, even after a mistake, is what turns a breach into a near miss.", "az": "Şəbəkədən ayrılmaq zərərli proqramın hücumçu ilə əlaqə saxlamasının və yayılmasının qarşısını alır. Səhvdən sonra belə tez xəbər vermək ciddi insidenti kiçik hadisəyə çevirir." },
+              "next": "end_ok"
+            }
+          ]
+        },
+        "home": {
+          "text": {
+            "en": "The file name is tempting. Your mouse is already over it.",
+            "az": "Faylın adı çox maraqlıdır. Siçan artıq onun üzərindədir."
+          },
+          "choices": [
+            {
+              "label": { "en": "Open the file; it's only a spreadsheet", "az": "Faylı açım, sadəcə cədvəldir" },
+              "consequence": { "en": "Nothing opens. In the background, a program installs itself and starts sending data out.", "az": "Heç nə açılmır. Arxa planda bir proqram özünü quraşdırır və məlumat göndərməyə başlayır." },
+              "explain": { "en": "The \".xlsx.exe\" name was the warning sign: it was a program disguised as a document.", "az": "\".xlsx.exe\" adı xəbərdarlıq əlaməti idi: bu, sənəd kimi gizlədilmiş proqram idi." },
+              "next": "end_bad"
+            },
+            {
+              "label": { "en": "Stop, don't open it, and hand it to IT tomorrow, saying where I plugged it in", "az": "Dayanım, açmayım, sabah İT-yə verib harada taxdığımı deyim" },
+              "consequence": { "en": "IT finds malware on the stick and helps you scan your home computer.", "az": "İT fleşdə zərərli proqram tapır və ev kompüterinizi yoxlamağa kömək edir." },
+              "explain": { "en": "Telling IT exactly what you did lets them check the right devices. Honesty after a mistake protects you and the company.", "az": "Nə etdiyinizi İT-yə dəqiq demək onlara doğru cihazları yoxlamağa imkan verir. Səhvdən sonra dürüstlük həm sizi, həm də şirkəti qoruyur." },
+              "next": "end_ok"
+            }
+          ]
+        },
+        "leave": {
+          "text": {
+            "en": "Your colleague turns the stick over in their hands and walks towards the building.",
+            "az": "Həmkarınız fleşi əlində çevirə-çevirə binaya tərəf gedir."
+          },
+          "choices": [
+            {
+              "label": { "en": "Catch up with them, explain the risk and take it to IT together", "az": "Ona çatım, riski izah edim və birlikdə İT-yə aparaq" },
+              "consequence": { "en": "Your colleague laughs: \"I was about to plug it in!\" IT confirms the stick contained malware.", "az": "Həmkarınız gülür: \"Az qala taxacaqdım!\" İT fleşdə zərərli proqram olduğunu təsdiqləyir." },
+              "explain": { "en": "Security is a team sport. A quick word to a colleague stopped the attack.", "az": "Təhlükəsizlik komanda işidir. Həmkara deyilən bir kəlmə hücumu dayandırdı." },
+              "next": "end_good"
+            },
+            {
+              "label": { "en": "Say nothing", "az": "Heç nə deməyim" },
+              "consequence": { "en": "That afternoon, IT emails everyone: a computer was infected by a USB stick found outside.", "az": "Günortadan sonra İT hamıya yazır: bayırda tapılmış USB fleş bir kompüteri yoluxdurub." },
+              "explain": { "en": "You didn't cause the infection, but you saw the trap and didn't report it.", "az": "Yoluxmaya səbəb olmadınız, amma tələni gördünüz və xəbər vermədiniz." },
+              "next": "end_ok_silent"
+            }
+          ]
+        },
+        "end_good": {
+          "ending": "good",
+          "title": { "en": "Trap avoided", "az": "Tələdən qaçdınız" },
+          "text": { "en": "The stick was loaded with malware, and nobody's computer was infected.", "az": "Fleşdə zərərli proqram var idi, amma heç kimin kompüteri yoluxmadı." },
+          "lesson": { "en": "Never plug in a device you found. Hand it to IT or security, and warn colleagues who might pick it up.", "az": "Tapdığınız cihazı heç vaxt kompüterə taxmayın. Onu İT-yə və ya təhlükəsizlik komandasına verin, götürə biləcək həmkarları da xəbərdar edin." }
+        },
+        "end_ok": {
+          "ending": "ok",
+          "title": { "en": "Caught in time", "az": "Vaxtında tutuldu" },
+          "text": { "en": "You plugged in an unknown device, but you stopped and reported it quickly, so IT could clean up before real damage was done.", "az": "Naməlum cihazı taxdınız, amma tez dayanıb xəbər verdiniz, ona görə İT ciddi zərər dəymədən təmizləyə bildi." },
+          "lesson": { "en": "The best move is not to plug it in at all. The second best is to disconnect and report immediately, even if you feel embarrassed.", "az": "Ən yaxşı addım onu ümumiyyətlə taxmamaqdır. İkinci ən yaxşısı utansanız belə, dərhal şəbəkədən ayrılıb xəbər verməkdir." }
+        },
+        "end_ok_silent": {
+          "ending": "ok",
+          "title": { "en": "Safe, but silent", "az": "Təhlükəsiz, amma səssiz" },
+          "text": { "en": "You stayed safe, but a colleague's computer was infected by the stick you saw.", "az": "Siz təhlükəsiz qaldınız, amma gördüyünüz fleş həmkarınızın kompüterini yoluxdurdu." },
+          "lesson": { "en": "Ignoring a threat leaves it for someone else. Report suspicious things, even when they're not your responsibility.", "az": "Təhlükəyə göz yummaq onu başqasının qarşısına qoyur. Şübhəli şeyləri sizə aid olmasa belə xəbər verin." }
+        },
+        "end_bad": {
+          "ending": "bad",
+          "title": { "en": "The bait worked", "az": "Yem işə yaradı" },
+          "text": { "en": "The stick installed a hidden program that gives the attacker remote access. It went unnoticed for weeks.", "az": "Fleş hücumçuya uzaqdan giriş verən gizli proqram quraşdırdı. Həftələrlə heç kim bunu görmədi." },
+          "lesson": { "en": "Curiosity is what baiting attacks count on. Found devices go to IT, unopened, and security warnings always get reported.", "az": "Baiting hücumları məhz marağa güvənir. Tapılmış cihazlar açılmadan İT-yə verilməli, təhlükəsizlik xəbərdarlıqları isə həmişə bildirilməlidir." }
+        }
+      }
+    },
+    {
+      "slug": "ransomware-note",
+      "icon": "🔒",
+      "topic": "malware",
+      "sort_order": 2,
+      "title_en": "A ransomware note on a colleague's screen",
+      "title_az": "Həmkarın ekranında fidyə tələbi",
+      "summary_en": "You come back from lunch and a colleague's screen demands payment to unlock their files. Every minute counts.",
+      "summary_az": "Nahardan qayıdırsınız və həmkarınızın ekranı faylları açmaq üçün ödəniş tələb edir. Hər dəqiqə önəmlidir.",
+      "terms": ["ransomware", "backup-3-2-1", "attack-m1030", "incident-response"],
+      "spot_the_fake": false,
+      "nodes": {
+        "start": {
+          "text": {
+            "en": "Your colleague Aysel's computer shows a red screen: \"Your files are encrypted. Pay 0.5 BTC within 48 hours or lose them forever.\" Aysel is in a meeting. On the shared drive, files are starting to get a strange \".locked\" ending.",
+            "az": "Həmkarınız Ayselin kompüterində qırmızı ekran var: \"Fayllarınız şifrələnib. 48 saat ərzində 0.5 BTC ödəyin, yoxsa onları həmişəlik itirəcəksiniz.\" Aysel iclasdadır. Ümumi diskdə fayllar qəribə \".locked\" sonluğu almağa başlayır."
+          },
+          "choices": [
+            {
+              "label": { "en": "Disconnect her computer from the network (cable and Wi-Fi), leave it on, and call IT security", "az": "Onun kompüterini şəbəkədən ayırım (kabel və Wi-Fi), söndürmədən İT təhlükəsizliyinə zəng edim" },
+              "consequence": { "en": "The \".locked\" files on the shared drive stop multiplying. IT security is on the way.", "az": "Ümumi diskdə \".locked\" faylların sayı artmağı dayandırır. İT təhlükəsizliyi yoldadır." },
+              "explain": { "en": "Ransomware spreads over the network. Cutting the connection contains it, while leaving the machine on keeps evidence in memory that investigators may need.", "az": "Fidyə proqramı şəbəkə üzərindən yayılır. Bağlantını kəsmək onu məhdudlaşdırır, kompüteri açıq saxlamaq isə müstəntiqlərə lazım ola biləcək yaddaşdakı izləri qoruyur." },
+              "next": "contained"
+            },
+            {
+              "label": { "en": "Turn the computer off completely", "az": "Kompüteri tamamilə söndürüm" },
+              "consequence": { "en": "The screen goes dark and the spreading from this computer stops.", "az": "Ekran sönür və bu kompüterdən yayılma dayanır." },
+              "explain": { "en": "Switching off does stop the spread from this machine, but it also wipes the memory, where clues about the attack (and sometimes even keys) can be found.", "az": "Söndürmək bu kompüterdən yayılmanı dayandırır, amma hücum barədə ipuclarının (bəzən hətta açarların) tapıla biləcəyi yaddaşı da silir." },
+              "next": "poweroff"
+            },
+            {
+              "label": { "en": "Wait for Aysel to come back; it's her computer", "az": "Ayselin qayıtmasını gözləyim, onun kompüteridir" },
+              "consequence": { "en": "Twenty minutes pass. More and more shared files turn into \".locked\".", "az": "İyirmi dəqiqə keçir. Ümumi fayllardan getdikcə daha çoxu \".locked\" olur." },
+              "explain": { "en": "With ransomware, waiting is the most expensive choice: it keeps encrypting everything it can reach.", "az": "Fidyə proqramında gözləmək ən baha başa gələn seçimdir: o, çata bildiyi hər şeyi şifrələməyə davam edir." },
+              "next": "wait"
+            }
+          ]
+        },
+        "contained": {
+          "text": {
+            "en": "IT security has isolated the computer. Your manager asks you: \"The note says the price doubles after 48 hours. Should we just pay and get back to work?\"",
+            "az": "İT təhlükəsizliyi kompüteri təcrid edib. Rəhbəriniz soruşur: \"Qeyddə 48 saatdan sonra məbləğin ikiqat artacağı yazılıb. Bəlkə sadəcə ödəyək və işə qayıdaq?\""
+          },
+          "choices": [
+            {
+              "label": { "en": "Suggest following the incident plan and restoring from backups instead of paying", "az": "Ödəmək əvəzinə insident planına əməl edib ehtiyat nüsxələrdən bərpa etməyi təklif edim" },
+              "consequence": { "en": "IT restores the shared drive from last night's offline backup. Only a few hours of work are lost.", "az": "İT ümumi diski dünən gecəki oflayn ehtiyat nüsxədən bərpa edir. Cəmi bir neçə saatlıq iş itir." },
+              "explain": { "en": "Tested, offline backups (the 3-2-1 rule) are what make it possible to say no to criminals. Paying funds more attacks and doesn't guarantee your files come back.", "az": "Yoxlanılmış, oflayn ehtiyat nüsxələr (3-2-1 qaydası) cinayətkarlara \"yox\" deməyə imkan verir. Ödəniş yeni hücumları maliyyələşdirir və faylların qayıdacağına zəmanət vermir." },
+              "next": "end_good"
+            },
+            {
+              "label": { "en": "Agree: paying quickly is cheaper than days of downtime", "az": "Razılaşım: tez ödəmək günlərlə dayanmaqdan ucuzdur" },
+              "consequence": { "en": "The company pays. The decryption tool arrives, but it is slow and some files stay broken.", "az": "Şirkət ödəyir. Deşifrə aləti gəlir, amma yavaş işləyir və bəzi fayllar zədəli qalır." },
+              "explain": { "en": "Criminals have no reason to keep promises. Companies that pay are also more likely to be attacked again.", "az": "Cinayətkarların vədlərinə əməl etmək üçün heç bir səbəbi yoxdur. Ödəyən şirkətlər həm də yenidən hücuma məruz qalma ehtimalı daha yüksəkdir." },
+              "next": "end_ok_paid"
+            }
+          ]
+        },
+        "poweroff": {
+          "text": {
+            "en": "IT security arrives. They say the spread from this computer stopped, but turning it off removed evidence from memory. They ask what you saw.",
+            "az": "İT təhlükəsizliyi gəlir. Deyirlər ki, bu kompüterdən yayılma dayanıb, amma söndürmək yaddaşdakı izləri silib. Nə gördüyünüzü soruşurlar."
+          },
+          "choices": [
+            {
+              "label": { "en": "Tell them exactly what I saw and when, and show the photo I took of the note", "az": "Nə vaxt nə gördüyümü dəqiq deyim və qeydin çəkdiyim şəklini göstərim" },
+              "consequence": { "en": "The photo shows the ransomware's name. IT finds the matching fix and recovers quickly.", "az": "Şəkildə fidyə proqramının adı görünür. İT uyğun həlli tapır və tez bərpa edir." },
+              "explain": { "en": "Details such as the time, the note and the file endings help responders identify the attack and act faster.", "az": "Vaxt, qeyd və fayl sonluqları kimi detallar cavab verənlərə hücumu müəyyən etməyə və daha tez hərəkət etməyə kömək edir." },
+              "next": "end_ok_power"
+            },
+            {
+              "label": { "en": "Turn it back on to check whether it's OK now", "az": "Yaxşı olub-olmadığını yoxlamaq üçün yenidən yandırım" },
+              "consequence": { "en": "The computer starts, reconnects to the network and the encryption continues.", "az": "Kompüter açılır, şəbəkəyə yenidən qoşulur və şifrələmə davam edir." },
+              "explain": { "en": "Restarting an infected machine on the network gives the ransomware a second chance.", "az": "Yoluxmuş kompüteri şəbəkədə yenidən açmaq fidyə proqramına ikinci şans verir." },
+              "next": "end_bad"
+            }
+          ]
+        },
+        "wait": {
+          "text": {
+            "en": "Someone across the office shouts that their screen has just turned red too.",
+            "az": "Ofisin o biri başından kimsə qışqırır ki, onun da ekranı indicə qırmızı olub."
+          },
+          "choices": [
+            {
+              "label": { "en": "Disconnect Aysel's computer now and call IT security", "az": "İndi Ayselin kompüterini şəbəkədən ayırım və İT təhlükəsizliyinə zəng edim" },
+              "consequence": { "en": "IT isolates both computers. The shared drive needs restoring, which takes the rest of the day.", "az": "İT hər iki kompüteri təcrid edir. Ümumi diski bərpa etmək lazımdır və bu, günün qalan hissəsini aparır." },
+              "explain": { "en": "Acting late is still much better than not acting, but the delay let the attack reach more machines.", "az": "Gec hərəkət etmək heç etməməkdən qat-qat yaxşıdır, amma gecikmə hücumun daha çox kompüterə çatmasına imkan verdi." },
+              "next": "end_ok_late"
+            },
+            {
+              "label": { "en": "Keep waiting for Aysel", "az": "Ayseli gözləməyə davam edim" },
+              "consequence": { "en": "By the time Aysel returns, most of the department's files are encrypted.", "az": "Aysel qayıdanda şöbənin fayllarının çoxu artıq şifrələnib." },
+              "explain": { "en": "Ransomware doesn't wait for permission. Anyone who sees it should raise the alarm.", "az": "Fidyə proqramı icazə gözləmir. Onu görən hər kəs həyəcan təbili çalmalıdır." },
+              "next": "end_bad"
+            }
+          ]
+        },
+        "end_good": {
+          "ending": "good",
+          "title": { "en": "Contained and recovered", "az": "Məhdudlaşdırıldı və bərpa olundu" },
+          "text": { "en": "The attack stayed on one computer, the files came back from backups, and no ransom was paid.", "az": "Hücum bir kompüterdə qaldı, fayllar ehtiyat nüsxələrdən qayıtdı və heç bir fidyə ödənilmədi." },
+          "lesson": { "en": "Disconnect, don't switch off, report straight away, and rely on tested offline backups rather than paying.", "az": "Şəbəkədən ayırın, söndürməyin, dərhal xəbər verin və ödəmək əvəzinə yoxlanılmış oflayn ehtiyat nüsxələrə arxalanın." }
+        },
+        "end_ok_paid": {
+          "ending": "ok",
+          "title": { "en": "Contained, but paid", "az": "Məhdudlaşdırıldı, amma ödənildi" },
+          "text": { "en": "You stopped the spread well, but paying the ransom cost money, didn't bring back every file, and marked the company as a payer.", "az": "Yayılmanı yaxşı dayandırdınız, amma fidyə ödəmək pul apardı, bütün faylları qaytarmadı və şirkəti \"ödəyən\" kimi tanıtdı." },
+          "lesson": { "en": "Plan for ransomware before it happens: offline backups and an incident plan are what let you refuse to pay.", "az": "Fidyə proqramına o baş verməmişdən hazırlaşın: oflayn ehtiyat nüsxələr və insident planı ödəməkdən imtina etməyə imkan verir." }
+        },
+        "end_ok_power": {
+          "ending": "ok",
+          "title": { "en": "Stopped, with lost clues", "az": "Dayandırıldı, amma ipucları itdi" },
+          "text": { "en": "The spread stopped and your report helped, but switching off erased evidence the investigators could have used.", "az": "Yayılma dayandı və məlumatınız kömək etdi, amma söndürmək müstəntiqlərin istifadə edə biləcəyi izləri sildi." },
+          "lesson": { "en": "Disconnect from the network rather than powering off, then write down or photograph what you see.", "az": "Söndürmək əvəzinə şəbəkədən ayırın, sonra gördüklərinizi qeyd edin və ya şəklini çəkin." }
+        },
+        "end_ok_late": {
+          "ending": "ok",
+          "title": { "en": "Stopped, but late", "az": "Dayandırıldı, amma gec" },
+          "text": { "en": "The attack was contained, but waiting let it spread to another computer and cost a day of work.", "az": "Hücum məhdudlaşdırıldı, amma gözləmək onun başqa kompüterə yayılmasına və bir günlük işin itməsinə səbəb oldu." },
+          "lesson": { "en": "With ransomware, speed matters most. You don't need permission to disconnect an infected computer and call for help.", "az": "Fidyə proqramında ən vacibi sürətdir. Yoluxmuş kompüteri şəbəkədən ayırıb kömək çağırmaq üçün icazə lazım deyil." }
+        },
+        "end_bad": {
+          "ending": "bad",
+          "title": { "en": "The whole department is locked", "az": "Bütün şöbə kilidləndi" },
+          "text": { "en": "The ransomware reached the shared drive and several computers. Work stops for days.", "az": "Fidyə proqramı ümumi diskə və bir neçə kompüterə çatdı. İş günlərlə dayanır." },
+          "lesson": { "en": "The first minutes decide how bad ransomware gets. Isolate the machine, report at once, and never reconnect it yourself.", "az": "Fidyə proqramının nə qədər zərər vuracağını ilk dəqiqələr həll edir. Kompüteri təcrid edin, dərhal xəbər verin və onu heç vaxt özünüz yenidən qoşmayın." }
+        }
+      }
+    },
+    {
+      "slug": "ceo-gift-cards",
+      "icon": "🎁",
+      "topic": "social-engineering",
+      "sort_order": 3,
+      "title_en": "The \"CEO\" who needs gift cards",
+      "title_az": "Hədiyyə kartı istəyən \"baş direktor\"",
+      "summary_en": "On a Friday afternoon, the company's CEO messages you from an unknown number with an urgent, secret favour.",
+      "summary_az": "Cümə günü günortadan sonra şirkətin baş direktoru naməlum nömrədən sizə təcili və gizli bir xahişlə yazır.",
+      "terms": ["pretexting", "spear-phishing", "smishing", "business-email-compromise"],
+      "spot_the_fake": true,
+      "nodes": {
+        "start": {
+          "text": {
+            "en": "Friday, 16:40. A WhatsApp message arrives from an unknown number with your CEO's photo: \"Hi, it's Rauf. I'm in a meeting and can't talk. I need 10 Apple gift cards of 100 AZN each for clients, urgently. Can you buy them now? I'll pay you back on Monday. Please keep this between us.\"",
+            "az": "Cümə, 16:40. Baş direktorunuzun şəkli olan naməlum nömrədən WhatsApp mesajı gəlir: \"Salam, mən Raufam. İclasdayam, danışa bilmirəm. Müştərilər üçün təcili hər biri 100 AZN olan 10 Apple hədiyyə kartı lazımdır. İndi ala bilərsiniz? Bazar ertəsi pulunu qaytaracağam. Xahiş edirəm, bu aramızda qalsın.\""
+          },
+          "choices": [
+            {
+              "label": { "en": "Reply \"Of course! Which shop?\"", "az": "\"Əlbəttə! Hansı mağazadan?\" deyə cavab verim" },
+              "consequence": { "en": "The reply comes in seconds: \"Any shop is fine. Scratch the codes and send me photos. Hurry, the client is waiting.\"", "az": "Cavab saniyələr içində gəlir: \"Fərq etməz. Kodları qaşıyıb şəkillərini göndərin. Tələsin, müştəri gözləyir.\"" },
+              "explain": { "en": "Gift cards are a favourite of scammers: once the codes are sent, the money is gone and can't be traced or reversed.", "az": "Hədiyyə kartları fırıldaqçıların sevimli üsuludur: kodlar göndərildikdən sonra pul gedir, onu izləmək və ya geri qaytarmaq olmur." },
+              "next": "engaged"
+            },
+            {
+              "label": { "en": "Call the CEO's office on the number from the company directory", "az": "Şirkət kataloqundakı nömrə ilə baş direktorun ofisinə zəng edim" },
+              "consequence": { "en": "His assistant answers: Rauf is on a plane and hasn't sent any messages. The number is fake.", "az": "Köməkçisi cavab verir: Rauf təyyarədədir və heç bir mesaj göndərməyib. Nömrə saxtadır." },
+              "explain": { "en": "Checking through a different channel that you already trust (out-of-band verification) defeats impersonation instantly.", "az": "Artıq etibar etdiyiniz başqa kanal vasitəsilə yoxlamaq (kanaldan kənar təsdiq) özünü başqası kimi təqdim etməni dərhal puça çıxarır." },
+              "next": "end_good"
+            },
+            {
+              "label": { "en": "Reply \"Is this really you?\"", "az": "\"Bu, həqiqətən sizsiniz?\" deyə yazım" },
+              "consequence": { "en": "\"Yes of course it's me, I'm very busy. Why are you making this difficult? Just do it please.\"", "az": "\"Bəli, əlbəttə, mənəm, çox məşğulam. Niyə işi çətinləşdirirsiniz? Sadəcə edin, xahiş edirəm.\"" },
+              "explain": { "en": "Asking the suspicious sender to confirm their identity doesn't help: a scammer will always say yes, often with pressure or guilt.", "az": "Şübhəli göndərəndən kimliyini təsdiqləməsini istəmək kömək etmir: fırıldaqçı həmişə \"bəli\" deyəcək, çox vaxt da təzyiq və ya günah hissi ilə." },
+              "next": "asked"
+            }
+          ]
+        },
+        "engaged": {
+          "text": {
+            "en": "You're standing in front of the gift card rack. Something about \"scratch the codes and send photos\" feels odd.",
+            "az": "Hədiyyə kartları rəfinin qarşısındasınız. \"Kodları qaşıyıb şəkillərini göndərin\" ifadəsində nəsə qəribə görünür."
+          },
+          "choices": [
+            {
+              "label": { "en": "Buy the cards and send the photos; he's the boss", "az": "Kartları alıb şəkilləri göndərim, axı o, rəhbərdir" },
+              "consequence": { "en": "Minutes later: \"Great, I need 10 more.\" On Monday the real Rauf knows nothing about it.", "az": "Bir neçə dəqiqə sonra: \"Əla, daha 10 dənə lazımdır.\" Bazar ertəsi əsl Rauf bundan heç nə bilmir." },
+              "explain": { "en": "Urgency, secrecy and authority are the three pressure buttons of this scam. Success only makes the scammer ask for more.", "az": "Təciliyyət, gizlilik və səlahiyyət bu fırıldağın üç təzyiq düyməsidir. Uğur fırıldaqçını yalnız daha çox istəməyə sövq edir." },
+              "next": "end_bad"
+            },
+            {
+              "label": { "en": "Stop, don't buy anything, and report the message to IT security", "az": "Dayanım, heç nə almayım və mesajı İT təhlükəsizliyinə bildirim" },
+              "consequence": { "en": "IT confirms it's a known scam and warns all staff. You didn't lose any money.", "az": "İT bunun məlum fırıldaq olduğunu təsdiqləyir və bütün işçiləri xəbərdar edir. Heç bir pul itirmədiniz." },
+              "explain": { "en": "Trusting that odd feeling was right. It's never too late to stop before money or codes are sent.", "az": "O qəribə hissə etibar etmək doğru idi. Pul və ya kodlar göndərilməmişdən əvvəl dayanmaq heç vaxt gec deyil." },
+              "next": "end_ok"
+            }
+          ]
+        },
+        "asked": {
+          "text": {
+            "en": "You feel the pressure. He sounds annoyed, and it's nearly the end of the day.",
+            "az": "Təzyiqi hiss edirsiniz. O, əsəbi görünür və iş gününün sonuna az qalıb."
+          },
+          "choices": [
+            {
+              "label": { "en": "Apologise and buy the cards", "az": "Üzr istəyib kartları alım" },
+              "consequence": { "en": "You send the codes. The number stops answering. The money is gone.", "az": "Kodları göndərirsiniz. Nömrə daha cavab vermir. Pul getdi." },
+              "explain": { "en": "Making you feel guilty for checking is a manipulation tactic. A real manager won't punish you for verifying.", "az": "Yoxladığınız üçün sizə günah hissi yaşatmaq manipulyasiya taktikasıdır. Əsl rəhbər təsdiq etdiyiniz üçün sizi cəzalandırmaz." },
+              "next": "end_bad"
+            },
+            {
+              "label": { "en": "Check through another channel: call his assistant on the official number", "az": "Başqa kanalla yoxlayım: rəsmi nömrə ilə köməkçisinə zəng edim" },
+              "consequence": { "en": "The assistant confirms it's not him. You report the number to IT security.", "az": "Köməkçi bunun o olmadığını təsdiqləyir. Nömrəni İT təhlükəsizliyinə bildirirsiniz." },
+              "explain": { "en": "Pressure is a signal to slow down, not to hurry. Verifying on a channel you already trust always wins.", "az": "Təzyiq tələsmək yox, yavaşımaq üçün siqnaldır. Artıq etibar etdiyiniz kanalla yoxlamaq həmişə qalib gəlir." },
+              "next": "end_good"
+            }
+          ]
+        },
+        "end_good": {
+          "ending": "good",
+          "title": { "en": "Scam spotted", "az": "Fırıldaq aşkarlandı" },
+          "text": { "en": "You checked through a trusted channel and the scam fell apart. IT warned the whole company.", "az": "Etibarlı kanalla yoxladınız və fırıldaq dağıldı. İT bütün şirkəti xəbərdar etdi." },
+          "lesson": { "en": "Urgent + secret + unusual payment = stop. Verify on a channel you already know, never by replying to the message itself.", "az": "Təcili + gizli + qeyri-adi ödəniş = dayanın. Mesajın özünə cavab verməklə yox, artıq tanıdığınız kanalla yoxlayın." }
+        },
+        "end_ok": {
+          "ending": "ok",
+          "title": { "en": "Stopped just in time", "az": "Son anda dayandınız" },
+          "text": { "en": "You started to follow the scammer's instructions, but stopped before sending anything and reported it.", "az": "Fırıldaqçının göstərişlərinə əməl etməyə başladınız, amma heç nə göndərmədən dayandınız və xəbər verdiniz." },
+          "lesson": { "en": "Requests for gift cards are almost always scams. Verify first, before you go to the shop.", "az": "Hədiyyə kartı istəkləri demək olar ki, həmişə fırıldaqdır. Mağazaya getməzdən əvvəl yoxlayın." }
+        },
+        "end_bad": {
+          "ending": "bad",
+          "title": { "en": "1,000 AZN gone", "az": "1000 AZN getdi" },
+          "text": { "en": "The gift card codes were spent within minutes. The money can't be recovered.", "az": "Hədiyyə kartlarının kodları bir neçə dəqiqə ərzində xərcləndi. Pulu geri qaytarmaq mümkün deyil." },
+          "lesson": { "en": "Real managers don't ask for gift cards over chat. Pressure and secrecy are red flags: check through a trusted channel.", "az": "Əsl rəhbərlər mesajla hədiyyə kartı istəmir. Təzyiq və gizlilik qırmızı bayraqdır: etibarlı kanalla yoxlayın." }
+        }
+      }
+    }
+  ]
+}
