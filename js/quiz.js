@@ -17,7 +17,8 @@
       "quiz.r1": "A solid start. A few tells slipped past — check the ones marked in red.",
       "quiz.r2": "Sharp eyes. You caught almost everything.", "quiz.r3": "Perfect score. You read the sender and the link before the message.",
       "quiz.again": "Play again", "quiz.review": "Review", "quiz.learn": "Read about phishing", "quiz.checker": "Open the Phishing Mail Checker",
-      "quiz.yourAnswer": "Your answer: {a}"
+      "quiz.yourAnswer": "Your answer: {a}",
+      "quiz.community": "A real message shared on the Community Scam Wall. Personal details were removed.", "quiz.hidden": "(hidden)", "quiz.communityShort": "Scam Wall message"
     },
     az: {
       "quiz.title": "Saxtanı tap", "quiz.h1": "Saxtanı tap",
@@ -33,7 +34,8 @@
       "quiz.r1": "Yaxşı başlanğıcdır. Bir neçə əlamət gözdən qaçıb — qırmızı ilə işarələnənlərə bax.",
       "quiz.r2": "Diqqətlisən. Demək olar ki, hamısını tutdun.", "quiz.r3": "Mükəmməl nəticə. Mesajdan əvvəl göndərəni və keçidi oxuyursan.",
       "quiz.again": "Yenidən oyna", "quiz.review": "İcmal", "quiz.learn": "Fişinq haqqında oxu", "quiz.checker": "Fişinq Məktub Yoxlayıcısını aç",
-      "quiz.yourAnswer": "Sənin cavabın: {a}"
+      "quiz.yourAnswer": "Sənin cavabın: {a}",
+      "quiz.community": "İcma fırıldaq divarında paylaşılmış real mesaj. Şəxsi məlumatlar silinib.", "quiz.hidden": "(gizli)", "quiz.communityShort": "Fırıldaq divarından mesaj"
     }
   });
 
@@ -71,6 +73,29 @@
   ];
 
   var root = document.getElementById("quiz-root");
+  /* Each round has ROUND messages. Approved Scam Wall messages that an admin
+     added to the quiz (Task 13) are mixed in: up to 3 per round, the rest
+     come from the built-in list above (which also has the genuine ones). */
+  var ROUND = 10, COMMUNITY_MAX = 3, community = [];
+  function communityItem(r) {
+    var d = function (why) { return { context: "", from: "", body: r.redacted_text, why: why }; };
+    return { type: r.channel === "email" ? "email" : "sms", phishing: true, community: true, en: d(r.quiz_why_en), az: d(r.quiz_why_az) };
+  }
+  async function loadCommunity() {
+    var sb = window._supabase;
+    if (!sb) return;
+    try {
+      if (SS.auth && SS.auth.ready) await SS.auth.ready;
+      var res = await sb.from("scam_submissions").select("id, channel, redacted_text, quiz_why_en, quiz_why_az").eq("in_quiz", true).limit(200);
+      if (!res.error) community = (res.data || []).map(communityItem);
+    } catch (x) { /* no Scam Wall yet: the built-in messages are enough */ }
+  }
+  function newRound() {
+    var picks = shuffle(community.slice()).slice(0, COMMUNITY_MAX);
+    var base = shuffle(QUESTIONS.slice()).slice(0, ROUND - picks.length);
+    return shuffle(base.concat(picks));
+  }
+
   var state = { stage: "intro", order: [], index: 0, answers: [] };
 
   function shuffle(arr) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
@@ -78,12 +103,13 @@
   function saveBest(score) {
     try {
       var prev = parseInt((best() || "0").split("/")[0], 10) || 0;
-      if (score >= prev) localStorage.setItem("ss-quiz-best", score + "/" + QUESTIONS.length);
+      if (score >= prev) localStorage.setItem("ss-quiz-best", score + "/" + ROUND);
     } catch (e) {}
   }
 
   function messageHtml(q) {
     var d = q[SS.lang], e = SS.esc;
+    if (q.community) d = { context: SS.t("quiz.community"), from: SS.t("quiz.hidden"), body: d.body, why: d.why };
     return (d.context ? '<div class="notice info" style="margin-bottom:12px"><span>🧭</span><span><strong>' + e(SS.t("quiz.context")) + ":</strong> " + e(d.context) + "</span></div>" : "") +
       '<div class="msg ' + q.type + '"><div class="msg-head"><span class="badge plain">' + (q.type === "sms" ? "💬 " : "✉️ ") + e(SS.t("quiz." + q.type)) + "</span>" +
       '<div class="from" style="margin-top:8px">' + e(SS.t("quiz.from")) + ": " + e(d.from) + "</div>" + (d.subject ? "<b>" + e(d.subject) + "</b>" : "") + "</div>" +
@@ -91,7 +117,7 @@
   }
 
   function render() {
-    var e = SS.esc, total = QUESTIONS.length;
+    var e = SS.esc, total = state.order.length || ROUND;
     if (state.stage === "intro") {
       var b = best();
       root.innerHTML = '<div class="panel center"><div style="font-size:3rem">🕵️</div><p style="max-width:48ch;margin:10px auto 18px">' + e(SS.t("quiz.intro")) + "</p>" +
@@ -100,7 +126,7 @@
       return;
     }
     if (state.stage === "play") {
-      var q = QUESTIONS[state.order[state.index]], answered = state.answers[state.index] !== undefined;
+      var q = state.order[state.index], answered = state.answers[state.index] !== undefined;
       var steps = state.order.map(function (_, i) {
         var a = state.answers[i]; return '<i class="' + (a === undefined ? (i === state.index ? "now" : "") : a ? "ok" : "bad") + '"></i>';
       }).join("");
@@ -122,15 +148,15 @@
       '<div class="row" style="justify-content:center"><button class="btn" type="button" data-quiz="start">' + e(SS.t("quiz.again")) + '</button><a class="btn ghost" href="modules.html?q=phishing">' + e(SS.t("quiz.learn")) +
       '</a><a class="btn ghost" href="phishing-checker.html">' + e(SS.t("quiz.checker")) + "</a></div></div>" +
       '<h2 style="margin-top:30px">' + e(SS.t("quiz.review")) + '</h2><ul class="flags">' + state.order.map(function (qi, i) {
-        var q = QUESTIONS[qi], d = q[SS.lang];
-        return '<li class="' + (state.answers[i] ? "ok" : "bad") + '"><b>' + (i + 1) + ". " + e(d.subject || d.from) + " — " + e(SS.t(q.phishing ? "quiz.wasPhish" : "quiz.wasLegit")) + "</b><span>" + e(d.why) + "</span></li>";
+        var q = qi, d = q[SS.lang];
+        return '<li class="' + (state.answers[i] ? "ok" : "bad") + '"><b>' + (i + 1) + ". " + e(q.community ? SS.t("quiz.communityShort") : d.subject || d.from) + " — " + e(SS.t(q.phishing ? "quiz.wasPhish" : "quiz.wasLegit")) + "</b><span>" + e(d.why) + "</span></li>";
       }).join("") + "</ul>";
   }
 
   root.addEventListener("click", function (ev) {
     var a = ev.target.closest("[data-answer]"), c = ev.target.closest("[data-quiz]");
     if (a && state.stage === "play" && state.answers[state.index] === undefined) {
-      var q = QUESTIONS[state.order[state.index]];
+      var q = state.order[state.index];
       var ok = (a.getAttribute("data-answer") === "1") === q.phishing;
       state.answers[state.index] = ok;
       render();
@@ -139,12 +165,13 @@
     }
     if (!c) return;
     if (c.getAttribute("data-quiz") === "start") {
-      state = { stage: "play", order: shuffle(QUESTIONS.map(function (_, i) { return i; })), index: 0, answers: [] };
-    } else if (state.index < QUESTIONS.length - 1) state.index++;
+      state = { stage: "play", order: newRound(), index: 0, answers: [] };
+    } else if (state.index < state.order.length - 1) state.index++;
     else { state.stage = "done"; saveBest(state.answers.filter(Boolean).length); }
     render();
     root.scrollIntoView({ block: "start", behavior: "smooth" });
   });
   document.addEventListener("langchange", render);
   render();
+  loadCommunity();
 })();

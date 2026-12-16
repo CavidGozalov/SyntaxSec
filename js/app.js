@@ -258,7 +258,7 @@
       { href: "protocols.html", key: "nav.protocols", ico: "📡", page: "protocols" },
       { href: "scenarios.html", key: "nav.scenarios", ico: "🧭", page: "scenarios" }
     ] },
-    { key: "nav.tools", pages: ["password", "phishing", "tools", "cipher", "reveals", "subnet", "missions", "cases"], menu: [
+    { key: "nav.tools", pages: ["password", "phishing", "tools", "cipher", "reveals", "subnet", "missions", "cases", "scamwall"], menu: [
       { href: "password-checker.html", key: "nav.password", ico: "🔑", page: "password" },
       { href: "phishing-checker.html", key: "nav.phishing", ico: "🎣", page: "phishing" },
       { href: "tools.html#link", key: "nav.link", ico: "🔗" },
@@ -270,6 +270,7 @@
       { href: "subnet-trainer.html", key: "nav.subnet", ico: "🌐", page: "subnet" },
       { href: "missions.html", key: "nav.missions", ico: "🖥️", page: "missions" },
       { href: "cases.html", key: "nav.cases", ico: "🔎", page: "cases" },
+      { href: "scam-wall.html", key: "nav.scamwall", ico: "🧱", page: "scamwall" },
       { href: "tools.html", key: "nav.alltools", ico: "🧰", page: "tools" }
     ] },
     { href: "daily.html", key: "nav.daily", page: "daily" },

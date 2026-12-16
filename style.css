@@ -982,3 +982,21 @@ ol.brute li.best { background: var(--mint-soft); outline: 2px solid var(--mint);
 .cs-solved { margin-top: 16px; padding: 14px; border-radius: 12px; border: 1.5px solid var(--mint); background: var(--mint-soft); }
 .cs-solved h4 { margin: 0 0 8px; }
 @media (max-width: 600px) { .cs-log { max-height: 420px; font-size: .74rem; } .cs-line { grid-template-columns: 2.6em minmax(0, 1fr); gap: 6px; } }
+
+/* ---------- Task 13: Community Scam Wall ---------- */
+#sw-tabs { margin-bottom: 6px; }
+#sw-err:empty { display: none; }
+#sw-wall, #sw-submit, #sw-mine { padding-top: 12px; }
+.sw-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 4px 0 10px; }
+.sw-filters .field > span { display: block; font-size: .86rem; font-weight: 600; margin-bottom: 4px; }
+.sw-card { display: flex; flex-direction: column; gap: 10px; }
+.sw-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.sw-text, .sw-preview { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.55; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; max-height: 360px; overflow: auto; }
+.sw-preview { min-height: 3em; }
+mark.rd { background: var(--sun); color: #1b1b1b; border-radius: 4px; padding: 0 3px; font-family: "JetBrains Mono", monospace; font-size: .85em; }
+.sw-confirm { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; cursor: pointer; }
+.sw-confirm input { width: auto; margin-top: 4px; }
+.adm-scam { margin-bottom: 16px; }
+.adm-scam textarea { min-height: 70px; }
+.adm-scam .quiz-why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 700px) { .sw-filters, .adm-scam .quiz-why { grid-template-columns: 1fr; } }

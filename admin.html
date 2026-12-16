@@ -41,6 +41,7 @@
                 <button class="tab" type="button" role="tab" data-tab="scenarios" aria-selected="false">🧭 <span data-i18n="adm.tabScen">Scenarios</span></button>
                 <button class="tab" type="button" role="tab" data-tab="missions" aria-selected="false">🖥️ <span data-i18n="adm.tabMiss">Missions</span></button>
                 <button class="tab" type="button" role="tab" data-tab="cases" aria-selected="false">🔎 <span data-i18n="adm.tabCases">Cases</span></button>
+                <button class="tab" type="button" role="tab" data-tab="scams" aria-selected="false">🧱 <span data-i18n="adm.tabScams">Scam Wall</span></button>
             </div>
 
             <section class="section tab-panel" id="tab-topics">
@@ -216,6 +217,19 @@
                 </div>
                 <div class="table-wrap"><table class="data"><thead><tr><th data-i18n="adm.cs.colCase">Case</th><th data-i18n="adm.cs.colQ">Questions</th><th data-i18n="adm.cs.colAnswers">Answers</th><th data-i18n="adm.cs.colStatus">Status</th><th></th></tr></thead><tbody id="rows-cases"></tbody></table></div>
             </section>
+
+            <!-- Scam Wall moderation (Task 13). Filled by js/admin-scams.js. -->
+            <section class="section tab-panel" id="tab-scams" hidden>
+                <h2 style="margin:0 0 6px" data-i18n="adm.tabScams">Scam Wall</h2>
+                <p class="dim small" data-i18n="adm.sw.p">Messages users sent to the Scam Wall. Only approved ones are shown to other users, without the sender's name. Read each one: if anything personal is left, reject it with a note.</p>
+                <div id="sw-adm-alert"></div>
+                <div class="chips" role="group" id="sw-adm-filter" style="margin-bottom:16px">
+                    <button class="chip" type="button" data-sw-status="pending" aria-pressed="true">⏳ <span data-i18n="adm.sw.pending">Waiting</span> <span class="mark" id="sw-adm-n"></span></button>
+                    <button class="chip" type="button" data-sw-status="approved" aria-pressed="false">✅ <span data-i18n="adm.sw.approved">Approved</span></button>
+                    <button class="chip" type="button" data-sw-status="rejected" aria-pressed="false">✗ <span data-i18n="adm.sw.rejected">Rejected</span></button>
+                </div>
+                <div id="sw-adm-list"></div>
+            </section>
         </div>
     </main>
 
@@ -273,5 +287,7 @@
     <script src="js/admin-scenarios.js"></script>
     <script src="js/admin-missions.js"></script>
     <script src="js/admin-cases.js"></script>
+    <script src="js/redact.js"></script>
+    <script src="js/admin-scams.js"></script>
 </body>
 </html>

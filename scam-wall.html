@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scam Wall | SyntaxSec</title>
+    <meta name="description" content="Community Scam Wall: real scam messages shared by learners, with personal details removed in the browser.">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+    <script>
+        /* Apply the saved theme and language before first paint (no flash, no reload needed later). */
+        (function () {
+            var d = document.documentElement;
+            try {
+                d.setAttribute('data-theme', localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
+                d.lang = localStorage.getItem('lang') === 'az' ? 'az' : 'en';
+                d.classList.add('auth-pending');
+            } catch (e) { d.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="scamwall" data-access="user" data-title="sw.title">
+    <main>
+        <div class="wrap">
+            <section class="page-head">
+                <h1 data-i18n="sw.h1">Community Scam Wall</h1>
+                <p class="lead" data-i18n="sw.lead">Real scam messages that learners received, with every personal detail removed. Read them, learn the tricks, and share the ones that reach you.</p>
+            </section>
+
+            <div class="tabs" role="tablist" id="sw-tabs">
+                <button class="tab" type="button" role="tab" id="sw-tab-wall" aria-controls="sw-wall" data-sw-tab="wall" aria-selected="true">🧱 <span data-i18n="sw.tabWall">The wall</span></button>
+                <button class="tab" type="button" role="tab" id="sw-tab-submit" aria-controls="sw-submit" data-sw-tab="submit" aria-selected="false">➕ <span data-i18n="sw.tabSubmit">Share a scam</span></button>
+                <button class="tab" type="button" role="tab" id="sw-tab-mine" aria-controls="sw-mine" data-sw-tab="mine" aria-selected="false">🗂️ <span data-i18n="sw.tabMine">My submissions</span></button>
+            </div>
+
+            <p class="form-msg bad" id="sw-err" role="alert"></p>
+
+            <!-- The wall -->
+            <section class="section tab-panel" id="sw-wall" role="tabpanel" aria-labelledby="sw-tab-wall">
+                <div class="sw-filters">
+                    <label class="field"><span data-i18n="sw.category">Type of scam</span>
+                        <select id="sw-f-cat"><option value="" data-i18n="sw.all">All</option>
+                            <option value="bank" data-i18n="sw.cat.bank">🏦 Bank or card</option>
+                            <option value="delivery" data-i18n="sw.cat.delivery">📦 Parcel delivery</option>
+                            <option value="prize" data-i18n="sw.cat.prize">🎁 Prize or lottery</option>
+                            <option value="job" data-i18n="sw.cat.job">💼 Job offer</option>
+                            <option value="investment" data-i18n="sw.cat.investment">📈 Investment or crypto</option>
+                            <option value="account" data-i18n="sw.cat.account">🔑 Account or password</option>
+                            <option value="shopping" data-i18n="sw.cat.shopping">🛒 Online shop</option>
+                            <option value="family" data-i18n="sw.cat.family">👪 Family or friend in trouble</option>
+                            <option value="other" data-i18n="sw.cat.other">❓ Other</option>
+                        </select></label>
+                    <label class="field"><span data-i18n="sw.channel">Where it arrived</span>
+                        <select id="sw-f-ch"><option value="" data-i18n="sw.all">All</option>
+                            <option value="sms" data-i18n="sw.ch.sms">💬 SMS</option>
+                            <option value="email" data-i18n="sw.ch.email">✉️ Email</option>
+                            <option value="messenger" data-i18n="sw.ch.messenger">📱 WhatsApp / Telegram</option>
+                            <option value="social" data-i18n="sw.ch.social">🌐 Social media</option>
+                            <option value="phone" data-i18n="sw.ch.phone">📞 Phone call</option>
+                            <option value="other" data-i18n="sw.ch.other">❓ Other</option>
+                        </select></label>
+                    <label class="field"><span data-i18n="sw.language">Language</span>
+                        <select id="sw-f-lang"><option value="" data-i18n="sw.all">All</option>
+                            <option value="en" data-i18n="sw.lang.en">English</option>
+                            <option value="az" data-i18n="sw.lang.az">Azerbaijani</option>
+                            <option value="ru" data-i18n="sw.lang.ru">Russian</option>
+                            <option value="other" data-i18n="sw.lang.other">Other</option>
+                        </select></label>
+                </div>
+                <p class="small dim" id="sw-count" aria-live="polite"></p>
+                <div class="grid two" id="sw-list"><p class="dim" data-i18n="sw.loading">Loading…</p></div>
+            </section>
+
+            <!-- Share a scam -->
+            <section class="section tab-panel" id="sw-submit" role="tabpanel" aria-labelledby="sw-tab-submit" hidden>
+                <div class="notice info" style="margin-bottom:18px"><span aria-hidden="true">🛡️</span><span data-i18n="sw.privacy">Your browser removes emails, phone numbers, card and account numbers, links (only the website name stays) and names after greetings. Only the cleaned text is sent, and your name is never shown on the wall.</span></div>
+                <form id="sw-form" novalidate>
+                    <div class="field">
+                        <label for="sw-raw"><span data-i18n="sw.step1">1. Paste the message you received</span></label>
+                        <textarea id="sw-raw" rows="7" spellcheck="false" data-i18n-ph="sw.rawPh" placeholder="Paste the whole SMS or email here…"></textarea>
+                        <span class="hint" data-i18n="sw.rawHint">This box never leaves your browser.</span>
+                    </div>
+                    <button class="btn ghost" type="button" id="sw-clean-btn">🧹 <span data-i18n="sw.cleanBtn">Remove personal details</span></button>
+
+                    <div id="sw-step2" hidden>
+                        <h3 style="margin-top:22px" data-i18n="sw.step2">2. Check the cleaned text</h3>
+                        <p class="small" id="sw-summary" aria-live="polite"></p>
+                        <div class="sw-preview" id="sw-preview" aria-label="Preview" data-i18n-aria="sw.preview"></div>
+                        <div class="field" style="margin-top:12px">
+                            <label for="sw-clean"><span data-i18n="sw.editLabel">You can still edit it. Remove anything else that could identify you.</span></label>
+                            <textarea id="sw-clean" rows="7" spellcheck="false"></textarea>
+                        </div>
+                        <div class="sw-filters">
+                            <label class="field"><span data-i18n="sw.category">Type of scam</span>
+                                <select id="sw-cat" required><option value="" data-i18n="sw.choose">Choose…</option>
+                            <option value="bank" data-i18n="sw.cat.bank">🏦 Bank or card</option>
+                            <option value="delivery" data-i18n="sw.cat.delivery">📦 Parcel delivery</option>
+                            <option value="prize" data-i18n="sw.cat.prize">🎁 Prize or lottery</option>
+                            <option value="job" data-i18n="sw.cat.job">💼 Job offer</option>
+                            <option value="investment" data-i18n="sw.cat.investment">📈 Investment or crypto</option>
+                            <option value="account" data-i18n="sw.cat.account">🔑 Account or password</option>
+                            <option value="shopping" data-i18n="sw.cat.shopping">🛒 Online shop</option>
+                            <option value="family" data-i18n="sw.cat.family">👪 Family or friend in trouble</option>
+                            <option value="other" data-i18n="sw.cat.other">❓ Other</option>
+                                </select></label>
+                            <label class="field"><span data-i18n="sw.channel">Where it arrived</span>
+                                <select id="sw-ch" required><option value="" data-i18n="sw.choose">Choose…</option>
+                            <option value="sms" data-i18n="sw.ch.sms">💬 SMS</option>
+                            <option value="email" data-i18n="sw.ch.email">✉️ Email</option>
+                            <option value="messenger" data-i18n="sw.ch.messenger">📱 WhatsApp / Telegram</option>
+                            <option value="social" data-i18n="sw.ch.social">🌐 Social media</option>
+                            <option value="phone" data-i18n="sw.ch.phone">📞 Phone call</option>
+                            <option value="other" data-i18n="sw.ch.other">❓ Other</option>
+                                </select></label>
+                            <label class="field"><span data-i18n="sw.origLang">Language of the message</span>
+                                <select id="sw-lang" required>
+                            <option value="en" data-i18n="sw.lang.en">English</option>
+                            <option value="az" data-i18n="sw.lang.az">Azerbaijani</option>
+                            <option value="ru" data-i18n="sw.lang.ru">Russian</option>
+                            <option value="other" data-i18n="sw.lang.other">Other</option>
+                                </select></label>
+                        </div>
+                        <label class="sw-confirm"><input type="checkbox" id="sw-ok"> <span data-i18n="sw.confirm">I checked the text above: nothing in it identifies me or anyone else.</span></label>
+                        <div class="row" style="margin-top:14px">
+                            <button class="btn" type="submit" id="sw-send">🧱 <span data-i18n="sw.send">Send for review</span></button>
+                        </div>
+                        <p class="small dim" data-i18n="sw.reviewNote">An admin reads every message before it appears on the wall.</p>
+                    </div>
+                    <div id="sw-result" aria-live="polite"></div>
+                </form>
+            </section>
+
+            <!-- My submissions -->
+            <section class="section tab-panel" id="sw-mine" role="tabpanel" aria-labelledby="sw-tab-mine" hidden>
+                <p class="small dim" data-i18n="sw.mineNote">Only you can see this list. You can withdraw a message while it is still waiting for review.</p>
+                <div id="sw-mine-list"></div>
+            </section>
+        </div>
+    </main>
+    <!-- Pinned version + SRI fingerprint. To update: change the version AND the integrity hash together, or the browser will refuse the file. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="script.js"></script>
+    <script src="js/redact.js"></script>
+    <script src="js/scam-wall.js"></script>
+</body>
+</html>

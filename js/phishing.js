@@ -27,6 +27,7 @@
       "ph.vOkP": "No strong phishing indicators were found. Stay alert if it asks for anything unexpected.",
       "ph.becauseBad": "This might be a phishing email because…", "ph.becauseOk": "This looks like a legitimate email because…",
       "ph.alsoOk": "Signals in its favour", "ph.alsoBad": "Still worth a second look", "ph.score": "Risk score: {n}/100",
+      "ph.share": "Share it on the Scam Wall", "ph.shareP": "Got this message for real? Share it so others learn to spot it. Personal details are removed in your browser first.",
       "ph.next": "What to do next", "ph.n1": "Do not click links or open attachments in the message.", "ph.n2": "Open the organisation’s website by typing its address yourself, or call a number you already know.",
       "ph.n3": "Report the message to your email provider or your university’s IT team, then delete it.", "ph.n4": "If you already entered a password, change it now and turn on two-factor authentication.",
       "ph.found": "Found: {list}",
@@ -73,6 +74,7 @@
       "ph.vOkP": "Güclü fişinq əlaməti tapılmadı. Gözlənilməz bir şey tələb edirsə, yenə də diqqətli olun.",
       "ph.becauseBad": "Bu, fişinq məktubu ola bilər, çünki…", "ph.becauseOk": "Bu, həqiqi məktuba bənzəyir, çünki…",
       "ph.alsoOk": "Lehinə olan əlamətlər", "ph.alsoBad": "Yenə də bir daha baxmağa dəyər", "ph.score": "Risk balı: {n}/100",
+      "ph.share": "Fırıldaq divarında paylaş", "ph.shareP": "Bu mesajı həqiqətən almısınız? Başqaları da onu tanımağı öyrənsin deyə paylaşın. Şəxsi məlumatlar əvvəlcə brauzerinizdə silinir.",
       "ph.next": "Bundan sonra nə etməli", "ph.n1": "Mesajdakı keçidlərə klikləməyin və qoşmaları açmayın.", "ph.n2": "Təşkilatın saytını ünvanı özünüz yazaraq açın və ya artıq tanıdığınız nömrəyə zəng edin.",
       "ph.n3": "Mesaj barədə e-poçt xidmətinizə və ya universitetin İT komandasına məlumat verin, sonra silin.", "ph.n4": "Əgər artıq parol daxil etmisinizsə, onu indi dəyişin və iki faktorlu autentifikasiyanı aktiv edin.",
       "ph.found": "Tapıldı: {list}",
@@ -278,10 +280,19 @@
         e(SS.t(v === "bad" ? "ph.vBadP" : v === "warn" ? "ph.vWarnP" : "ph.vOkP")) + "</p></div></div>" +
       '<div style="margin:14px 0 18px"><div class="row between small"><span class="dim">' + e(SS.t("ph.score", { n: r.score })) + '</span></div><div class="meter" style="margin-top:6px"><div style="width:' + Math.max(r.score, 4) +
         "%;background:var(--" + (v === "bad" ? "coral" : v === "warn" ? "sun" : "mint") + ')"></div></div></div>' +
-      '<div class="notice" style="margin-bottom:18px"><span>ℹ️</span><span>' + e(SS.t("ph.disclaimer")) + "</span></div>" + body;
+      '<div class="notice" style="margin-bottom:18px"><span>ℹ️</span><span>' + e(SS.t("ph.disclaimer")) + "</span></div>" + body +
+      (v === "ok" ? "" : '<div class="notice info" style="margin-top:20px;align-items:center"><span aria-hidden="true">🧱</span><span class="grow small">' + e(SS.t("ph.shareP")) +
+        '</span><button class="btn sm" type="button" id="ph-share">' + e(SS.t("ph.share")) + "</button></div>");
   }
   function run() { lastText = mail.value; renderResult(); if (window.innerWidth < 880) result.scrollIntoView({ block: "start" }); }
   $("ph-run").addEventListener("click", run);
+  /* Hand the text to the Scam Wall through sessionStorage (never the URL: it
+     can hold personal details). scam-wall.js reads it once and deletes it. */
+  result.addEventListener("click", function (ev) {
+    if (!ev.target.closest("#ph-share") || lastText === null) return;
+    try { sessionStorage.setItem("ss-scam-draft", lastText.slice(0, 20000)); } catch (x) {}
+    location.href = "scam-wall.html#submit";
+  });
   $("ph-clear").addEventListener("click", function () { mail.value = ""; lastText = null; renderResult(); $("preview").hidden = true; $("ocr-status").hidden = true; });
 
   var SAMPLES = {
