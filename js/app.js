@@ -252,8 +252,10 @@
   var SECURITY_LINK = { href: "security.html", key: "nav.security", page: "security" };
   var LINKS = [
     { href: "dashboard.html", key: "nav.home", page: "dashboard" },
-    { href: "modules.html", key: "nav.learn", page: "learn", also: ["term"] },
-    { href: "roadmaps.html", key: "nav.roadmaps", page: "roadmaps" },
+    { key: "nav.learn", pages: ["learn", "term", "roadmaps"], menu: [
+      { href: "modules.html", key: "nav.terms", ico: "📖", page: "learn", also: ["term"] },
+      { href: "roadmaps.html", key: "nav.roadmaps", ico: "🗺️", page: "roadmaps" }
+    ] },
     { key: "nav.tools", pages: ["password", "phishing", "tools", "cipher", "reveals", "subnet"], menu: [
       { href: "password-checker.html", key: "nav.password", ico: "🔑", page: "password" },
       { href: "phishing-checker.html", key: "nav.phishing", ico: "🎣", page: "phishing" },
@@ -277,7 +279,7 @@
       var current = l.pages.indexOf(page) !== -1;
       return '<div class="nav-drop' + (current ? " current" : "") + '"><button type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="' + l.key + '"></span></button>' +
         '<div class="nav-menu" role="menu">' + l.menu.map(function (m) {
-          return '<a role="menuitem" href="' + m.href + '"' + (m.page === page ? ' aria-current="page"' : "") + '><span class="ico" aria-hidden="true">' + m.ico + '</span><span data-i18n="' + m.key + '"></span></a>';
+          return '<a role="menuitem" href="' + m.href + '"' + (m.page === page || (m.also && m.also.indexOf(page) !== -1) ? ' aria-current="page"' : "") + '><span class="ico" aria-hidden="true">' + m.ico + '</span><span data-i18n="' + m.key + '"></span></a>';
         }).join("") + "</div></div>";
     }
     var on = l.page === page || (l.also && l.also.indexOf(page) !== -1);
