@@ -38,6 +38,7 @@
                 <button class="tab" type="button" role="tab" data-tab="users" aria-selected="false">👥 <span data-i18n="adm.tabUsers">Users</span></button>
                 <button class="tab" type="button" role="tab" data-tab="items" aria-selected="false">🎁 <span data-i18n="adm.tabItems">Items</span></button>
                 <button class="tab" type="button" role="tab" data-tab="walkthroughs" aria-selected="false">📡 <span data-i18n="adm.tabWalk">Walkthroughs</span></button>
+                <button class="tab" type="button" role="tab" data-tab="scenarios" aria-selected="false">🧭 <span data-i18n="adm.tabScen">Scenarios</span></button>
             </div>
 
             <section class="section tab-panel" id="tab-topics">
@@ -141,6 +142,30 @@
                 </div>
                 <div class="table-wrap"><table class="data"><thead><tr><th data-i18n="adm.wt.colWalk">Walkthrough</th><th data-i18n="adm.wt.colTrack">Roadmap track</th><th data-i18n="adm.wt.colSteps">Steps</th><th data-i18n="adm.wt.colStatus">Status</th><th></th></tr></thead><tbody id="rows-walk"></tbody></table></div>
             </section>
+
+            <!-- "What Would You Do?" scenarios (Task 9). Filled by js/admin-scenarios.js. -->
+            <section class="section tab-panel" id="tab-scenarios" hidden>
+                <h2 style="margin:0 0 6px" data-i18n="adm.tabScen">Scenarios</h2>
+                <p class="dim small" data-i18n="adm.sc.p">Branching "What would you do?" stories shown on the Scenarios page. Import them as JSON; a scenario with the same slug is updated.</p>
+                <div id="sc-adm-alert"></div>
+                <div class="panel" style="margin-bottom:22px">
+                    <h3 style="margin-top:0" data-i18n="adm.sc.importH">Import scenarios (JSON)</h3>
+                    <div class="row" style="margin-bottom:10px">
+                        <button class="btn ghost sm" type="button" id="sc-file-btn">📎 <span data-i18n="adm.sc.choose">Choose a .json file</span></button>
+                        <input type="file" id="sc-file" accept=".json,application/json" hidden>
+                        <button class="btn ghost sm" type="button" id="sc-sample">📦 <span data-i18n="adm.sc.loadSample">Load the 3 starter scenarios</span></button>
+                        <span class="small dim" id="sc-file-name"></span>
+                    </div>
+                    <label for="sc-text" class="sr-only" data-i18n="adm.sc.importH">Import scenarios (JSON)</label>
+                    <textarea id="sc-text" class="mono" spellcheck="false" style="min-height:220px;font-size:.84rem" data-i18n-ph="adm.sc.ph" placeholder='{ "scenarios": [ … ] }'></textarea>
+                    <div class="row" style="margin-top:10px">
+                        <button class="btn ghost" type="button" id="sc-check" data-i18n="adm.sc.check">Check</button>
+                        <button class="btn" type="button" id="sc-import" disabled data-i18n="adm.sc.import">Import</button>
+                    </div>
+                    <div id="sc-report" aria-live="polite" style="margin-top:12px"></div>
+                </div>
+                <div class="table-wrap"><table class="data"><thead><tr><th data-i18n="adm.sc.colScen">Scenario</th><th data-i18n="adm.sc.colTopic">Topic</th><th data-i18n="adm.sc.colEnds">Endings</th><th data-i18n="adm.sc.colStatus">Status</th><th></th></tr></thead><tbody id="rows-scen"></tbody></table></div>
+            </section>
         </div>
     </main>
 
@@ -195,5 +220,6 @@
     <script src="js/progress.js"></script>
     <script src="js/admin-items.js"></script>
     <script src="js/admin-walkthroughs.js"></script>
+    <script src="js/admin-scenarios.js"></script>
 </body>
 </html>
