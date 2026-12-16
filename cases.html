@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log Detective | SyntaxSec</title>
+    <meta name="description" content="Log Detective: investigate fake log files, find the attacker and name the MITRE ATT&amp;CK technique.">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+    <script>
+        /* Apply the saved theme and language before first paint (no flash, no reload needed later). */
+        (function () {
+            var d = document.documentElement;
+            try {
+                d.setAttribute('data-theme', localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
+                d.lang = localStorage.getItem('lang') === 'az' ? 'az' : 'en';
+                d.classList.add('auth-pending');
+            } catch (e) { d.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="cases" data-access="user" data-title="cs.title">
+    <main>
+        <div class="wrap">
+            <section class="page-head">
+                <h1 data-i18n="cs.h1">Log Detective</h1>
+                <p class="lead" data-i18n="cs.lead">Read a fake log file, collect evidence and answer the investigator's questions. Every log here is made up, and every IP address comes from ranges reserved for examples.</p>
+            </section>
+
+            <p class="form-msg bad" id="cs-err" role="alert"></p>
+
+            <!-- List of cases -->
+            <section class="section" id="cs-list-view">
+                <div class="grid two" id="cs-list"><p class="dim" data-i18n="cs.loading">Loading…</p></div>
+            </section>
+
+            <!-- One case -->
+            <section class="section" id="cs-case" hidden>
+                <p><a href="#" id="cs-back">← <span data-i18n="cs.all">All cases</span></a></p>
+                <div class="row between cs-head">
+                    <h2 id="cs-title" tabindex="-1"></h2>
+                    <span id="cs-badges"></span>
+                </div>
+                <p id="cs-brief" class="cs-brief"></p>
+                <div class="cs-layout">
+                    <div class="cs-log-wrap">
+                        <div class="cs-toolbar">
+                            <label for="cs-filter" class="sr-only" data-i18n="cs.filter">Filter the log</label>
+                            <input type="search" id="cs-filter" autocomplete="off" spellcheck="false" data-i18n-ph="cs.filterPh" placeholder="Filter lines, e.g. Failed password">
+                            <button class="btn sm" type="button" id="cs-mark" disabled>📌 <span data-i18n="cs.mark">Mark as evidence</span></button>
+                        </div>
+                        <p class="small dim cs-count" id="cs-count" aria-live="polite"></p>
+                        <div class="cs-log" id="cs-log" role="listbox" aria-multiselectable="true" tabindex="0"></div>
+                        <p class="small dim" data-i18n="cs.logHelp">Click a line (or use ↑/↓ and Space) to select it, then press 📌 to keep it as evidence.</p>
+                    </div>
+                    <aside class="panel cs-side">
+                        <h3 data-i18n="cs.evidence">Evidence</h3>
+                        <ol class="cs-evidence" id="cs-evidence"></ol>
+                        <form id="cs-form" novalidate>
+                            <h3 data-i18n="cs.questions">Questions</h3>
+                            <div id="cs-questions"></div>
+                            <button class="btn" type="submit" id="cs-submit" data-i18n="cs.check">Check my answers</button>
+                            <div id="cs-result" aria-live="polite"></div>
+                        </form>
+                        <div id="cs-mitre"></div>
+                    </aside>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- Pinned version + SRI fingerprint. To update: change the version AND the integrity hash together, or the browser will refuse the file. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="script.js"></script>
+        <script src="js/cases.js"></script>
+</body>
+</html>

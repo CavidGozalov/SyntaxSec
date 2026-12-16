@@ -942,3 +942,43 @@ ol.brute li.best { background: var(--mint-soft); outline: 2px solid var(--mint);
 .ms-done { padding: 16px; border-radius: 12px; border: 1.5px solid var(--mint); background: var(--mint-soft); }
 .ms-done h4 { margin: 0 0 6px; }
 @media (prefers-reduced-motion: reduce) { .ms-steps li, .ms-task { transition: none; } }
+
+/* ---------- Task 11: Log Detective ---------- */
+.cs-head h2 { margin: 0; }
+.cs-brief { max-width: 80ch; }
+.cs-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+@media (max-width: 960px) { .cs-layout { grid-template-columns: minmax(0, 1fr); } }
+.cs-toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.cs-toolbar input { flex: 1; min-width: 0; }
+.cs-count { margin: 0 0 6px; }
+.cs-log { background: #0c1222; color: #d7e3f4; border: 1px solid #1f2b45; border-radius: 14px; font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .8rem; line-height: 1.55; max-height: 520px; overflow: auto; padding: 8px 0; overscroll-behavior: contain; }
+.cs-log:focus-visible { outline: 2px solid #5b8cff; outline-offset: 2px; }
+.cs-line { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); gap: 10px; padding: 1px 12px 1px 0; cursor: pointer; border-left: 3px solid transparent; }
+.cs-line:hover { background: #16203a; }
+.cs-line .n { color: #6f7f9c; text-align: right; user-select: none; }
+.cs-line .t { white-space: pre-wrap; word-break: break-all; }
+.cs-line.sel { background: #1c2d55; border-left-color: #5b8cff; }
+.cs-line.cur { outline: 1px dashed #8fb4ff; outline-offset: -1px; }
+.cs-line.ev .n::before { content: "📌"; font-size: .7rem; margin-right: 2px; }
+.cs-line mark { background: #f5c24266; color: inherit; border-radius: 3px; }
+.cs-side h3 { margin: 0 0 8px; }
+.cs-evidence { margin: 0 0 18px; padding-left: 0; list-style: none; display: grid; gap: 6px; font-size: .78rem; }
+.cs-evidence li { display: flex; gap: 6px; align-items: flex-start; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
+.cs-evidence code { flex: 1; min-width: 0; white-space: pre-wrap; word-break: break-all; font-family: "JetBrains Mono", ui-monospace, monospace; }
+.cs-evidence button { flex: none; background: none; border: 0; cursor: pointer; color: var(--dim); font-size: .9rem; padding: 0 2px; }
+.cs-q { margin-bottom: 14px; }
+.cs-q > label, .cs-q legend { font-weight: 600; display: block; margin-bottom: 6px; font-size: .92rem; }
+.cs-q fieldset { border: 0; padding: 0; margin: 0; }
+.cs-q .opts { display: grid; gap: 6px; }
+.cs-q .opts label { display: flex; gap: 8px; align-items: flex-start; font-size: .88rem; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.cs-q .opts label:has(input:checked) { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, transparent); }
+.cs-q input[type="text"] { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.cs-q .mark { font-size: .82rem; font-weight: 700; margin-top: 4px; }
+.cs-q .mark.ok { color: var(--mint); } .cs-q .mark.bad { color: var(--coral); }
+.cs-q details { font-size: .84rem; margin-top: 4px; }
+.cs-q summary { cursor: pointer; color: var(--primary); }
+#cs-result { margin-top: 12px; }
+.cs-solved { margin-top: 16px; padding: 14px; border-radius: 12px; border: 1.5px solid var(--mint); background: var(--mint-soft); }
+.cs-solved h4 { margin: 0 0 8px; }
+@media (max-width: 600px) { .cs-log { max-height: 420px; font-size: .74rem; } .cs-line { grid-template-columns: 2.6em minmax(0, 1fr); gap: 6px; } }

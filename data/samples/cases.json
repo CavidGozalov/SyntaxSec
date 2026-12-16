@@ -1,0 +1,432 @@
+{
+  "cases": [
+    {
+      "slug": "ssh-password-spray",
+      "icon": "🔐",
+      "difficulty": "easy",
+      "sort_order": 1,
+      "title_en": "Night shift on the mail server",
+      "title_az": "Poçt serverində gecə növbəsi",
+      "brief_en": "The monitoring system flagged unusual SSH activity on mail01 last night. Read auth.log and find out who was trying to get in, how they did it, and whether it worked.",
+      "brief_az": "Monitorinq sistemi dünən gecə mail01 serverində qeyri-adi SSH fəaliyyəti aşkar edib. auth.log faylını oxuyun və kimin içəri girməyə çalışdığını, bunu necə etdiyini və alınıb-alınmadığını tapın.",
+      "log_name": "/var/log/auth.log",
+      "log_text": "Dec 15 23:58:10 mail01 sshd[2101]: Accepted publickey for kamran from 10.20.0.15 port 50122 ssh2\nDec 15 23:59:02 mail01 sshd[2101]: pam_unix(sshd:session): session closed for user kamran\nDec 15 00:30:00 mail01 CRON[2190]: (root) CMD (/usr/local/bin/mail-queue-check)\nDec 15 01:04:41 mail01 sshd[2240]: Failed password for kamran from 10.20.0.15 port 50410 ssh2\nDec 15 01:04:49 mail01 sshd[2240]: Accepted password for kamran from 10.20.0.15 port 50410 ssh2\nDec 15 01:12:03 mail01 sshd[2302]: Failed password for invalid user admin from 198.51.100.23 port 41000 ssh2\nDec 15 01:12:10 mail01 sshd[2304]: Failed password for invalid user test from 198.51.100.23 port 41013 ssh2\nDec 15 01:12:17 mail01 sshd[2306]: Failed password for invalid user oracle from 198.51.100.23 port 41026 ssh2\nDec 15 01:12:24 mail01 sshd[2308]: Failed password for invalid user ubuntu from 198.51.100.23 port 41039 ssh2\nDec 15 01:12:31 mail01 sshd[2310]: Failed password for postgres from 198.51.100.23 port 41052 ssh2\nDec 15 01:12:38 mail01 sshd[2312]: Failed password for git from 198.51.100.23 port 41065 ssh2\nDec 15 01:12:45 mail01 sshd[2314]: Failed password for support from 198.51.100.23 port 41078 ssh2\nDec 15 01:12:52 mail01 sshd[2316]: Failed password for backup from 198.51.100.23 port 41091 ssh2\nDec 15 01:12:59 mail01 sshd[2318]: Failed password for invalid user jenkins from 198.51.100.23 port 41104 ssh2\nDec 15 01:13:06 mail01 sshd[2320]: Failed password for invalid user ftpuser from 198.51.100.23 port 41117 ssh2\nDec 15 01:13:13 mail01 sshd[2322]: Failed password for www-data from 198.51.100.23 port 41130 ssh2\nDec 15 01:13:20 mail01 sshd[2324]: Failed password for deploy from 198.51.100.23 port 41143 ssh2\nDec 15 01:14:02 mail01 sshd[2330]: Received disconnect from 198.51.100.23 port 41160:11: Bye Bye [preauth]\nDec 15 01:20:15 mail01 sshd[2341]: Failed password for root from 192.0.2.140 port 33210 ssh2\nDec 15 01:41:05 mail01 sshd[2380]: Failed password for invalid user admin from 198.51.100.23 port 42000 ssh2\nDec 15 01:41:13 mail01 sshd[2382]: Failed password for invalid user test from 198.51.100.23 port 42011 ssh2\nDec 15 01:41:21 mail01 sshd[2384]: Failed password for invalid user oracle from 198.51.100.23 port 42022 ssh2\nDec 15 01:41:29 mail01 sshd[2386]: Failed password for invalid user ubuntu from 198.51.100.23 port 42033 ssh2\nDec 15 01:41:37 mail01 sshd[2388]: Failed password for postgres from 198.51.100.23 port 42044 ssh2\nDec 15 01:41:45 mail01 sshd[2390]: Failed password for git from 198.51.100.23 port 42055 ssh2\nDec 15 01:41:53 mail01 sshd[2392]: Failed password for support from 198.51.100.23 port 42066 ssh2\nDec 15 01:42:01 mail01 sshd[2394]: Failed password for backup from 198.51.100.23 port 42077 ssh2\nDec 15 01:42:09 mail01 sshd[2396]: Failed password for invalid user jenkins from 198.51.100.23 port 42088 ssh2\nDec 15 01:42:17 mail01 sshd[2398]: Failed password for invalid user ftpuser from 198.51.100.23 port 42099 ssh2\nDec 15 01:42:25 mail01 sshd[2400]: Failed password for www-data from 198.51.100.23 port 42110 ssh2\nDec 15 01:42:33 mail01 sshd[2412]: Accepted password for deploy from 198.51.100.23 port 42177 ssh2\nDec 15 01:43:30 mail01 sshd[2412]: pam_unix(sshd:session): session opened for user deploy(uid=1004) by (uid=0)\nDec 15 01:44:12 mail01 sudo:   deploy : user NOT in sudoers ; TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/bash\nDec 15 01:46:55 mail01 sshd[2412]: Received disconnect from 198.51.100.23 port 42177:11: disconnected by user\nDec 15 07:58:21 mail01 sshd[2502]: Accepted publickey for kamran from 10.20.0.15 port 51001 ssh2",
+      "mitre_ids": [
+        "T1110.003",
+        "T1110",
+        "T1021.004"
+      ],
+      "questions": [
+        {
+          "id": "ip",
+          "type": "text",
+          "placeholder": "0.0.0.0",
+          "prompt": {
+            "en": "Which IP address was trying many accounts?",
+            "az": "Hansı IP ünvanı çoxlu hesabı yoxlayırdı?"
+          },
+          "hint": {
+            "en": "Type \"Failed password\" in the filter box and look at the address after \"from\".",
+            "az": "Filtr qutusuna \"Failed password\" yazın və \"from\" sözündən sonrakı ünvana baxın."
+          },
+          "answer": {
+            "salt": "a8322ec1471b9a34",
+            "hashes": [
+              "cc34745a7ac408cda145b303bc8e3fee02eb480911411744e7f547477322cc49"
+            ]
+          }
+        },
+        {
+          "id": "start",
+          "type": "text",
+          "placeholder": "hh:mm:ss",
+          "prompt": {
+            "en": "At what time did that IP make its FIRST attempt?",
+            "az": "Bu IP İLK cəhdini saat neçədə edib?"
+          },
+          "hint": {
+            "en": "Filter by the IP address. The first matching line is the earliest.",
+            "az": "IP ünvanına görə filtrləyin. Uyğun gələn ilk sətir ən erkənidir."
+          },
+          "answer": {
+            "salt": "507654ece10ec4cf",
+            "hashes": [
+              "a269c628f5070c8d37c76face0e4711f9968fb756f46626fe8a46aa06d8359bc",
+              "96510305391e4a9b3008aeda73ed3966e8300c37a1d93ebc0bef923f5f1929a7"
+            ]
+          }
+        },
+        {
+          "id": "account",
+          "type": "text",
+          "placeholder": "username",
+          "prompt": {
+            "en": "Which account did the attacker get into?",
+            "az": "Hücumçu hansı hesaba daxil ola bildi?"
+          },
+          "hint": {
+            "en": "Successful logins say \"Accepted\".",
+            "az": "Uğurlu girişlərdə \"Accepted\" yazılır."
+          },
+          "answer": {
+            "salt": "3479129d68a04724",
+            "hashes": [
+              "cb0e632e92cff6fc9f4c617faa6d0557ff3246ac2584f2b85af4640b4098fd53"
+            ]
+          }
+        },
+        {
+          "id": "technique",
+          "type": "choice",
+          "prompt": {
+            "en": "Which MITRE ATT&CK technique matches this attack best?",
+            "az": "Bu hücuma ən çox hansı MITRE ATT&CK texnikası uyğundur?"
+          },
+          "hint": {
+            "en": "Did they try many passwords on one account, or a few passwords on many accounts?",
+            "az": "Bir hesabda çoxlu parol yoxlayıblar, yoxsa çoxlu hesabda bir neçə parol?"
+          },
+          "options": [
+            {
+              "id": "t1110-001",
+              "label": {
+                "en": "T1110.001 Password Guessing (many passwords, one account)",
+                "az": "T1110.001 Parol təxmini (bir hesab, çoxlu parol)"
+              }
+            },
+            {
+              "id": "t1110-003",
+              "label": {
+                "en": "T1110.003 Password Spraying (few passwords, many accounts)",
+                "az": "T1110.003 Parol çiləmə (çoxlu hesab, az parol)"
+              }
+            },
+            {
+              "id": "t1110-004",
+              "label": {
+                "en": "T1110.004 Credential Stuffing (leaked username+password pairs)",
+                "az": "T1110.004 Credential stuffing (sızmış istifadəçi adı+parol cütləri)"
+              }
+            },
+            {
+              "id": "t1190",
+              "label": {
+                "en": "T1190 Exploit Public-Facing Application",
+                "az": "T1190 İctimai tətbiqin zəifliyindən istifadə"
+              }
+            }
+          ],
+          "answer": {
+            "salt": "9f5c32508d3e4432",
+            "hashes": [
+              "940469a2ee08f7f34d8f78d03022ebcfe97c9483ee589cf94e844c587981df9b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "web-directory-scan",
+      "icon": "🕸️",
+      "difficulty": "medium",
+      "sort_order": 2,
+      "title_en": "Knock, knock, who's scanning?",
+      "title_az": "Tıq-tıq, kim skan edir?",
+      "brief_en": "The online shop shop.example got a burst of strange requests in the afternoon. Read the web server's access log: each line is one request (IP, time, page, status code, size, referrer, browser). 200 = found, 403 = forbidden, 404 = not found.",
+      "brief_az": "shop.example onlayn mağazası günortadan sonra qəribə sorğular dalğası alıb. Veb serverin giriş jurnalını oxuyun: hər sətir bir sorğudur (IP, vaxt, səhifə, status kodu, ölçü, referrer, brauzer). 200 = tapıldı, 403 = qadağandır, 404 = tapılmadı.",
+      "log_name": "/var/log/nginx/access.log",
+      "log_text": "203.0.113.61 - - [15/Dec/2026:14:02:11 +0400] \"GET / HTTP/1.1\" 200 5120 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"\n203.0.113.61 - - [15/Dec/2026:14:02:12 +0400] \"GET /css/site.css HTTP/1.1\" 200 8840 \"https://shop.example/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"\n203.0.113.61 - - [15/Dec/2026:14:02:12 +0400] \"GET /img/logo.png HTTP/1.1\" 200 14211 \"https://shop.example/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"\n198.51.100.90 - - [15/Dec/2026:14:03:40 +0400] \"GET /products?page=2 HTTP/1.1\" 200 7311 \"https://shop.example/\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"\n198.51.100.90 - - [15/Dec/2026:14:03:58 +0400] \"GET /products/42 HTTP/1.1\" 200 6020 \"https://shop.example/products?page=2\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"\n192.0.2.77 - - [15/Dec/2026:14:05:10 +0400] \"GET /admin HTTP/1.1\" 404 196 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:12 +0400] \"GET /administrator HTTP/1.1\" 404 196 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:14 +0400] \"GET /login HTTP/1.1\" 200 3310 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:16 +0400] \"GET /wp-login.php HTTP/1.1\" 404 196 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:18 +0400] \"GET /wp-admin/ HTTP/1.1\" 404 196 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:20 +0400] \"GET /.git/HEAD HTTP/1.1\" 404 196 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:22 +0400] \"GET /.env HTTP/1.1\" 404 196 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:24 +0400] \"GET /config.php HTTP/1.1\" 404 196 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:26 +0400] \"GET /config.php.bak HTTP/1.1\" 404 196 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:28 +0400] \"GET /backup HTTP/1.1\" 404 196 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:30 +0400] \"GET /backup.tar.gz HTTP/1.1\" 404 196 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:32 +0400] \"GET /backup.zip HTTP/1.1\" 200 48213990 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:34 +0400] \"GET /db.sql HTTP/1.1\" 404 196 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:36 +0400] \"GET /phpmyadmin/ HTTP/1.1\" 404 196 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:38 +0400] \"GET /server-status HTTP/1.1\" 403 199 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:40 +0400] \"GET /uploads/ HTTP/1.1\" 403 199 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:42 +0400] \"GET /test HTTP/1.1\" 404 196 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:44 +0400] \"GET /old HTTP/1.1\" 404 196 \"-\" \"gobuster/3.6\"\n192.0.2.77 - - [15/Dec/2026:14:05:46 +0400] \"GET /api HTTP/1.1\" 404 196 \"-\" \"gobuster/3.6\"\n203.0.113.61 - - [15/Dec/2026:14:06:20 +0400] \"POST /cart/add HTTP/1.1\" 302 0 \"https://shop.example/products/42\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"\n192.0.2.77 - - [15/Dec/2026:14:07:31 +0400] \"GET /backup.zip HTTP/1.1\" 200 48213990 \"-\" \"curl/8.5.0\"\n198.51.100.90 - - [15/Dec/2026:14:08:02 +0400] \"GET /contact HTTP/1.1\" 200 4410 \"https://shop.example/products/42\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"\n203.0.113.61 - - [15/Dec/2026:14:09:15 +0400] \"GET /checkout HTTP/1.1\" 200 9122 \"https://shop.example/cart\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "mitre_ids": [
+        "T1595.003",
+        "T1595",
+        "T1083"
+      ],
+      "questions": [
+        {
+          "id": "ip",
+          "type": "text",
+          "placeholder": "0.0.0.0",
+          "prompt": {
+            "en": "Which IP address scanned the website?",
+            "az": "Hansı IP ünvanı vebsaytı skan edib?"
+          },
+          "hint": {
+            "en": "Look for one address asking for many pages that don't exist (status 404), very fast.",
+            "az": "Mövcud olmayan çoxlu səhifəni (status 404) çox sürətlə istəyən bir ünvan axtarın."
+          },
+          "answer": {
+            "salt": "2cffc8c3597b5037",
+            "hashes": [
+              "000993fc2c855add2724ac41d73406039c5e5e343aaf42f11f5d8d56ca3d49ca"
+            ]
+          }
+        },
+        {
+          "id": "tool",
+          "type": "text",
+          "placeholder": "tool name",
+          "prompt": {
+            "en": "Which scanning tool did they use? (Hint: the last part of each line.)",
+            "az": "Hansı skan alətindən istifadə ediblər? (İpucu: hər sətrin son hissəsi.)"
+          },
+          "hint": {
+            "en": "The last quoted part of a line is the User-Agent: the program that sent the request.",
+            "az": "Sətrin dırnaq içindəki son hissəsi User-Agent-dir: sorğunu göndərən proqram."
+          },
+          "answer": {
+            "salt": "b132921e930b0fb0",
+            "hashes": [
+              "e5a2566e92e53d20e806cbbbc2cf56792489a33b087d1828073f051676ac517a",
+              "bb8d667684711583528d398e12d49914fc154d568f40d6f00eb3a8127d537c9d",
+              "804fae83c01caee2ed7abd73fc70b6069209d4ce86b456e6ac9bfbab14787fa3"
+            ]
+          }
+        },
+        {
+          "id": "count404",
+          "type": "text",
+          "placeholder": "0",
+          "prompt": {
+            "en": "How many of the scanner's requests got 404 Not Found?",
+            "az": "Skanerin neçə sorğusu 404 Not Found cavabı alıb?"
+          },
+          "hint": {
+            "en": "Type \" 404 \" (with spaces) in the filter box and check the lines all come from the scanner. The counter above the log shows how many lines match.",
+            "az": "Filtr qutusuna \" 404 \" (boşluqlarla) yazın və sətirlərin hamısının skanerdən gəldiyini yoxlayın. Jurnalın üstündəki sayğac neçə sətrin uyğun gəldiyini göstərir."
+          },
+          "answer": {
+            "salt": "77bb2f3ef3ad5c20",
+            "hashes": [
+              "fd5d81787d00f2e777383e94c1d3d1d5308a4b05667aacb09be8f4405a922f56"
+            ]
+          }
+        },
+        {
+          "id": "found",
+          "type": "text",
+          "placeholder": "/path",
+          "prompt": {
+            "en": "The scanner found one interesting FILE (status 200), and later downloaded it. Which path?",
+            "az": "Skaner maraqlı bir FAYL tapıb (status 200) və sonra onu yükləyib. Hansı yol?"
+          },
+          "hint": {
+            "en": "Look at the 200 lines from the scanner. One is a normal page; the other is huge (look at the size).",
+            "az": "Skanerdən gələn 200 sətirlərinə baxın. Biri adi səhifədir, digəri isə çox böyükdür (ölçüyə baxın)."
+          },
+          "answer": {
+            "salt": "2d43cc49b54e9f4e",
+            "hashes": [
+              "67f0d2f40125074c20d32a115fca9a6052c755606071118321edbaa001f391c9",
+              "9c47e5b110b7388dab606aea04834c65786e549214294a315cce10ba9153d966"
+            ]
+          }
+        },
+        {
+          "id": "technique",
+          "type": "choice",
+          "prompt": {
+            "en": "Which MITRE ATT&CK technique is this?",
+            "az": "Bu, hansı MITRE ATT&CK texnikasıdır?"
+          },
+          "hint": {
+            "en": "The tool tries names from a list to see which ones exist.",
+            "az": "Alət hansıların mövcud olduğunu görmək üçün siyahıdakı adları yoxlayır."
+          },
+          "options": [
+            {
+              "id": "t1110",
+              "label": {
+                "en": "T1110 Brute Force",
+                "az": "T1110 Brute Force (kobud güc)"
+              }
+            },
+            {
+              "id": "t1595-003",
+              "label": {
+                "en": "T1595.003 Wordlist Scanning",
+                "az": "T1595.003 Söz siyahısı ilə skan"
+              }
+            },
+            {
+              "id": "t1190",
+              "label": {
+                "en": "T1190 Exploit Public-Facing Application",
+                "az": "T1190 İctimai tətbiqin zəifliyindən istifadə"
+              }
+            },
+            {
+              "id": "t1566",
+              "label": {
+                "en": "T1566 Phishing",
+                "az": "T1566 Fişinq"
+              }
+            }
+          ],
+          "answer": {
+            "salt": "8dcd39e414df6d39",
+            "hashes": [
+              "014a7e1386e9231bde93112d7772a7520777c399d85a1d497385648730bb80c0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "login-from-new-country",
+      "icon": "🌍",
+      "difficulty": "medium",
+      "sort_order": 3,
+      "title_en": "A login from far away",
+      "title_az": "Uzaqdan gələn giriş",
+      "brief_en": "Nigar from the finance team says some emails she expected never arrived. Here is the sign-in log of the company mail service for the last few days. Nigar works in Baku and was asleep at night.",
+      "brief_az": "Maliyyə komandasından Nigar gözlədiyi bəzi məktubların heç gəlmədiyini deyir. Budur şirkət poçt xidmətinin son bir neçə günün giriş jurnalı. Nigar Bakıda işləyir və gecə yatmışdı.",
+      "log_name": "signin-log.csv",
+      "log_text": "time,user,ip,country,city,app,device,result\n2026-12-09T08:51:12Z,nigar.h@corp.example,192.0.2.10,AZ,Baku,Mail,Windows/Chrome,Success\n2026-12-09T09:02:40Z,elvin.m@corp.example,192.0.2.10,AZ,Baku,Mail,Windows/Edge,Success\n2026-12-10T08:47:55Z,nigar.h@corp.example,192.0.2.10,AZ,Baku,Mail,Windows/Chrome,Success\n2026-12-10T13:15:21Z,nigar.h@corp.example,198.51.100.14,AZ,Ganja,Mail,Android/App,Success\n2026-12-11T08:49:03Z,nigar.h@corp.example,192.0.2.10,AZ,Baku,Mail,Windows/Chrome,Success\n2026-12-11T10:20:44Z,elvin.m@corp.example,192.0.2.10,AZ,Baku,Files,Windows/Edge,Success\n2026-12-11T19:33:10Z,nigar.h@corp.example,192.0.2.10,AZ,Baku,Mail,Windows/Chrome,Success\n2026-12-11T21:05:37Z,elvin.m@corp.example,203.0.113.58,TR,Istanbul,Mail,iOS/App,Failure: wrong password\n2026-12-11T21:05:59Z,elvin.m@corp.example,203.0.113.58,TR,Istanbul,Mail,iOS/App,Success\n2026-12-12T03:47:12Z,nigar.h@corp.example,203.0.113.200,BR,Sao Paulo,Mail,Linux/python-requests,Success\n2026-12-12T03:48:05Z,nigar.h@corp.example,203.0.113.200,BR,Sao Paulo,Mail.Rules,Linux/python-requests,Success: New inbox rule 'sync' forward all mail to archive.box77@mail.example\n2026-12-12T03:49:40Z,nigar.h@corp.example,203.0.113.200,BR,Sao Paulo,Mail.Search,Linux/python-requests,Success: search 'invoice OR payment OR iban'\n2026-12-12T08:52:30Z,nigar.h@corp.example,192.0.2.10,AZ,Baku,Mail,Windows/Chrome,Success\n2026-12-12T09:10:02Z,elvin.m@corp.example,192.0.2.10,AZ,Baku,Mail,Windows/Edge,Success",
+      "mitre_ids": [
+        "T1078",
+        "T1114.003",
+        "T1566"
+      ],
+      "questions": [
+        {
+          "id": "time",
+          "type": "text",
+          "placeholder": "hh:mm:ss",
+          "prompt": {
+            "en": "At what time (UTC) was Nigar's account used from an unusual place?",
+            "az": "Nigarın hesabı qeyri-adi yerdən saat neçədə (UTC) istifadə olunub?"
+          },
+          "hint": {
+            "en": "Filter by her username and compare the countries and devices.",
+            "az": "Onun istifadəçi adına görə filtrləyin və ölkələri və cihazları müqayisə edin."
+          },
+          "answer": {
+            "salt": "74cb973637b268b0",
+            "hashes": [
+              "a547b1148adf50f589306a059ef33221c6e0f506c494010074bbc4a9268f10f1",
+              "d537c270904df6501d244101dd19e451fb6a7fd7b1294f0d997004b609827b42"
+            ]
+          }
+        },
+        {
+          "id": "country",
+          "type": "text",
+          "placeholder": "country",
+          "prompt": {
+            "en": "From which country? (name or 2-letter code)",
+            "az": "Hansı ölkədən? (ad və ya 2 hərfli kod)"
+          },
+          "hint": {
+            "en": "The 4th column is the country code.",
+            "az": "4-cü sütun ölkə kodudur."
+          },
+          "answer": {
+            "salt": "3ca3e640e6d8143d",
+            "hashes": [
+              "c40f9327d2f406a9d86e4aed83026937469ff1116ccb6b034c4cc92e36f5115c",
+              "e98e638bb41469bc1b4c43bd3a16b87edd90aa26a443b9797257008a8fee10dd",
+              "a7a721243cf4c3737ae641a69a00daa03b692b80aad31faa906fc323b9100253",
+              "f06f817bddd8570b2284b599da8ea6096fd101d2e80ff5205e3b193f45d84511"
+            ]
+          }
+        },
+        {
+          "id": "action",
+          "type": "choice",
+          "prompt": {
+            "en": "What did the intruder do right after logging in?",
+            "az": "Müdaxiləçi daxil olduqdan dərhal sonra nə etdi?"
+          },
+          "hint": {
+            "en": "Look at the next lines from the same IP address.",
+            "az": "Eyni IP ünvanından gələn növbəti sətirlərə baxın."
+          },
+          "options": [
+            {
+              "id": "password",
+              "label": {
+                "en": "Changed Nigar's password",
+                "az": "Nigarın parolunu dəyişdi"
+              }
+            },
+            {
+              "id": "forward",
+              "label": {
+                "en": "Made a rule that forwards all her mail outside",
+                "az": "Bütün məktublarını kənara yönləndirən qayda yaratdı"
+              }
+            },
+            {
+              "id": "delete",
+              "label": {
+                "en": "Deleted her mailbox",
+                "az": "Poçt qutusunu sildi"
+              }
+            },
+            {
+              "id": "nothing",
+              "label": {
+                "en": "Nothing, just logged in",
+                "az": "Heç nə, sadəcə daxil oldu"
+              }
+            }
+          ],
+          "answer": {
+            "salt": "8441021b0aa8dbbe",
+            "hashes": [
+              "f00a4f1763f85ad99bec2aca51c9e9d84f05bc7105435a7481df8daf94322f46"
+            ]
+          }
+        },
+        {
+          "id": "technique",
+          "type": "choice",
+          "prompt": {
+            "en": "There are no failed logins before it. Which technique explains how they got in?",
+            "az": "Ondan əvvəl uğursuz giriş yoxdur. Onların necə daxil olduğunu hansı texnika izah edir?"
+          },
+          "hint": {
+            "en": "No guessing was needed: they already knew the right password, maybe from a phishing page.",
+            "az": "Təxmin etməyə ehtiyac olmayıb: onlar düzgün parolu artıq bilirdilər, bəlkə də fişinq səhifəsindən."
+          },
+          "options": [
+            {
+              "id": "t1110",
+              "label": {
+                "en": "T1110 Brute Force",
+                "az": "T1110 Brute Force (kobud güc)"
+              }
+            },
+            {
+              "id": "t1078",
+              "label": {
+                "en": "T1078 Valid Accounts (a real, stolen password)",
+                "az": "T1078 Etibarlı hesablar (oğurlanmış real parol)"
+              }
+            },
+            {
+              "id": "t1595",
+              "label": {
+                "en": "T1595 Active Scanning",
+                "az": "T1595 Aktiv skan"
+              }
+            },
+            {
+              "id": "t1190",
+              "label": {
+                "en": "T1190 Exploit Public-Facing Application",
+                "az": "T1190 İctimai tətbiqin zəifliyindən istifadə"
+              }
+            }
+          ],
+          "answer": {
+            "salt": "237f7214cff8c596",
+            "hashes": [
+              "c7329ec62c51c40e45c03a953d84a31823ccd8231d2ee319c83b521f063f4052"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

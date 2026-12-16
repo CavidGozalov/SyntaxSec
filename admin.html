@@ -40,6 +40,7 @@
                 <button class="tab" type="button" role="tab" data-tab="walkthroughs" aria-selected="false">📡 <span data-i18n="adm.tabWalk">Walkthroughs</span></button>
                 <button class="tab" type="button" role="tab" data-tab="scenarios" aria-selected="false">🧭 <span data-i18n="adm.tabScen">Scenarios</span></button>
                 <button class="tab" type="button" role="tab" data-tab="missions" aria-selected="false">🖥️ <span data-i18n="adm.tabMiss">Missions</span></button>
+                <button class="tab" type="button" role="tab" data-tab="cases" aria-selected="false">🔎 <span data-i18n="adm.tabCases">Cases</span></button>
             </div>
 
             <section class="section tab-panel" id="tab-topics">
@@ -191,6 +192,30 @@
                 </div>
                 <div class="table-wrap"><table class="data"><thead><tr><th data-i18n="adm.ms.colMiss">Mission</th><th data-i18n="adm.ms.colTopic">Topic</th><th data-i18n="adm.ms.colSteps">Steps</th><th data-i18n="adm.ms.colAnswers">Answers</th><th data-i18n="adm.ms.colStatus">Status</th><th></th></tr></thead><tbody id="rows-miss"></tbody></table></div>
             </section>
+            <!-- Log Detective cases (Task 11). Filled by js/admin-cases.js. -->
+            <section class="section tab-panel" id="tab-cases" hidden>
+                <h2 style="margin:0 0 6px" data-i18n="adm.tabCases">Cases</h2>
+                <p class="dim small" data-i18n="adm.cs.p">Log Detective cases. Import them as JSON; a case with the same slug is updated.</p>
+                <div id="cs-adm-alert"></div>
+                <div class="panel" style="margin-bottom:22px">
+                    <h3 style="margin-top:0" data-i18n="adm.cs.importH">Import cases (JSON)</h3>
+                    <p class="small dim" data-i18n="adm.cs.answersNote">Answers are never saved as text. Write them as "answers": ["…"] (for a choice question: the id of the right option) and your browser turns them into salted hashes before anything is sent, or reuse the "answer": {salt, hashes} from an earlier file.</p>
+                    <div class="row" style="margin-bottom:10px">
+                        <button class="btn ghost sm" type="button" id="cs-file-btn">📎 <span data-i18n="adm.cs.choose">Choose a .json file</span></button>
+                        <input type="file" id="cs-file" accept=".json,application/json" hidden>
+                        <button class="btn ghost sm" type="button" id="cs-sample">📦 <span data-i18n="adm.cs.loadSample">Load the 3 starter cases</span></button>
+                        <span class="small dim" id="cs-file-name"></span>
+                    </div>
+                    <label for="cs-text" class="sr-only" data-i18n="adm.cs.importH">Import cases (JSON)</label>
+                    <textarea id="cs-text" class="mono" spellcheck="false" style="min-height:220px;font-size:.84rem" data-i18n-ph="adm.cs.ph" placeholder='{ "cases": [ … ] }'></textarea>
+                    <div class="row" style="margin-top:10px">
+                        <button class="btn ghost" type="button" id="cs-check" data-i18n="adm.cs.check">Check</button>
+                        <button class="btn" type="button" id="cs-import" disabled data-i18n="adm.cs.import">Import</button>
+                    </div>
+                    <div id="cs-report" aria-live="polite" style="margin-top:12px"></div>
+                </div>
+                <div class="table-wrap"><table class="data"><thead><tr><th data-i18n="adm.cs.colCase">Case</th><th data-i18n="adm.cs.colQ">Questions</th><th data-i18n="adm.cs.colAnswers">Answers</th><th data-i18n="adm.cs.colStatus">Status</th><th></th></tr></thead><tbody id="rows-cases"></tbody></table></div>
+            </section>
         </div>
     </main>
 
@@ -247,5 +272,6 @@
     <script src="js/admin-walkthroughs.js"></script>
     <script src="js/admin-scenarios.js"></script>
     <script src="js/admin-missions.js"></script>
+    <script src="js/admin-cases.js"></script>
 </body>
 </html>
