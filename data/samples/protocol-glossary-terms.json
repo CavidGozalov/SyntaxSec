@@ -1,0 +1,124 @@
+{
+  "terms": [
+    {
+      "topic": "network-defense",
+      "slug": "dns",
+      "term_en": "DNS (Domain Name System)",
+      "term_az": "DNS (Domen Adları Sistemi)",
+      "summary_en": "The internet's phone book: it turns names like www.example.com into IP addresses.",
+      "summary_az": "İnternetin telefon kitabçası: www.example.com kimi adları IP ünvanlarına çevirir.",
+      "content_en": "## How it works\n\nComputers connect using IP addresses, but people remember names. When you type a name, your device asks a **DNS resolver**, which finds the answer by asking the **root**, then the **top-level domain** (.com) and finally the domain's own **authoritative** server. Answers are cached for their **TTL**.\n\nCommon record types: **A** (IPv4), **AAAA** (IPv6), **MX** (mail), **CNAME** (alias), **TXT** (text, used for email security like SPF and DMARC).\n\n## Why it matters\n\n- Classic DNS travels **unencrypted** over UDP port 53, so the network can see every site you look up.\n- **DNS spoofing / cache poisoning** sends fake answers that lead you to an attacker's server.\n- Whoever controls a domain's DNS controls where its visitors and email go.\n\n## Defences\n\n**DNS over HTTPS / TLS** hides lookups, **DNSSEC** signs answers so they can be checked, and registrar accounts need strong passwords and 2FA.",
+      "content_az": "## Necə işləyir\n\nKompüterlər IP ünvanları ilə qoşulur, insanlar isə adları yadda saxlayır. Ad yazdığınızda cihazınız **DNS resolver**-dən soruşur. O, cavabı əvvəlcə **kök** serverdən, sonra **yuxarı səviyyəli domendən** (.com) və nəhayət domenin öz **səlahiyyətli** serverindən soruşaraq tapır. Cavablar **TTL** müddətinə keşdə saxlanılır.\n\nGeniş yayılmış qeyd növləri: **A** (IPv4), **AAAA** (IPv6), **MX** (poçt), **CNAME** (ləqəb), **TXT** (mətn, SPF və DMARC kimi e-poçt təhlükəsizliyi üçün istifadə olunur).\n\n## Niyə vacibdir\n\n- Klassik DNS 53-cü UDP portu ilə **şifrələnmədən** gedir, ona görə şəbəkə baxdığınız hər saytı görə bilir.\n- **DNS spoofing / keşin zəhərlənməsi** sizi hücumçunun serverinə aparan saxta cavablar göndərir.\n- Domenin DNS-ini idarə edən şəxs onun ziyarətçilərinin və e-poçtunun hara getdiyini idarə edir.\n\n## Müdafiə\n\n**HTTPS / TLS üzərindən DNS** sorğuları gizlədir, **DNSSEC** cavabları yoxlanıla bilsin deyə imzalayır, qeydiyyatçı hesablarına isə güclü parol və 2FA lazımdır.",
+      "example_en": "A café Wi-Fi attacker answers DNS queries for yourbank.com with their own IP address. With DNSSEC validation or encrypted DNS to a trusted resolver, the fake answer is rejected.",
+      "example_az": "Kafe Wi-Fi-ındakı hücumçu yourbank.com üçün DNS sorğularına öz IP ünvanı ilə cavab verir. DNSSEC yoxlaması və ya etibarlı resolver-ə şifrələnmiş DNS olduqda saxta cavab rədd edilir."
+    },
+    {
+      "topic": "network-defense",
+      "slug": "dns-resolver",
+      "term_en": "DNS resolver",
+      "term_az": "DNS resolver",
+      "summary_en": "The server that does the DNS search for your device and remembers (caches) the answers.",
+      "summary_az": "Cihazınız üçün DNS axtarışını aparan və cavabları yadda saxlayan (keşləyən) server.",
+      "content_en": "## How it works\n\nYour device sends one question to the resolver. The resolver does the legwork, asking root, TLD and authoritative servers, then returns the final answer and caches it for its TTL.\n\nIt is usually run by your internet provider, your company, or a public service.\n\n## Why it matters\n\n- Your resolver **sees every site you look up**, so choose one you trust.\n- A poisoned resolver cache misleads **everyone** who uses it until the TTL runs out.\n- Malware often changes a device's or router's resolver setting to redirect traffic.\n\n## Defences\n\nUse a trusted resolver over encrypted DNS, keep router admin passwords strong, and watch for unexpected DNS settings.",
+      "content_az": "## Necə işləyir\n\nCihazınız resolver-ə bir sual göndərir. Resolver bütün işi görür: kök, TLD və səlahiyyətli serverlərdən soruşur, sonra son cavabı qaytarır və onu TTL müddətinə keşdə saxlayır.\n\nAdətən internet provayderiniz, şirkətiniz və ya ictimai xidmət tərəfindən idarə olunur.\n\n## Niyə vacibdir\n\n- Resolver-iniz **baxdığınız hər saytı görür**, ona görə etibar etdiyinizi seçin.\n- Zəhərlənmiş resolver keşi TTL bitənə qədər onu istifadə edən **hər kəsi** aldadır.\n- Zərərli proqramlar trafiki yönləndirmək üçün çox vaxt cihazın və ya routerin resolver ayarını dəyişir.\n\n## Müdafiə\n\nŞifrələnmiş DNS ilə etibarlı resolver istifadə edin, router admin parollarını güclü saxlayın və gözlənilməz DNS ayarlarına diqqət edin.",
+      "example_en": "A home router hacked through its default password gets its DNS setting changed. Every device in the house now asks the attacker's resolver.",
+      "example_az": "Standart parolu ilə sındırılmış ev routerinin DNS ayarı dəyişdirilir. İndi evdəki bütün cihazlar hücumçunun resolver-indən soruşur."
+    },
+    {
+      "topic": "network-defense",
+      "slug": "tcp",
+      "term_en": "TCP (Transmission Control Protocol)",
+      "term_az": "TCP (Ötürmə İdarəetmə Protokolu)",
+      "summary_en": "The protocol that delivers data reliably and in order, using numbered bytes and acknowledgements.",
+      "summary_az": "Nömrələnmiş baytlar və təsdiqlər vasitəsilə məlumatı etibarlı və ardıcıl çatdıran protokol.",
+      "content_en": "## How it works\n\nTCP opens a connection with a **three-way handshake**, numbers every byte, and waits for **acknowledgements (ACKs)**. Lost data is sent again, and data arriving out of order is put back in order. HTTP, HTTPS, SSH and email all run on TCP.\n\nEach connection is identified by source IP, source **port**, destination IP and destination port.\n\n## Why it matters\n\n- **SYN floods** fill a server with half-open connections.\n- **Port scans** use TCP replies to find which services are running.\n- If sequence numbers were predictable, an attacker could inject fake packets into a connection; modern systems pick them at random.\n\n## Defences\n\nFirewalls that only allow needed ports, SYN cookies, rate limits, and closing unused services.",
+      "content_az": "## Necə işləyir\n\nTCP bağlantını **üçtərəfli əl sıxma** ilə açır, hər baytı nömrələyir və **təsdiqləri (ACK)** gözləyir. İtirilmiş məlumat yenidən göndərilir, qarışıq ardıcıllıqla gələn məlumat isə yenidən sıraya düzülür. HTTP, HTTPS, SSH və e-poçt TCP üzərində işləyir.\n\nHər bağlantı mənbə IP, mənbə **portu**, təyinat IP və təyinat portu ilə müəyyən olunur.\n\n## Niyə vacibdir\n\n- **SYN flood** serveri yarıaçıq bağlantılarla doldurur.\n- **Port skanları** hansı xidmətlərin işlədiyini tapmaq üçün TCP cavablarından istifadə edir.\n- Ardıcıllıq nömrələri təxmin edilə bilsəydi, hücumçu bağlantıya saxta paketlər yerləşdirə bilərdi; müasir sistemlər onları təsadüfi seçir.\n\n## Müdafiə\n\nYalnız lazımi portlara icazə verən firewall-lar, SYN cookies, sürət limitləri və istifadə olunmayan xidmətlərin bağlanması.",
+      "example_en": "Downloading a file over a shaky mobile connection: some packets get lost, TCP notices the missing ACKs and resends them, and the file still arrives complete.",
+      "example_az": "Zəif mobil bağlantı ilə fayl yükləmək: bəzi paketlər itir, TCP çatışmayan ACK-ları görüb onları yenidən göndərir və fayl yenə də tam çatır."
+    },
+    {
+      "topic": "network-defense",
+      "slug": "tcp-three-way-handshake",
+      "term_en": "TCP three-way handshake",
+      "term_az": "TCP üçtərəfli əl sıxma",
+      "summary_en": "SYN → SYN-ACK → ACK: the three packets that open every TCP connection.",
+      "summary_az": "SYN → SYN-ACK → ACK: hər TCP bağlantısını açan üç paket.",
+      "content_en": "## The three steps\n\n1. **SYN**: the client asks to connect and sends a random starting sequence number.\n2. **SYN-ACK**: the server agrees, acknowledges the client's number + 1, and sends its own random number.\n3. **ACK**: the client acknowledges the server's number + 1. The connection is open.\n\n## Why it matters\n\nAfter step 2 the server keeps a **half-open connection** in memory. A **SYN flood** sends huge numbers of SYNs (often from fake addresses) and never sends the final ACK, filling that memory so real users can't connect.\n\nScanners also use the handshake: a SYN-ACK reply means the port is open.\n\n## Defences\n\n**SYN cookies** let the server avoid storing anything until the final ACK arrives. Rate limits, firewalls and DDoS protection services help too.",
+      "content_az": "## Üç addım\n\n1. **SYN**: müştəri qoşulmaq istəyir və təsadüfi başlanğıc ardıcıllıq nömrəsi göndərir.\n2. **SYN-ACK**: server razılaşır, müştərinin nömrəsi + 1-i təsdiqləyir və öz təsadüfi nömrəsini göndərir.\n3. **ACK**: müştəri serverin nömrəsi + 1-i təsdiqləyir. Bağlantı açıqdır.\n\n## Niyə vacibdir\n\n2-ci addımdan sonra server yaddaşda **yarıaçıq bağlantı** saxlayır. **SYN flood** çoxlu SYN göndərir (çox vaxt saxta ünvanlardan) və son ACK-ı heç vaxt göndərmir; bu, yaddaşı doldurur və real istifadəçilər qoşula bilmir.\n\nSkanerlər də əl sıxmadan istifadə edir: SYN-ACK cavabı portun açıq olduğunu göstərir.\n\n## Müdafiə\n\n**SYN cookies** serverə son ACK gələnə qədər heç nə saxlamamağa imkan verir. Sürət limitləri, firewall-lar və DDoS müdafiə xidmətləri də kömək edir.",
+      "example_en": "Client seq 1000 → server replies seq 5000, ack 1001 → client replies ack 5001. Connection established.",
+      "example_az": "Müştəri seq 1000 → server seq 5000, ack 1001 ilə cavab verir → müştəri ack 5001 ilə cavab verir. Bağlantı quruldu."
+    },
+    {
+      "topic": "network-defense",
+      "slug": "port",
+      "term_en": "Port",
+      "term_az": "Port",
+      "summary_en": "A number from 0 to 65535 that tells a computer which program should receive network traffic.",
+      "summary_az": "Kompüterə şəbəkə trafikini hansı proqramın qəbul etməli olduğunu bildirən 0-dan 65535-ə qədər rəqəm.",
+      "content_en": "## How it works\n\nAn IP address finds the computer; the **port** finds the program on it. Servers listen on well-known ports, and clients use a temporary (ephemeral) port for each connection.\n\n| Port | Service |\n|---|---|\n| 22 | SSH |\n| 25 | SMTP (email) |\n| 53 | DNS |\n| 80 | HTTP |\n| 443 | HTTPS |\n| 3389 | Remote Desktop |\n\n## Why it matters\n\nEvery open port is a door. Attackers **scan** for open ports to find services, then look for weak passwords or known vulnerabilities in them. Exposed Remote Desktop (3389) and databases are common ways in.\n\n## Defences\n\nClose what you don't need, allow only required ports in the firewall, keep exposed services patched, and put admin services behind a VPN.",
+      "content_az": "## Necə işləyir\n\nIP ünvanı kompüteri tapır; **port** isə onun üzərindəki proqramı. Serverlər məlum portlarda dinləyir, müştərilər isə hər bağlantı üçün müvəqqəti (efemer) port istifadə edir.\n\n| Port | Xidmət |\n|---|---|\n| 22 | SSH |\n| 25 | SMTP (e-poçt) |\n| 53 | DNS |\n| 80 | HTTP |\n| 443 | HTTPS |\n| 3389 | Uzaq masaüstü |\n\n## Niyə vacibdir\n\nHər açıq port bir qapıdır. Hücumçular xidmətləri tapmaq üçün açıq portları **skan edir**, sonra onlarda zəif parollar və ya məlum zəifliklər axtarır. İnternetə açıq Uzaq masaüstü (3389) və verilənlər bazaları geniş yayılmış giriş yollarıdır.\n\n## Müdafiə\n\nLazım olmayanı bağlayın, firewall-da yalnız tələb olunan portlara icazə verin, açıq xidmətləri yeniləyin və admin xidmətlərini VPN arxasında saxlayın.",
+      "example_en": "A web server should usually expose only 80 and 443. A scan that also finds 3306 (MySQL) open to the internet is a serious warning sign.",
+      "example_az": "Veb server adətən yalnız 80 və 443-ü açıq saxlamalıdır. Skan internetə açıq 3306 (MySQL) portunu da tapırsa, bu ciddi xəbərdarlıq əlamətidir."
+    },
+    {
+      "topic": "network-defense",
+      "slug": "udp",
+      "term_en": "UDP (User Datagram Protocol)",
+      "term_az": "UDP (İstifadəçi Dataqram Protokolu)",
+      "summary_en": "A fast, connectionless protocol: it sends packets without a handshake and without checking they arrived.",
+      "summary_az": "Sürətli, bağlantısız protokol: paketləri əl sıxma olmadan və çatıb-çatmadığını yoxlamadan göndərir.",
+      "content_en": "## How it works\n\nUDP just sends **datagrams**: no handshake, no acknowledgements, no resending. That makes it fast and light, which suits DNS, video calls, online games and streaming, where a lost packet matters less than a delay.\n\n## Why it matters\n\nBecause there is no handshake, the **sender's address is easy to fake**. That enables **reflection and amplification attacks**: an attacker sends small requests with the victim's address to open DNS, NTP or memcached servers, which send much bigger replies to the victim.\n\n## Defences\n\nDon't run open resolvers or other open UDP services, apply rate limits, and have internet providers filter spoofed source addresses (BCP 38).",
+      "content_az": "## Necə işləyir\n\nUDP sadəcə **dataqramlar** göndərir: əl sıxma, təsdiq və ya təkrar göndərmə yoxdur. Bu onu sürətli və yüngül edir. Bu, itirilmiş paketin gecikmədən daha az əhəmiyyət daşıdığı DNS, video zənglər, onlayn oyunlar və yayımlar üçün uyğundur.\n\n## Niyə vacibdir\n\nƏl sıxma olmadığı üçün **göndərənin ünvanını saxtalaşdırmaq asandır**. Bu, **əks etdirmə və gücləndirmə hücumlarına** imkan verir: hücumçu qurbanın ünvanı ilə açıq DNS, NTP və ya memcached serverlərinə kiçik sorğular göndərir, onlar isə qurbana qat-qat böyük cavablar göndərir.\n\n## Müdafiə\n\nAçıq resolver və ya digər açıq UDP xidmətləri işlətməyin, sürət limitləri tətbiq edin, internet provayderləri isə saxta mənbə ünvanlarını süzgəcdən keçirsin (BCP 38).",
+      "example_en": "A 60-byte DNS query with a faked sender address can make an open resolver send a 3,000-byte answer to the victim: about 50 times amplification.",
+      "example_az": "Saxta göndərən ünvanlı 60 baytlıq DNS sorğusu açıq resolver-i qurbana 3000 baytlıq cavab göndərməyə məcbur edə bilər: təxminən 50 dəfə gücləndirmə."
+    },
+    {
+      "topic": "web-security",
+      "slug": "tls-handshake",
+      "term_en": "TLS handshake",
+      "term_az": "TLS əl sıxması",
+      "summary_en": "The opening exchange where a browser and server agree on encryption keys and the server proves its identity.",
+      "summary_az": "Brauzer və serverin şifrləmə açarları üzərində razılaşdığı və serverin kimliyini sübut etdiyi ilk mübadilə.",
+      "content_en": "## How it works (TLS 1.3)\n\n1. **ClientHello**: supported versions and cipher suites, plus the browser's half of a key exchange.\n2. **ServerHello**: the chosen cipher suite and the server's half. Both sides now compute the same secret.\n3. Encrypted: the server's **certificate**, a signature proving it owns the private key, and **Finished**.\n4. The browser checks the certificate and sends its own **Finished**. Done in one round trip.\n\n## Why it matters\n\nThe handshake is what stops **man-in-the-middle** attacks: without a valid certificate for the name, an attacker can't complete it. Fresh keys each time give **forward secrecy**, so a key stolen later can't decrypt old recordings.\n\n## Defences\n\nServers should allow only TLS 1.2 and 1.3, use certificates from trusted CAs and renew them on time; users should never click past certificate warnings.",
+      "content_az": "## Necə işləyir (TLS 1.3)\n\n1. **ClientHello**: dəstəklənən versiyalar və şifrləmə dəstləri, üstəlik açar mübadiləsinin brauzerə aid yarısı.\n2. **ServerHello**: seçilmiş şifrləmə dəsti və serverin yarısı. İndi hər iki tərəf eyni sirri hesablayır.\n3. Şifrələnmiş şəkildə: serverin **sertifikatı**, gizli açara sahib olduğunu sübut edən imza və **Finished**.\n4. Brauzer sertifikatı yoxlayır və öz **Finished** mesajını göndərir. Bir gediş-gəlişdə tamamlanır.\n\n## Niyə vacibdir\n\n**Ortadakı adam** hücumlarını dayandıran məhz əl sıxmadır: həmin ad üçün etibarlı sertifikat olmadan hücumçu onu tamamlaya bilməz. Hər dəfə təzə açarlar **irəli məxfilik** verir, ona görə sonradan oğurlanmış açar köhnə qeydləri deşifrə edə bilmir.\n\n## Müdafiə\n\nServerlər yalnız TLS 1.2 və 1.3-ə icazə verməli, etibarlı CA-lardan sertifikat istifadə etməli və onları vaxtında yeniləməlidir; istifadəçilər isə sertifikat xəbərdarlıqlarını heç vaxt keçməməlidir.",
+      "example_en": "On public Wi-Fi an attacker tries to intercept www.example.com. They don't have a valid certificate for that name, so the browser shows a warning instead of connecting.",
+      "example_az": "İctimai Wi-Fi-da hücumçu www.example.com-a gedən trafiki ələ keçirməyə çalışır. Onda həmin ad üçün etibarlı sertifikat yoxdur, ona görə brauzer qoşulmaq əvəzinə xəbərdarlıq göstərir."
+    },
+    {
+      "topic": "web-security",
+      "slug": "cipher-suite",
+      "term_en": "Cipher suite",
+      "term_az": "Şifrləmə dəsti (cipher suite)",
+      "summary_en": "A named combination of algorithms that a TLS connection uses for encryption and integrity.",
+      "summary_az": "TLS bağlantısının şifrləmə və bütövlük üçün istifadə etdiyi alqoritmlərin adlandırılmış birləşməsi.",
+      "content_en": "## How it works\n\nA name like **TLS_AES_128_GCM_SHA256** lists the pieces: AES-128 in GCM mode encrypts and protects the data, and SHA-256 is used to derive keys. The browser offers a list; the server picks one.\n\nTLS 1.3 allows only five suites, all strong and all using authenticated encryption. TLS 1.2 suites also name the key exchange and signature (for example ECDHE-RSA-AES128-GCM-SHA256).\n\n## Why it matters\n\nOld suites using **RC4, 3DES, export-grade keys or no forward secrecy** have been broken or weakened. **Downgrade attacks** try to push both sides onto a weak suite the server still allows.\n\n## Defences\n\nConfigure servers with a modern list only, prefer TLS 1.3, and test them with a TLS scanner after changes.",
+      "content_az": "## Necə işləyir\n\n**TLS_AES_128_GCM_SHA256** kimi ad hissələri sadalayır: GCM rejimində AES-128 məlumatı şifrələyir və qoruyur, SHA-256 isə açarları çıxarmaq üçün istifadə olunur. Brauzer siyahı təklif edir, server birini seçir.\n\nTLS 1.3 yalnız beş dəstə icazə verir; hamısı güclüdür və hamısı autentifikasiyalı şifrləmədən istifadə edir. TLS 1.2 dəstləri açar mübadiləsini və imzanı da adlandırır (məsələn, ECDHE-RSA-AES128-GCM-SHA256).\n\n## Niyə vacibdir\n\n**RC4, 3DES, ixrac səviyyəli açarlar** istifadə edən və ya **irəli məxfiliyi olmayan** köhnə dəstlər sındırılıb və ya zəiflədilib. **Endirmə (downgrade) hücumları** hər iki tərəfi serverin hələ də icazə verdiyi zəif dəstə keçirməyə çalışır.\n\n## Müdafiə\n\nServerləri yalnız müasir siyahı ilə qurun, TLS 1.3-ə üstünlük verin və dəyişikliklərdən sonra onları TLS skaneri ilə yoxlayın.",
+      "example_en": "A server still accepting TLS_RSA_WITH_3DES_EDE_CBC_SHA is open to the Sweet32 attack; removing that suite fixes it.",
+      "example_az": "Hələ də TLS_RSA_WITH_3DES_EDE_CBC_SHA qəbul edən server Sweet32 hücumuna açıqdır; həmin dəsti silmək problemi həll edir."
+    },
+    {
+      "topic": "web-security",
+      "slug": "http",
+      "term_en": "HTTP (Hypertext Transfer Protocol)",
+      "term_az": "HTTP (Hipermətn Ötürmə Protokolu)",
+      "summary_en": "The request-and-response language browsers and web servers speak: methods, paths, headers and bodies.",
+      "summary_az": "Brauzerlər və veb serverlərin danışdığı sorğu-cavab dili: metodlar, yollar, başlıqlar və məzmun.",
+      "content_en": "## How it works\n\nThe browser sends a **request**: a method (GET, POST, PUT, DELETE), a path, headers (Host, Cookie, User-Agent…) and sometimes a body. The server sends a **response**: a status code, headers and a body.\n\nHTTP itself is **stateless**; logins work through cookies or tokens sent with every request. **HTTPS** is HTTP inside a TLS tunnel.\n\n## Why it matters\n\n- Plain HTTP can be read and changed by anyone on the network.\n- Everything in a request comes from the client, so servers must treat it as **untrusted input** (injection, XSS).\n- Session cookies are as valuable as passwords while they're valid.\n\n## Defences\n\nHTTPS everywhere with **HSTS**, cookie flags **Secure; HttpOnly; SameSite**, a **Content-Security-Policy**, input validation on the server, and never changing data with GET.",
+      "content_az": "## Necə işləyir\n\nBrauzer **sorğu** göndərir: metod (GET, POST, PUT, DELETE), yol, başlıqlar (Host, Cookie, User-Agent…) və bəzən məzmun. Server **cavab** göndərir: status kodu, başlıqlar və məzmun.\n\nHTTP özü **vəziyyətsizdir**; girişlər hər sorğu ilə göndərilən kukilər və ya tokenlər vasitəsilə işləyir. **HTTPS** TLS tunelinin içindəki HTTP-dir.\n\n## Niyə vacibdir\n\n- Adi HTTP-ni şəbəkədəki hər kəs oxuya və dəyişə bilər.\n- Sorğudakı hər şey müştəridən gəlir, ona görə serverlər onu **etibarsız giriş** kimi qəbul etməlidir (injection, XSS).\n- Sessiya kukiləri etibarlı olduqları müddətdə parollar qədər dəyərlidir.\n\n## Müdafiə\n\nHər yerdə **HSTS** ilə HTTPS, **Secure; HttpOnly; SameSite** kuki bayraqları, **Content-Security-Policy**, serverdə giriş yoxlaması və məlumatı heç vaxt GET ilə dəyişməmək.",
+      "example_en": "GET /index.html HTTP/1.1 · Host: www.example.com → HTTP/1.1 200 OK · Content-Type: text/html",
+      "example_az": "GET /index.html HTTP/1.1 · Host: www.example.com → HTTP/1.1 200 OK · Content-Type: text/html"
+    },
+    {
+      "topic": "web-security",
+      "slug": "http-status-codes",
+      "term_en": "HTTP status codes",
+      "term_az": "HTTP status kodları",
+      "summary_en": "Three-digit numbers in every HTTP response that say what happened: 200 OK, 404 Not Found, 500 Server Error…",
+      "summary_az": "Hər HTTP cavabında nə baş verdiyini bildirən üçrəqəmli ədədlər: 200 OK, 404 Not Found, 500 Server Error…",
+      "content_en": "## The five groups\n\n| Range | Meaning | Examples |\n|---|---|---|\n| 1xx | Information | 101 Switching Protocols |\n| 2xx | Success | 200 OK, 201 Created, 204 No Content |\n| 3xx | Redirect / use cache | 301 Moved, 302 Found, 304 Not Modified |\n| 4xx | Client error | 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 429 Too Many Requests |\n| 5xx | Server error | 500 Internal Server Error, 503 Service Unavailable |\n\n## Why it matters\n\n- Status codes can **leak information**: a login that answers differently for “wrong user” and “wrong password” helps attackers find real accounts.\n- Detailed **500 error pages** can reveal code, paths or database details.\n- Spikes of 401/403/404/429 in logs often mean someone is guessing passwords or scanning.\n\n## Defences\n\nGive the same response for failed logins, show generic error pages in production, and monitor error rates.",
+      "content_az": "## Beş qrup\n\n| Aralıq | Mənası | Nümunələr |\n|---|---|---|\n| 1xx | Məlumat | 101 Switching Protocols |\n| 2xx | Uğur | 200 OK, 201 Created, 204 No Content |\n| 3xx | Yönləndirmə / keşdən istifadə | 301 Moved, 302 Found, 304 Not Modified |\n| 4xx | Müştəri xətası | 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 429 Too Many Requests |\n| 5xx | Server xətası | 500 Internal Server Error, 503 Service Unavailable |\n\n## Niyə vacibdir\n\n- Status kodları **məlumat sızdıra** bilər: “yanlış istifadəçi” və “yanlış parol” üçün fərqli cavab verən giriş hücumçulara real hesabları tapmağa kömək edir.\n- Ətraflı **500 xəta səhifələri** kodu, yolları və ya verilənlər bazası detallarını aça bilər.\n- Jurnallarda 401/403/404/429 artımı çox vaxt kiminsə parol təxmin etdiyini və ya skan apardığını göstərir.\n\n## Müdafiə\n\nUğursuz girişlər üçün eyni cavab verin, istehsal mühitində ümumi xəta səhifələri göstərin və xəta sayını izləyin.",
+      "example_en": "A burst of thousands of 404s for paths like /wp-admin and /.env in a few minutes is an automated scanner looking for weak spots.",
+      "example_az": "Bir neçə dəqiqə ərzində /wp-admin və /.env kimi yollar üçün minlərlə 404 avtomatlaşdırılmış skanerin zəif yerlər axtardığını göstərir."
+    }
+  ]
+}

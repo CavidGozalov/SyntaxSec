@@ -7,17 +7,20 @@
       "road.title": "Roadmaps", "road.h1": "Cybersecurity learning roadmaps",
       "road.lead": "Three study tracks from beginner to advanced. Open a term, read it, mark it as mastered — your progress bar fills as you go.",
       "road.empty": "No topics are assigned to this roadmap yet. The administrator can assign a topic to a roadmap in Admin → Topics.",
-      "road.complete": "Track complete — well done!", "road.toggle": "Tick to mark as mastered", "road.open": "Open"
+      "road.complete": "Track complete — well done!", "road.toggle": "Tick to mark as mastered", "road.open": "Open",
+      "road.walks": "Protocol walkthroughs", "road.walkDone": "Completed", "road.stepsDone": "{done} of {total} steps done (terms mastered + walkthroughs completed)"
     },
     az: {
       "road.title": "Yol xəritələri", "road.h1": "Kibertəhlükəsizlik üzrə yol xəritələri",
       "road.lead": "Başlanğıcdan irəli səviyyəyə üç təlim treki. Termini aç, oxu, mənimsənilmiş kimi işarələ — irəliləyiş zolağın getdikcə dolur.",
       "road.empty": "Bu yol xəritəsinə hələ mövzu təyin edilməyib. Administrator mövzunu Admin → Mövzular bölməsində yol xəritəsinə təyin edə bilər.",
-      "road.complete": "Trek tamamlandı — əla!", "road.toggle": "Mənimsənilmiş kimi işarələmək üçün seç", "road.open": "Aç"
+      "road.complete": "Trek tamamlandı — əla!", "road.toggle": "Mənimsənilmiş kimi işarələmək üçün seç", "road.open": "Aç",
+      "road.walks": "Protokolların addım-addım izahı", "road.walkDone": "Tamamlandı", "road.stepsDone": "Tamamlanıb: {done} / {total} addım (mənimsənilmiş terminlər + tamamlanmış izahlar)"
     }
   });
 
-  var state = { topics: [], terms: [], progress: new Map() };
+  /* walks: published protocol walkthroughs (Task 8); walksDone: ids you completed. */
+  var state = { topics: [], terms: [], progress: new Map(), walks: [], walksDone: new Set() };
   var host = document.getElementById("tracks");
 
   function render() {
@@ -26,8 +29,12 @@
       var topics = state.topics.filter(function (t) { return t.track === tr.id; });
       var ids = topics.map(function (t) { return t.id; });
       var terms = state.terms.filter(function (t) { return ids.indexOf(t.topic_id) !== -1; });
-      var done = terms.filter(function (t) { return (state.progress.get(t.id) || {}).mastered; }).length;
-      var pct = terms.length ? Math.round(done / terms.length * 100) : 0;
+      /* Steps of a track = its terms + its walkthroughs. */
+      var walks = state.walks.filter(function (w) { return w.track === tr.id; });
+      var walksDone = walks.filter(function (w) { return state.walksDone.has(w.id); }).length;
+      var done = terms.filter(function (t) { return (state.progress.get(t.id) || {}).mastered; }).length + walksDone;
+      var total = terms.length + walks.length;
+      var pct = total ? Math.round(done / total * 100) : 0;
       var body = topics.length ? topics.map(function (topic) {
         var tt = state.terms.filter(function (t) { return t.topic_id === topic.id; });
         var td = tt.filter(function (t) { return (state.progress.get(t.id) || {}).mastered; }).length;
@@ -39,13 +46,20 @@
               "<span>" + SS.esc(SS.L(t, "term")) + "</span></label>" +
               '<a class="btn sm soft" style="padding:3px 9px;margin-left:4px" href="term-detail.html?id=' + encodeURIComponent(t.id) + '">' + SS.esc(SS.t("road.open")) + "</a></span>";
           }).join("") + "</div></div>";
-      }).join("") : '<p class="dim small" style="margin:0">' + SS.esc(SS.t("road.empty")) + "</p>";
+      }).join("") : (walks.length ? "" : '<p class="dim small" style="margin:0">' + SS.esc(SS.t("road.empty")) + "</p>");
+      if (walks.length) body += '<div class="track-topic"><h4><span>📡 ' + SS.esc(SS.t("road.walks")) + '</span><span class="badge ' + (walksDone === walks.length ? "mint" : "plain") + '">' + walksDone + "/" + walks.length + "</span></h4>" +
+        '<div class="chips">' + walks.map(function (w) {
+          var ok = state.walksDone.has(w.id);
+          return '<a class="chip' + (ok ? " mastered" : "") + '" href="protocols.html#' + encodeURIComponent(w.slug) + '">' +
+            (ok ? '<span class="mark" aria-hidden="true">✓</span>' : '<span aria-hidden="true">' + SS.esc(w.icon || "📡") + "</span> ") + SS.esc(SS.L(w, "title")) +
+            (ok ? '<span class="sr-only"> (' + SS.esc(SS.t("road.walkDone")) + ")</span>" : "") + "</a>";
+        }).join("") + "</div></div>";
       return '<section class="card track ' + tr.tint + '" id="' + tr.id + '">' +
         '<div class="row between"><span class="badge plain">' + SS.esc(SS.t("level." + tr.level)) + "</span><strong>" + pct + "%</strong></div>" +
         '<h2 style="margin-top:10px">' + tr.emoji + " " + SS.esc(SS.t("track." + tr.id)) + "</h2>" +
         '<p class="dim">' + SS.esc(SS.t("track." + tr.id + ".d")) + "</p>" +
         '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
-        '<p class="small dim" style="margin:8px 0 0">' + SS.esc(pct === 100 && terms.length ? SS.t("road.complete") : SS.t("common.masteredOf", { done: done, total: terms.length })) + "</p>" +
+        '<p class="small dim" style="margin:8px 0 0">' + SS.esc(pct === 100 && total ? SS.t("road.complete") : walks.length ? SS.t("road.stepsDone", { done: done, total: total }) : SS.t("common.masteredOf", { done: done, total: terms.length })) + "</p>" +
         '<div class="track-topics">' + body + "</div></section>";
     }).join("");
   }
@@ -60,10 +74,26 @@
   });
   document.addEventListener("langchange", render);
 
+  /* Walkthroughs are optional here: if the table is missing or offline, the
+     roadmap simply shows terms as before. */
+  async function loadWalks() {
+    var sb = window._supabase;
+    if (!sb || SS.db.offline) return;
+    try {
+      var w = await sb.from("walkthroughs").select("id, slug, title_en, title_az, icon, track, sort_order")
+        .eq("published", true).not("track", "is", null).order("sort_order", { ascending: true });
+      if (w.error) throw w.error;
+      state.walks = w.data || [];
+      var d = await sb.from("user_walkthroughs").select("walkthrough_id");
+      if (!d.error) state.walksDone = new Set((d.data || []).map(function (r) { return r.walkthrough_id; }));
+    } catch (err) { console.warn("Walkthroughs not loaded for roadmaps:", err); state.walks = []; }
+  }
+
   SS.auth.ready.then(async function () {
     var content = await SS.db.content();
     state.topics = content.topics; state.terms = content.terms;
     state.progress = await SS.db.progress();
+    await loadWalks();
     render();
     if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   });
