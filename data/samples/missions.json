@@ -1,0 +1,572 @@
+{
+  "missions": [
+    {
+      "slug": "first-day-on-the-server",
+      "icon": "🐧",
+      "topic": "network-defense",
+      "difficulty": "easy",
+      "sort_order": 1,
+      "title_en": "First day on the server",
+      "title_az": "Serverdə ilk gün",
+      "summary_en": "Learn to move around a Linux server: where am I, what's here, and what's hidden?",
+      "summary_az": "Linux serverində hərəkət etməyi öyrənin: haradayam, burada nə var və nə gizlədilib?",
+      "terms": [
+        "file-permissions"
+      ],
+      "fs": {
+        "user": "analyst",
+        "hostname": "web01",
+        "home": "/home/analyst",
+        "cwd": "/home/analyst",
+        "groups": [
+          "analyst"
+        ],
+        "sudo": false,
+        "files": {
+          "/home/analyst": {
+            "type": "dir",
+            "owner": "analyst",
+            "group": "analyst",
+            "mode": "750"
+          },
+          "/home/analyst/welcome.txt": {
+            "owner": "analyst",
+            "group": "analyst",
+            "mode": "644",
+            "content": "Welcome to web01, analyst!\n\nYour first job: the previous admin, Leyla, left a handover note for you\nsomewhere in your home folder. You won't see it with a plain ls.\n\nHint: hidden files start with a dot."
+          },
+          "/home/analyst/.handover_note": {
+            "owner": "analyst",
+            "group": "analyst",
+            "mode": "600",
+            "content": "HANDOVER — from Leyla\n---------------------\n- Backups run every night at 02:00 (see /etc/cron.d/backup).\n- The monitoring password was changed last week. Ask the team, never email it.\n- Code word for the security team chat: BLUE-FALCON\n- Please keep this note private."
+          },
+          "/home/analyst/.bash_history": {
+            "owner": "analyst",
+            "group": "analyst",
+            "mode": "600",
+            "content": "ls\ncd /var/log\nexit"
+          },
+          "/home/analyst/projects": {
+            "type": "dir",
+            "owner": "analyst",
+            "group": "analyst",
+            "mode": "755"
+          },
+          "/home/analyst/projects/todo.txt": {
+            "owner": "analyst",
+            "group": "analyst",
+            "mode": "644",
+            "content": "1. Read the handover note\n2. Check the auth logs\n3. Review file permissions in /opt"
+          },
+          "/home/leyla": {
+            "type": "dir",
+            "owner": "leyla",
+            "group": "leyla",
+            "mode": "700"
+          },
+          "/home/leyla/secrets.txt": {
+            "owner": "leyla",
+            "group": "leyla",
+            "mode": "600",
+            "content": "You should not be able to read this."
+          },
+          "/etc/hostname": {
+            "content": "web01"
+          },
+          "/etc/passwd": {
+            "content": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\nleyla:x:1000:1000:Leyla Aliyeva:/home/leyla:/bin/bash\nanalyst:x:1001:1001:Security Analyst:/home/analyst:/bin/bash\nbackup:x:1002:1002:Backup service:/home/backup:/bin/bash"
+          },
+          "/var/log": {
+            "type": "dir"
+          }
+        }
+      },
+      "steps": [
+        {
+          "type": "task",
+          "title": {
+            "en": "Where am I?",
+            "az": "Haradayam?"
+          },
+          "text": {
+            "en": "Every terminal session starts in some folder. Print the folder you are in now.",
+            "az": "Hər terminal sessiyası hansısa qovluqda başlayır. Hazırda olduğunuz qovluğu göstərin."
+          },
+          "hint": {
+            "en": "The command is pwd (print working directory).",
+            "az": "Əmr pwd-dir (print working directory)."
+          },
+          "check": {
+            "command": "pwd"
+          }
+        },
+        {
+          "type": "task",
+          "title": {
+            "en": "Read the welcome file",
+            "az": "Salamlama faylını oxuyun"
+          },
+          "text": {
+            "en": "List what's in this folder with ls, then read welcome.txt.",
+            "az": "ls ilə bu qovluqda nə olduğuna baxın, sonra welcome.txt faylını oxuyun."
+          },
+          "hint": {
+            "en": "cat welcome.txt prints a file.",
+            "az": "cat welcome.txt faylı göstərir."
+          },
+          "check": {
+            "read": "/home/analyst/welcome.txt"
+          }
+        },
+        {
+          "type": "task",
+          "title": {
+            "en": "Show hidden files",
+            "az": "Gizli faylları göstərin"
+          },
+          "text": {
+            "en": "Files whose names start with a dot are hidden from a plain ls. Show them too.",
+            "az": "Adı nöqtə ilə başlayan fayllar adi ls-də görünmür. Onları da göstərin."
+          },
+          "hint": {
+            "en": "ls -a shows all files, including hidden ones. ls -la also shows their permissions.",
+            "az": "ls -a gizlilər də daxil olmaqla bütün faylları göstərir. ls -la həm də icazələrini göstərir."
+          },
+          "check": {
+            "command": "ls",
+            "flags": "a"
+          }
+        },
+        {
+          "type": "answer",
+          "title": {
+            "en": "The code word",
+            "az": "Kod sözü"
+          },
+          "text": {
+            "en": "Read the hidden handover note. What is the code word for the security team chat?",
+            "az": "Gizli təhvil qeydini oxuyun. Təhlükəsizlik komandasının çatı üçün kod sözü nədir?"
+          },
+          "hint": {
+            "en": "cat .handover_note (the dot is part of the name).",
+            "az": "cat .handover_note (nöqtə adın bir hissəsidir)."
+          },
+          "placeholder": "WORD-WORD",
+          "answer": {
+            "salt": "39a9ca62fe4247e6",
+            "hashes": [
+              "719f34e73a9305dba0a3a79bf6b828879be1d40634aa159ca26808c79500724e",
+              "fe2431a81a41a31d244f491639393f6984c3fd1a2d8ee70792f68b6210447ba7",
+              "10f733d31ab22335fffc5b959e76a14a270d7b1c1a05efc1103125034919cc13"
+            ]
+          }
+        },
+        {
+          "type": "task",
+          "title": {
+            "en": "Try someone else's folder",
+            "az": "Başqasının qovluğuna baxın"
+          },
+          "text": {
+            "en": "Permissions protect other users' files. Try to list Leyla's home folder, /home/leyla, and see what happens.",
+            "az": "İcazələr digər istifadəçilərin fayllarını qoruyur. Leylanın ev qovluğuna, /home/leyla, baxmağa çalışın və nə baş verdiyini görün."
+          },
+          "hint": {
+            "en": "ls /home/leyla — you should get \"Permission denied\". That's the system working as intended.",
+            "az": "ls /home/leyla — \"İcazə yoxdur\" görməlisiniz. Bu, sistemin düzgün işlədiyini göstərir."
+          },
+          "check": {
+            "command": "ls",
+            "arg": "/home/leyla"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "who-is-knocking",
+      "icon": "🚪",
+      "topic": "network-defense",
+      "difficulty": "easy",
+      "sort_order": 2,
+      "title_en": "Who is knocking?",
+      "title_az": "Qapını kim döyür?",
+      "summary_en": "Someone has been trying passwords on this server at night. Search the login log to find out who, from where, and whether they got in.",
+      "summary_az": "Kimsə gecə bu serverdə parolları yoxlayıb. Kimin, haradan və içəri girib-girmədiyini tapmaq üçün giriş jurnalında axtarış edin.",
+      "terms": [
+        "log-file",
+        "brute-force",
+        "attack-t1021-004"
+      ],
+      "fs": {
+        "user": "analyst",
+        "hostname": "web01",
+        "home": "/home/analyst",
+        "cwd": "/home/analyst",
+        "groups": [
+          "analyst",
+          "adm"
+        ],
+        "sudo": false,
+        "files": {
+          "/home/analyst": {
+            "type": "dir",
+            "owner": "analyst",
+            "group": "analyst",
+            "mode": "750"
+          },
+          "/home/analyst/ticket.txt": {
+            "owner": "analyst",
+            "group": "analyst",
+            "mode": "644",
+            "content": "TICKET #4417 — night alert on web01\n\nThe monitoring system saw many failed SSH logins between 03:00 and 03:30.\nPlease check /var/log/auth.log and report:\n  1. which account was targeted,\n  2. the attacker's IP address,\n  3. whether (and when) they logged in successfully."
+          },
+          "/var/log": {
+            "type": "dir"
+          },
+          "/var/log/auth.log": {
+            "owner": "root",
+            "group": "adm",
+            "mode": "640",
+            "content": "Dec 16 01:58:02 web01 sshd[811]: Accepted publickey for leyla from 10.0.0.12 port 51122 ssh2\nDec 16 01:58:40 web01 sudo:    leyla : TTY=pts/0 ; PWD=/home/leyla ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx\nDec 16 02:00:01 web01 CRON[902]: (root) CMD (/opt/backup/backup.sh)\nDec 16 02:13:17 web01 sshd[930]: Failed password for analyst from 10.0.0.21 port 50210 ssh2\nDec 16 02:13:25 web01 sshd[930]: Accepted password for analyst from 10.0.0.21 port 50210 ssh2\nDec 16 02:41:09 web01 sshd[977]: Failed password for invalid user test from 198.51.100.7 port 40112 ssh2\nDec 16 02:41:12 web01 sshd[977]: Failed password for invalid user oracle from 198.51.100.7 port 40118 ssh2\nDec 16 03:12:44 web01 sshd[1002]: Failed password for backup from 203.0.113.45 port 52811 ssh2\nDec 16 03:13:01 web01 sshd[1002]: Failed password for backup from 203.0.113.45 port 52811 ssh2\nDec 16 03:13:19 web01 sshd[1004]: Failed password for backup from 203.0.113.45 port 52840 ssh2\nDec 16 03:13:40 web01 sshd[1004]: Failed password for leyla from 10.0.0.12 port 51200 ssh2\nDec 16 03:13:58 web01 sshd[1006]: Failed password for backup from 203.0.113.45 port 52877 ssh2\nDec 16 03:14:31 web01 sshd[1006]: Failed password for backup from 203.0.113.45 port 52877 ssh2\nDec 16 03:14:52 web01 sshd[1008]: Accepted password for backup from 203.0.113.45 port 52901 ssh2\nDec 16 03:15:20 web01 sudo:   backup : user NOT in sudoers ; TTY=pts/1 ; PWD=/home/backup ; USER=root ; COMMAND=/bin/bash\nDec 16 03:16:05 web01 sshd[1008]: Received disconnect from 203.0.113.45 port 52901:11: disconnected by user\nDec 16 04:00:01 web01 CRON[1101]: (root) CMD (/usr/lib/sysstat/sa1 1 1)\nDec 16 07:45:12 web01 sshd[1200]: Accepted publickey for leyla from 10.0.0.12 port 51533 ssh2"
+          },
+          "/var/log/syslog": {
+            "owner": "root",
+            "group": "adm",
+            "mode": "640",
+            "content": "Dec 16 02:00:01 web01 CRON[902]: (root) CMD (/opt/backup/backup.sh)\nDec 16 04:00:01 web01 CRON[1101]: (root) CMD (/usr/lib/sysstat/sa1 1 1)"
+          },
+          "/etc/passwd": {
+            "content": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\nleyla:x:1000:1000:Leyla Aliyeva:/home/leyla:/bin/bash\nanalyst:x:1001:1001:Security Analyst:/home/analyst:/bin/bash\nbackup:x:1002:1002:Backup service:/home/backup:/bin/bash"
+          }
+        }
+      },
+      "steps": [
+        {
+          "type": "task",
+          "title": {
+            "en": "Read the ticket",
+            "az": "Tiketi oxuyun"
+          },
+          "text": {
+            "en": "Your team opened a ticket about a night alert. Read ticket.txt in your home folder.",
+            "az": "Komandanız gecə həyəcan siqnalı barədə tiket açıb. Ev qovluğunuzdakı ticket.txt faylını oxuyun."
+          },
+          "hint": {
+            "en": "cat ticket.txt",
+            "az": "cat ticket.txt"
+          },
+          "check": {
+            "read": "/home/analyst/ticket.txt"
+          }
+        },
+        {
+          "type": "task",
+          "title": {
+            "en": "Go to the logs",
+            "az": "Jurnallara keçin"
+          },
+          "text": {
+            "en": "Logs live in /var/log. Move there.",
+            "az": "Jurnallar /var/log qovluğunda saxlanılır. Ora keçin."
+          },
+          "hint": {
+            "en": "cd /var/log",
+            "az": "cd /var/log"
+          },
+          "check": {
+            "cwd": "/var/log"
+          }
+        },
+        {
+          "type": "task",
+          "title": {
+            "en": "Find the failed logins",
+            "az": "Uğursuz girişləri tapın"
+          },
+          "text": {
+            "en": "auth.log records every login attempt. Show only the lines about failed passwords.",
+            "az": "auth.log hər giriş cəhdini qeyd edir. Yalnız uğursuz parollarla bağlı sətirləri göstərin."
+          },
+          "hint": {
+            "en": "grep \"Failed password\" auth.log",
+            "az": "grep \"Failed password\" auth.log"
+          },
+          "check": {
+            "command": "grep",
+            "read": "/var/log/auth.log"
+          }
+        },
+        {
+          "type": "answer",
+          "title": {
+            "en": "Which account?",
+            "az": "Hansı hesab?"
+          },
+          "text": {
+            "en": "Which user account failed to log in 5 times?",
+            "az": "Hansı istifadəçi hesabı 5 dəfə daxil ola bilməyib?"
+          },
+          "hint": {
+            "en": "Count per user: grep \"Failed password for\" auth.log | grep -c backup … or look at the names after \"for\".",
+            "az": "İstifadəçiyə görə sayın: grep \"Failed password for\" auth.log | grep -c backup … və ya \"for\" sözündən sonrakı adlara baxın."
+          },
+          "placeholder": "username",
+          "answer": {
+            "salt": "54713724f8904f7f",
+            "hashes": [
+              "3bddee0685f37605b4fb9aa381871aa3a0a7b1cbb00c5a414136bc769dfc3f8f"
+            ]
+          }
+        },
+        {
+          "type": "answer",
+          "title": {
+            "en": "From where?",
+            "az": "Haradan?"
+          },
+          "text": {
+            "en": "From which IP address did those attempts come?",
+            "az": "Bu cəhdlər hansı IP ünvanından gəlib?"
+          },
+          "hint": {
+            "en": "Look at the word after \"from\" on the backup lines.",
+            "az": "backup sətirlərində \"from\" sözündən sonrakı hissəyə baxın."
+          },
+          "placeholder": "0.0.0.0",
+          "answer": {
+            "salt": "4f3ea58fbb0df828",
+            "hashes": [
+              "d659d2135a2a2b66035986f7dd406bf6561dadeb51772874b971139bf45cc938"
+            ]
+          }
+        },
+        {
+          "type": "answer",
+          "title": {
+            "en": "Did they get in?",
+            "az": "İçəri girə bildilərmi?"
+          },
+          "text": {
+            "en": "Did the attacker finally log in? Give the exact time of the successful login (hh:mm:ss).",
+            "az": "Hücumçu sonda daxil ola bildimi? Uğurlu girişin dəqiq vaxtını yazın (ss:dd:sn)."
+          },
+          "hint": {
+            "en": "Successful logins say \"Accepted\": grep Accepted auth.log",
+            "az": "Uğurlu girişlərdə \"Accepted\" yazılır: grep Accepted auth.log"
+          },
+          "placeholder": "hh:mm:ss",
+          "answer": {
+            "salt": "d418149e8c23f652",
+            "hashes": [
+              "734aebe9d142d6d7a070df0f71de3a615d3d872ce19afb2572f9560ed2614122",
+              "f8c27e012f0b51a20acb508faa3cf838917865cf5d16c58a440337f0a4154403"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "dangerous-permissions",
+      "icon": "🔓",
+      "topic": "network-defense",
+      "difficulty": "medium",
+      "sort_order": 3,
+      "title_en": "Dangerous permissions",
+      "title_az": "Təhlükəli icazələr",
+      "summary_en": "Root runs a backup script every night. Find out who else can change that script, then lock it down.",
+      "summary_az": "Root hər gecə ehtiyat nüsxə skriptini işə salır. Bu skripti başqa kimin dəyişə biləcəyini tapın, sonra onu qoruyun.",
+      "terms": [
+        "file-permissions",
+        "least-privilege",
+        "attack-t1222-002",
+        "attack-ta0004"
+      ],
+      "fs": {
+        "user": "analyst",
+        "hostname": "web01",
+        "home": "/home/analyst",
+        "cwd": "/home/analyst",
+        "groups": [
+          "analyst",
+          "adm"
+        ],
+        "sudo": true,
+        "files": {
+          "/home/analyst": {
+            "type": "dir",
+            "owner": "analyst",
+            "group": "analyst",
+            "mode": "750"
+          },
+          "/home/analyst/audit.txt": {
+            "owner": "analyst",
+            "group": "analyst",
+            "mode": "644",
+            "content": "PERMISSION AUDIT — web01\n\nAnything root runs automatically must be writable ONLY by root.\nIf a normal user can edit such a file, they can make root run their commands:\nthat's privilege escalation.\n\nStart with the scheduled jobs in /etc/cron.d."
+          },
+          "/etc/cron.d": {
+            "type": "dir"
+          },
+          "/etc/cron.d/backup": {
+            "content": "# m h dom mon dow user command\n0 2 * * * root /opt/backup/backup.sh"
+          },
+          "/etc/cron.d/sysstat": {
+            "content": "0 4 * * * root /usr/lib/sysstat/sa1 1 1"
+          },
+          "/opt/backup": {
+            "type": "dir"
+          },
+          "/opt/backup/backup.sh": {
+            "owner": "root",
+            "group": "root",
+            "mode": "777",
+            "content": "#!/bin/bash\n# Nightly backup of the website\ntar -czf /var/backups/www-$(date +%F).tar.gz /var/www/html"
+          },
+          "/opt/backup/README.txt": {
+            "content": "Backup script. Runs at 02:00 as root via cron."
+          },
+          "/opt/app": {
+            "type": "dir"
+          },
+          "/opt/app/start.sh": {
+            "owner": "root",
+            "group": "root",
+            "mode": "755",
+            "content": "#!/bin/bash\nexec /opt/app/server --port 8080"
+          },
+          "/opt/app/config.ini": {
+            "owner": "root",
+            "group": "www-data",
+            "mode": "640",
+            "content": "[db]\nhost=127.0.0.1\nuser=app\n"
+          },
+          "/var/www/html": {
+            "type": "dir",
+            "owner": "www-data",
+            "group": "www-data"
+          },
+          "/var/www/html/index.html": {
+            "owner": "www-data",
+            "group": "www-data",
+            "mode": "644",
+            "content": "<h1>web01</h1>"
+          },
+          "/var/www/html/upload.php": {
+            "owner": "www-data",
+            "group": "www-data",
+            "mode": "666",
+            "content": "<?php // file upload handler ?>"
+          },
+          "/var/backups": {
+            "type": "dir"
+          }
+        }
+      },
+      "steps": [
+        {
+          "type": "task",
+          "title": {
+            "en": "Read the audit brief",
+            "az": "Audit tapşırığını oxuyun"
+          },
+          "text": {
+            "en": "Read audit.txt in your home folder to see what you're looking for.",
+            "az": "Nə axtardığınızı bilmək üçün ev qovluğunuzdakı audit.txt faylını oxuyun."
+          },
+          "hint": {
+            "en": "cat audit.txt",
+            "az": "cat audit.txt"
+          },
+          "check": {
+            "read": "/home/analyst/audit.txt"
+          }
+        },
+        {
+          "type": "task",
+          "title": {
+            "en": "What runs as root?",
+            "az": "Root kimi nə işləyir?"
+          },
+          "text": {
+            "en": "Scheduled jobs are in /etc/cron.d. Read the backup job.",
+            "az": "Planlaşdırılmış tapşırıqlar /etc/cron.d qovluğundadır. Backup tapşırığını oxuyun."
+          },
+          "hint": {
+            "en": "ls /etc/cron.d, then cat /etc/cron.d/backup",
+            "az": "ls /etc/cron.d, sonra cat /etc/cron.d/backup"
+          },
+          "check": {
+            "read": "/etc/cron.d/backup"
+          }
+        },
+        {
+          "type": "answer",
+          "title": {
+            "en": "Spot the weak file",
+            "az": "Zəif faylı tapın"
+          },
+          "text": {
+            "en": "Look at the permissions of the files root runs. Which file can ANY user change? Give its full path.",
+            "az": "Root-un işə saldığı faylların icazələrinə baxın. HƏR istifadəçinin dəyişə biləcəyi fayl hansıdır? Tam yolunu yazın."
+          },
+          "hint": {
+            "en": "ls -l /opt/backup — look for rwx in the last group of three (\"others\").",
+            "az": "ls -l /opt/backup — son üçlükdə (\"others\") rwx axtarın."
+          },
+          "placeholder": "/path/to/file",
+          "answer": {
+            "salt": "5d1982605796f37f",
+            "hashes": [
+              "42423d265c32eb6fa7b465be76237c5f2f534317058e96ca53abf82a2c52ee1b"
+            ]
+          }
+        },
+        {
+          "type": "answer",
+          "title": {
+            "en": "Search the whole server",
+            "az": "Bütün serveri yoxlayın"
+          },
+          "text": {
+            "en": "Use find to list every FILE on the server that anyone can write to. How many are there?",
+            "az": "find ilə serverdə hər kəsin yaza biləcəyi bütün FAYLLARI tapın. Neçə dənədir?"
+          },
+          "hint": {
+            "en": "find / -type f -perm -002 (\"-002\" = at least writable by others).",
+            "az": "find / -type f -perm -002 (\"-002\" = ən azı digərləri tərəfindən yazıla bilən)."
+          },
+          "placeholder": "0",
+          "answer": {
+            "salt": "6202491e99bb7e64",
+            "hashes": [
+              "874e7f59b54ab951bf51a8800c1ebf6673b33769ae11f2ad619199dfa7caab03",
+              "c091fc61255b0391160a6516ae380d4ebf50c899e851bf363584e09fd6be0562"
+            ]
+          }
+        },
+        {
+          "type": "task",
+          "title": {
+            "en": "Lock it down",
+            "az": "Onu qoruyun"
+          },
+          "text": {
+            "en": "Remove write permission for group and others from /opt/backup/backup.sh. It belongs to root, so you'll need sudo.",
+            "az": "/opt/backup/backup.sh faylından qrup və digərləri üçün yazma icazəsini götürün. Fayl root-a məxsusdur, ona görə sudo lazım olacaq."
+          },
+          "hint": {
+            "en": "sudo chmod 755 /opt/backup/backup.sh (or sudo chmod go-w …). Check with ls -l.",
+            "az": "sudo chmod 755 /opt/backup/backup.sh (və ya sudo chmod go-w …). ls -l ilə yoxlayın."
+          },
+          "check": {
+            "perm": {
+              "path": "/opt/backup/backup.sh",
+              "no": "022"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
