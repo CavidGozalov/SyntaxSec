@@ -1,0 +1,448 @@
+{
+  "walkthroughs": [
+    {
+      "slug": "dns-lookup",
+      "icon": "📖",
+      "track": "network-defense",
+      "sort_order": 1,
+      "title_en": "DNS lookup",
+      "title_az": "DNS sorğusu",
+      "summary_en": "How your computer turns a name like www.example.com into an IP address, by asking a chain of DNS servers.",
+      "summary_az": "Kompüteriniz www.example.com kimi adı DNS serverləri zəncirindən soruşaraq necə IP ünvanına çevirir.",
+      "lanes": [
+        { "id": "client", "en": "Your computer", "az": "Kompüteriniz" },
+        { "id": "resolver", "en": "DNS resolver", "az": "DNS resolver" },
+        { "id": "root", "en": "Root & .com servers", "az": "Kök və .com serverləri" },
+        { "id": "auth", "en": "example.com DNS", "az": "example.com DNS" }
+      ],
+      "steps": [
+        {
+          "at": "client",
+          "label": { "en": "Check the cache", "az": "Keşi yoxla" },
+          "title": { "en": "First, look in the cache", "az": "Əvvəlcə keşə baxılır" },
+          "text": {
+            "en": "You typed www.example.com. The browser and the operating system first check whether they already know the address from an earlier visit. This time they don't, so they must ask.",
+            "az": "Siz www.example.com yazdınız. Brauzer və əməliyyat sistemi əvvəlcə ünvanı əvvəlki ziyarətdən bilib-bilmədiklərini yoxlayır. Bu dəfə bilmirlər, ona görə soruşmalıdırlar."
+          },
+          "terms": ["dns"]
+        },
+        {
+          "from": "client", "to": "resolver",
+          "label": "A www.example.com?",
+          "title": { "en": "Ask the resolver", "az": "Resolver-dən soruşulur" },
+          "text": {
+            "en": "Your computer sends one small question to its DNS resolver, usually run by your internet provider or a public service. It asks: “What is the IPv4 address (A record) of www.example.com?”",
+            "az": "Kompüteriniz DNS resolver-ə bir kiçik sual göndərir. Resolver adətən internet provayderiniz və ya ictimai xidmət tərəfindən idarə olunur. Sual belədir: “www.example.com-un IPv4 ünvanı (A qeydi) nədir?”"
+          },
+          "terms": ["dns-resolver"],
+          "fields": [
+            { "name": "Transport", "value": "UDP, port 53", "term": "udp",
+              "info": { "en": "Classic DNS uses UDP on port 53: no handshake, just one packet each way. It is fast, but it is not encrypted, so anyone on the path can read and even change it.", "az": "Klassik DNS 53-cü portda UDP istifadə edir: əl sıxma yoxdur, hər istiqamətdə bir paket. Sürətlidir, amma şifrələnmir, ona görə yoldakı hər kəs onu oxuya və hətta dəyişə bilər." } },
+            { "name": "ID", "value": "0x1a2b",
+              "info": { "en": "A random number that links the answer to the question. Randomness matters: if an attacker can guess the ID, they can send a fake answer first (DNS spoofing).", "az": "Cavabı suala bağlayan təsadüfi rəqəm. Təsadüfilik vacibdir: hücumçu ID-ni təxmin edə bilsə, birinci saxta cavab göndərə bilər (DNS spoofing)." } },
+            { "name": "Question", "value": "www.example.com, type A", "term": "dns",
+              "info": { "en": "The name and the record type. A means an IPv4 address; AAAA would ask for IPv6, MX for mail servers.", "az": "Ad və qeyd növü. A IPv4 ünvanı deməkdir; AAAA IPv6, MX isə poçt serverlərini soruşardı." } },
+            { "name": "RD flag", "value": "1",
+              "info": { "en": "“Recursion desired”: please do the whole search for me and give me the final answer.", "az": "“Rekursiya istənilir”: bütün axtarışı mənim üçün edin və son cavabı verin." } }
+          ]
+        },
+        {
+          "from": "resolver", "to": "root",
+          "label": "www.example.com?",
+          "title": { "en": "The resolver asks a root server", "az": "Resolver kök serverdən soruşur" },
+          "text": {
+            "en": "The resolver doesn't have the answer cached either, so it starts at the top of DNS: one of the root servers.",
+            "az": "Resolver-in keşində də cavab yoxdur, ona görə DNS-in ən yuxarısından başlayır: kök serverlərdən birindən."
+          },
+          "terms": ["dns-resolver"]
+        },
+        {
+          "from": "root", "to": "resolver",
+          "label": { "en": "Ask the .com servers", "az": ".com serverlərindən soruş" },
+          "title": { "en": "A referral, not an answer", "az": "Cavab yox, yönləndirmə" },
+          "text": {
+            "en": "The root server doesn't know www.example.com, but it knows who is responsible for .com and sends that list back.",
+            "az": "Kök server www.example.com-u tanımır, amma .com üçün kimin cavabdeh olduğunu bilir və həmin siyahını geri göndərir."
+          },
+          "fields": [
+            { "name": "NS", "value": "a.gtld-servers.net …",
+              "info": { "en": "NS (name server) records point to the servers in charge of the next level down, here the .com zone.", "az": "NS (ad serveri) qeydləri növbəti aşağı səviyyəyə, burada .com zonasına cavabdeh olan serverləri göstərir." } }
+          ]
+        },
+        {
+          "from": "resolver", "to": "root",
+          "label": "www.example.com?",
+          "title": { "en": "Ask the .com server", "az": ".com serverindən soruşulur" },
+          "text": {
+            "en": "The resolver repeats the question to a .com server (shown in the same lane as the root servers).",
+            "az": "Resolver eyni sualı .com serverinə verir (kök serverlərlə eyni sütunda göstərilir)."
+          }
+        },
+        {
+          "from": "root", "to": "resolver",
+          "label": { "en": "Ask example.com's servers", "az": "example.com serverlərindən soruş" },
+          "title": { "en": "Another referral", "az": "Daha bir yönləndirmə" },
+          "text": {
+            "en": "The .com server points to the name servers that example.com's owner chose. They hold the real answer.",
+            "az": ".com serveri example.com-un sahibinin seçdiyi ad serverlərini göstərir. Həqiqi cavab onlardadır."
+          },
+          "fields": [
+            { "name": "NS", "value": "a.iana-servers.net …",
+              "info": { "en": "If an attacker changes these NS records (for example by taking over the domain registrar account), all traffic for the domain can be redirected. Protect registrar accounts with strong passwords and 2FA.", "az": "Hücumçu bu NS qeydlərini dəyişsə (məsələn, domen qeydiyyatçısı hesabını ələ keçirərək), domenin bütün trafiki yönləndirilə bilər. Qeydiyyatçı hesablarını güclü parol və 2FA ilə qoruyun." } }
+          ]
+        },
+        {
+          "from": "resolver", "to": "auth",
+          "label": "A www.example.com?",
+          "title": { "en": "Ask the authoritative server", "az": "Səlahiyyətli serverdən soruşulur" },
+          "text": {
+            "en": "Finally the resolver asks the server that is authoritative for example.com, the one that really owns the answer.",
+            "az": "Nəhayət, resolver example.com üçün səlahiyyətli serverdən, cavabın həqiqi sahibindən soruşur."
+          }
+        },
+        {
+          "from": "auth", "to": "resolver",
+          "label": "203.0.113.10",
+          "title": { "en": "The answer", "az": "Cavab" },
+          "text": {
+            "en": "The authoritative server replies with the address. (203.0.113.10 is a documentation example address.)",
+            "az": "Səlahiyyətli server ünvanla cavab verir. (203.0.113.10 sənədlər üçün nümunə ünvanıdır.)"
+          },
+          "fields": [
+            { "name": "A record", "value": "203.0.113.10",
+              "info": { "en": "The IPv4 address of www.example.com.", "az": "www.example.com-un IPv4 ünvanı." } },
+            { "name": "TTL", "value": "3600 s",
+              "info": { "en": "Time to live: how long resolvers may cache the answer (here one hour). Short TTLs let owners change addresses quickly; long ones mean fewer lookups.", "az": "Yaşama müddəti: resolver-lərin cavabı nə qədər keşdə saxlaya biləcəyi (burada bir saat). Qısa TTL sahiblərə ünvanı tez dəyişməyə imkan verir; uzun TTL daha az sorğu deməkdir." } },
+            { "name": "AA flag", "value": "1",
+              "info": { "en": "“Authoritative answer”: this came from the zone's own server, not from a cache.", "az": "“Səlahiyyətli cavab”: bu, keşdən yox, zonanın öz serverindən gəlib." } }
+          ]
+        },
+        {
+          "from": "resolver", "to": "client",
+          "label": "203.0.113.10",
+          "title": { "en": "Back to your computer", "az": "Kompüterinizə qayıdır" },
+          "text": {
+            "en": "The resolver caches the answer for the TTL and passes it to your computer. The next person who asks gets it straight from the cache.",
+            "az": "Resolver cavabı TTL müddətinə keşdə saxlayır və kompüterinizə ötürür. Növbəti soruşan şəxs onu birbaşa keşdən alır."
+          },
+          "terms": ["dns-resolver"]
+        },
+        {
+          "at": "client",
+          "label": { "en": "Connect to 203.0.113.10", "az": "203.0.113.10-a qoşul" },
+          "title": { "en": "Now the browser can connect", "az": "İndi brauzer qoşula bilər" },
+          "text": {
+            "en": "With the IP address, the browser opens a TCP connection to it. Security lesson: plain DNS is unencrypted and can be spoofed or poisoned. DNS over HTTPS/TLS hides your lookups from the network, and DNSSEC lets resolvers check that answers are genuine.",
+            "az": "IP ünvanı ilə brauzer ona TCP bağlantısı açır. Təhlükəsizlik dərsi: adi DNS şifrələnmir, saxtalaşdırıla və ya “zəhərlənə” bilər. HTTPS/TLS üzərindən DNS sorğularınızı şəbəkədən gizlədir, DNSSEC isə resolver-lərə cavabların həqiqi olduğunu yoxlamağa imkan verir."
+          },
+          "terms": ["tcp", "dns"]
+        }
+      ]
+    },
+    {
+      "slug": "tcp-handshake",
+      "icon": "🤝",
+      "track": "network-defense",
+      "sort_order": 2,
+      "title_en": "TCP three-way handshake",
+      "title_az": "TCP üçtərəfli əl sıxma",
+      "summary_en": "SYN, SYN-ACK, ACK: how two computers agree to talk reliably before any data is sent.",
+      "summary_az": "SYN, SYN-ACK, ACK: iki kompüter məlumat göndərməzdən əvvəl etibarlı danışmağa necə razılaşır.",
+      "lanes": [
+        { "id": "client", "en": "Client", "az": "Müştəri" },
+        { "id": "server", "en": "Server", "az": "Server" }
+      ],
+      "steps": [
+        {
+          "from": "client", "to": "server",
+          "label": "SYN",
+          "title": { "en": "SYN: “Can we talk?”", "az": "SYN: “Danışa bilərikmi?”" },
+          "text": {
+            "en": "The client wants to open a connection to the web server's port 443. It sends a SYN (synchronise) packet with a random starting sequence number.",
+            "az": "Müştəri veb serverin 443-cü portuna bağlantı açmaq istəyir. O, təsadüfi başlanğıc ardıcıllıq nömrəsi ilə SYN (sinxronizasiya) paketi göndərir."
+          },
+          "terms": ["tcp", "tcp-three-way-handshake"],
+          "fields": [
+            { "name": "Source port", "value": "51514", "term": "port",
+              "info": { "en": "A temporary (ephemeral) port the client's operating system picked for this one connection.", "az": "Müştərinin əməliyyat sisteminin yalnız bu bağlantı üçün seçdiyi müvəqqəti (efemer) port." } },
+            { "name": "Destination port", "value": "443", "term": "port",
+              "info": { "en": "443 is the standard port for HTTPS. The port tells the server which program should receive the connection.", "az": "443 HTTPS üçün standart portdur. Port serverə bağlantını hansı proqramın qəbul etməli olduğunu bildirir." } },
+            { "name": "Flags", "value": "SYN", "term": "tcp-three-way-handshake",
+              "info": { "en": "Only the SYN bit is set: this is a request to start a new connection.", "az": "Yalnız SYN biti qoyulub: bu, yeni bağlantı başlatmaq sorğusudur." } },
+            { "name": "Sequence number", "value": "1000",
+              "info": { "en": "The client's starting number for counting bytes. Real systems pick it at random, so an attacker who can't see the traffic can't guess it and inject fake packets.", "az": "Müştərinin baytları saymaq üçün başlanğıc nömrəsi. Real sistemlər onu təsadüfi seçir ki, trafiki görə bilməyən hücumçu onu təxmin edib saxta paket yerləşdirə bilməsin." } }
+          ]
+        },
+        {
+          "from": "server", "to": "client",
+          "label": "SYN-ACK",
+          "title": { "en": "SYN-ACK: “Yes, and here's my number”", "az": "SYN-ACK: “Bəli, bu da mənim nömrəm”" },
+          "text": {
+            "en": "The server agrees. It acknowledges the client's number (1000 + 1) and sends its own random starting number. Defensive lesson: the server now keeps a half-open connection in memory. A SYN flood sends huge numbers of SYNs and never finishes them; SYN cookies and rate limits defend against it.",
+            "az": "Server razılaşır. O, müştərinin nömrəsini təsdiqləyir (1000 + 1) və öz təsadüfi başlanğıc nömrəsini göndərir. Müdafiə dərsi: server indi yarıaçıq bağlantını yaddaşda saxlayır. SYN flood hücumu çoxlu SYN göndərir və heç birini tamamlamır; SYN cookies və sürət limitləri bundan qoruyur."
+          },
+          "terms": ["tcp-three-way-handshake"],
+          "fields": [
+            { "name": "Flags", "value": "SYN, ACK",
+              "info": { "en": "SYN: the server's own request to synchronise. ACK: “I received yours.”", "az": "SYN: serverin öz sinxronizasiya sorğusu. ACK: “Sizinkini aldım.”" } },
+            { "name": "Sequence number", "value": "5000",
+              "info": { "en": "The server's own random starting number.", "az": "Serverin öz təsadüfi başlanğıc nömrəsi." } },
+            { "name": "Acknowledgement number", "value": "1001",
+              "info": { "en": "The next number the server expects from the client: 1000 + 1.", "az": "Serverin müştəridən gözlədiyi növbəti nömrə: 1000 + 1." } }
+          ]
+        },
+        {
+          "from": "client", "to": "server",
+          "label": "ACK",
+          "title": { "en": "ACK: “Great, let's go”", "az": "ACK: “Əla, başlayaq”" },
+          "text": {
+            "en": "The client acknowledges the server's number (5000 + 1). Three packets later, the connection is established and both sides know each other's starting numbers.",
+            "az": "Müştəri serverin nömrəsini təsdiqləyir (5000 + 1). Üç paketdən sonra bağlantı qurulur və hər iki tərəf bir-birinin başlanğıc nömrəsini bilir."
+          },
+          "fields": [
+            { "name": "Flags", "value": "ACK",
+              "info": { "en": "Only ACK: the handshake is complete.", "az": "Yalnız ACK: əl sıxma tamamlandı." } },
+            { "name": "Acknowledgement number", "value": "5001",
+              "info": { "en": "The server's number + 1.", "az": "Serverin nömrəsi + 1." } }
+          ]
+        },
+        {
+          "from": "client", "to": "server",
+          "label": { "en": "Data (100 bytes)", "az": "Məlumat (100 bayt)" },
+          "title": { "en": "Now data can flow", "az": "İndi məlumat axa bilər" },
+          "text": {
+            "en": "The client sends its first 100 bytes, numbered from 1001. For HTTPS, these first bytes are the TLS ClientHello.",
+            "az": "Müştəri 1001-dən nömrələnmiş ilk 100 baytını göndərir. HTTPS üçün bu ilk baytlar TLS ClientHello-dur."
+          },
+          "terms": ["tls-handshake"],
+          "fields": [
+            { "name": "Sequence number", "value": "1001",
+              "info": { "en": "The first byte of this data has number 1001.", "az": "Bu məlumatın ilk baytının nömrəsi 1001-dir." } },
+            { "name": "Length", "value": "100 bytes",
+              "info": { "en": "How many bytes of data the packet carries.", "az": "Paketin daşıdığı məlumat baytlarının sayı." } }
+          ]
+        },
+        {
+          "from": "server", "to": "client",
+          "label": "ACK 1101",
+          "title": { "en": "Every byte is acknowledged", "az": "Hər bayt təsdiqlənir" },
+          "text": {
+            "en": "The server confirms it got bytes 1001–1100 by asking for 1101 next. If an ACK doesn't arrive in time, the client sends the data again. That is what makes TCP reliable, unlike UDP.",
+            "az": "Server növbəti olaraq 1101-i istəməklə 1001–1100 baytlarını aldığını təsdiqləyir. ACK vaxtında gəlməsə, müştəri məlumatı yenidən göndərir. TCP-ni UDP-dən fərqli olaraq etibarlı edən budur."
+          },
+          "terms": ["tcp", "udp"],
+          "fields": [
+            { "name": "Acknowledgement number", "value": "1101",
+              "info": { "en": "1001 + 100 bytes = 1101: “I have everything up to 1100.”", "az": "1001 + 100 bayt = 1101: “1100-ə qədər hər şeyi aldım.”" } }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tls13-handshake",
+      "icon": "🔐",
+      "track": "web-security",
+      "sort_order": 3,
+      "title_en": "TLS 1.3 handshake (simplified)",
+      "title_az": "TLS 1.3 əl sıxması (sadələşdirilmiş)",
+      "summary_en": "How your browser and a website agree on secret keys and check the site's identity, in one round trip.",
+      "summary_az": "Brauzeriniz və sayt bir gediş-gəlişdə gizli açarlar üzərində necə razılaşır və saytın kimliyini necə yoxlayır.",
+      "lanes": [
+        { "id": "client", "en": "Browser", "az": "Brauzer" },
+        { "id": "server", "en": "Web server", "az": "Veb server" }
+      ],
+      "steps": [
+        {
+          "from": "client", "to": "server",
+          "label": "ClientHello",
+          "title": { "en": "ClientHello: “Here's what I support”", "az": "ClientHello: “Bunları dəstəkləyirəm”" },
+          "text": {
+            "en": "Right after the TCP handshake, the browser lists the TLS versions and cipher suites it supports. In TLS 1.3 it also guesses the key exchange and sends its half of it straight away, which saves a whole round trip.",
+            "az": "TCP əl sıxmasından dərhal sonra brauzer dəstəklədiyi TLS versiyalarını və şifrləmə dəstlərini sadalayır. TLS 1.3-də o, açar mübadiləsini də təxmin edib öz yarısını dərhal göndərir, bu da bütöv bir gediş-gəlişə qənaət edir."
+          },
+          "terms": ["tls-handshake", "https-tls"],
+          "fields": [
+            { "name": "supported_versions", "value": "TLS 1.3, TLS 1.2",
+              "info": { "en": "The versions the browser can use. Old versions (SSL, TLS 1.0, 1.1) have known weaknesses and should be switched off on servers.", "az": "Brauzerin istifadə edə biləcəyi versiyalar. Köhnə versiyaların (SSL, TLS 1.0, 1.1) məlum zəiflikləri var və serverlərdə söndürülməlidir." } },
+            { "name": "cipher_suites", "value": "TLS_AES_128_GCM_SHA256, TLS_CHACHA20_POLY1305_SHA256", "term": "cipher-suite",
+              "info": { "en": "The encryption + integrity combinations the browser accepts. TLS 1.3 allows only a few strong ones.", "az": "Brauzerin qəbul etdiyi şifrləmə + bütövlük birləşmələri. TLS 1.3 yalnız bir neçə güclü variantı icazə verir." } },
+            { "name": "key_share", "value": "x25519: 9f3a…",
+              "info": { "en": "The browser's public value for an elliptic-curve Diffie-Hellman exchange. Both sides combine their values to get the same secret, which never travels over the network.", "az": "Elliptik əyri Diffie-Hellman mübadiləsi üçün brauzerin açıq dəyəri. Hər iki tərəf öz dəyərlərini birləşdirərək eyni sirri alır və bu sirr heç vaxt şəbəkə ilə ötürülmür." } },
+            { "name": "server_name (SNI)", "value": "www.example.com",
+              "info": { "en": "Which website the browser wants, so a server hosting many sites picks the right certificate. It is sent unencrypted, so the network can still see which site you visit (Encrypted Client Hello is fixing this).", "az": "Brauzerin hansı saytı istədiyi; belə ki, çox sayt saxlayan server düzgün sertifikatı seçir. Şifrələnmədən göndərilir, ona görə şəbəkə hansı sayta daxil olduğunuzu yenə görə bilir (Encrypted Client Hello bunu həll edir)." } },
+            { "name": "random", "value": "32 random bytes",
+              "info": { "en": "Fresh randomness from the browser. It makes every handshake unique, so recorded old messages can't be replayed.", "az": "Brauzerdən təzə təsadüfi dəyər. Hər əl sıxmanı unikal edir, ona görə qeydə alınmış köhnə mesajlar təkrar istifadə oluna bilməz." } }
+          ]
+        },
+        {
+          "from": "server", "to": "client",
+          "label": "ServerHello",
+          "title": { "en": "ServerHello: “Let's use this”", "az": "ServerHello: “Bundan istifadə edək”" },
+          "text": {
+            "en": "The server picks one cipher suite and sends its own half of the key exchange.",
+            "az": "Server bir şifrləmə dəsti seçir və açar mübadiləsinin öz yarısını göndərir."
+          },
+          "terms": ["cipher-suite"],
+          "fields": [
+            { "name": "cipher_suite", "value": "TLS_AES_128_GCM_SHA256", "term": "cipher-suite",
+              "info": { "en": "AES-128 in GCM mode encrypts and protects the data; SHA-256 is used to derive the keys.", "az": "GCM rejimində AES-128 məlumatı şifrələyir və qoruyur; SHA-256 açarları çıxarmaq üçün istifadə olunur." } },
+            { "name": "key_share", "value": "x25519: 4c71…",
+              "info": { "en": "The server's public value. New values every time give forward secrecy: even if the server's long-term key leaks later, recorded old sessions stay secret.", "az": "Serverin açıq dəyəri. Hər dəfə yeni dəyərlər irəli məxfilik (forward secrecy) verir: serverin uzunmüddətli açarı sonra sızsa belə, qeydə alınmış köhnə sessiyalar gizli qalır." } }
+          ]
+        },
+        {
+          "at": "*",
+          "label": { "en": "Both compute the same secret keys", "az": "Hər ikisi eyni gizli açarları hesablayır" },
+          "title": { "en": "Both sides now share a secret", "az": "Hər iki tərəfin indi ortaq sirri var" },
+          "text": {
+            "en": "Each side combines its own private value with the other's public value and gets the same shared secret. From it they derive the encryption keys. Everything after this point is encrypted.",
+            "az": "Hər tərəf öz gizli dəyərini digərinin açıq dəyəri ilə birləşdirir və eyni ortaq sirri alır. Ondan şifrləmə açarları çıxarılır. Bundan sonrakı hər şey şifrələnir."
+          },
+          "terms": ["tls-handshake"]
+        },
+        {
+          "from": "server", "to": "client",
+          "secure": true,
+          "label": "Certificate + Finished",
+          "title": { "en": "The server proves who it is", "az": "Server kim olduğunu sübut edir" },
+          "text": {
+            "en": "Already encrypted, the server sends its certificate, a signature over the handshake made with the certificate's private key, and a Finished message.",
+            "az": "Artıq şifrələnmiş şəkildə server öz sertifikatını, sertifikatın gizli açarı ilə əl sıxmanın üzərinə qoyulmuş imzanı və Finished mesajını göndərir."
+          },
+          "terms": ["https-tls"],
+          "fields": [
+            { "name": "Certificate", "value": "CN=www.example.com, issued by a CA", "term": "https-tls",
+              "info": { "en": "Binds the site name to a public key, signed by a certificate authority (CA) that the browser trusts.", "az": "Sayt adını açıq açara bağlayır və brauzerin etibar etdiyi sertifikat orqanı (CA) tərəfindən imzalanır." } },
+            { "name": "CertificateVerify", "value": "signature",
+              "info": { "en": "Proves the server really owns the certificate's private key. A stolen certificate alone (without the key) is useless.", "az": "Serverin sertifikatın gizli açarına həqiqətən sahib olduğunu sübut edir. Açarsız oğurlanmış sertifikat faydasızdır." } },
+            { "name": "Finished", "value": "MAC of the whole handshake",
+              "info": { "en": "A check value over every message so far. If an attacker changed anything (for example removed strong cipher suites), the values won't match and the connection stops.", "az": "İndiyə qədərki bütün mesajlar üzərində yoxlama dəyəri. Hücumçu nəyisə dəyişsə (məsələn, güclü şifrləmə dəstlərini silsə), dəyərlər uyğun gəlməz və bağlantı dayanar." } }
+          ]
+        },
+        {
+          "at": "client",
+          "label": { "en": "Check the certificate", "az": "Sertifikatı yoxla" },
+          "title": { "en": "The browser checks the certificate", "az": "Brauzer sertifikatı yoxlayır" },
+          "text": {
+            "en": "Is it signed by a trusted CA? Does the name match www.example.com? Is it still valid and not revoked? Is the signature correct? If any check fails, you see a big warning. Never click past it on a site where you log in.",
+            "az": "Etibarlı CA tərəfindən imzalanıbmı? Ad www.example.com ilə uyğun gəlirmi? Hələ etibarlıdırmı və ləğv edilməyib? İmza düzgündürmü? Hər hansı yoxlama uğursuz olarsa, böyük xəbərdarlıq görürsünüz. Daxil olduğunuz saytda heç vaxt onu keçməyin."
+          },
+          "terms": ["https-tls"]
+        },
+        {
+          "from": "client", "to": "server",
+          "secure": true,
+          "label": "Finished",
+          "title": { "en": "The browser's Finished", "az": "Brauzerin Finished mesajı" },
+          "text": {
+            "en": "The browser sends its own Finished check value. The handshake is complete after just one round trip.",
+            "az": "Brauzer öz Finished yoxlama dəyərini göndərir. Əl sıxma cəmi bir gediş-gəlişdən sonra tamamlanır."
+          }
+        },
+        {
+          "from": "client", "to": "server",
+          "secure": true,
+          "label": { "en": "GET / (encrypted)", "az": "GET / (şifrələnib)" },
+          "title": { "en": "Encrypted application data", "az": "Şifrələnmiş tətbiq məlumatı" },
+          "text": {
+            "en": "Now the HTTP request travels inside the encrypted tunnel. The network can see the IP addresses and roughly how much data moves, but not the pages, cookies or passwords.",
+            "az": "İndi HTTP sorğusu şifrələnmiş tunelin içində gedir. Şəbəkə IP ünvanlarını və təxminən nə qədər məlumat ötürüldüyünü görə bilər, amma səhifələri, kukiləri və ya parolları görə bilməz."
+          },
+          "terms": ["http"]
+        }
+      ]
+    },
+    {
+      "slug": "http-request-response",
+      "icon": "🌍",
+      "track": "web-security",
+      "sort_order": 4,
+      "title_en": "HTTP request and response",
+      "title_az": "HTTP sorğusu və cavabı",
+      "summary_en": "What a browser actually asks for, what the server sends back, and the headers that keep you safe.",
+      "summary_az": "Brauzer əslində nə istəyir, server nə qaytarır və sizi qoruyan başlıqlar hansılardır.",
+      "lanes": [
+        { "id": "client", "en": "Browser", "az": "Brauzer" },
+        { "id": "server", "en": "Web server", "az": "Veb server" }
+      ],
+      "steps": [
+        {
+          "from": "client", "to": "server",
+          "label": "GET /index.html",
+          "title": { "en": "The request", "az": "Sorğu" },
+          "text": {
+            "en": "Inside the TLS tunnel, the browser asks for a page. An HTTP request is plain text: a method, a path, and headers.",
+            "az": "TLS tunelinin içində brauzer səhifə istəyir. HTTP sorğusu adi mətndir: metod, yol və başlıqlar."
+          },
+          "terms": ["http"],
+          "fields": [
+            { "name": "Method", "value": "GET", "term": "http",
+              "info": { "en": "GET reads something. POST sends data (like a form). Actions that change things should never use GET, because links and prefetching can trigger GETs.", "az": "GET nəyisə oxuyur. POST məlumat göndərir (məsələn, forma). Nəyisə dəyişən əməliyyatlar heç vaxt GET istifadə etməməlidir, çünki keçidlər və əvvəlcədən yükləmə GET-i işə sala bilər." } },
+            { "name": "Host", "value": "www.example.com",
+              "info": { "en": "Which site on the server is wanted. One server can host many sites.", "az": "Serverdəki hansı saytın istənildiyi. Bir server çox sayt saxlaya bilər." } },
+            { "name": "Cookie", "value": "session=7f2c…",
+              "info": { "en": "The browser automatically sends the site's cookies. A session cookie is as good as your password while it is valid, so it must be protected.", "az": "Brauzer saytın kukilərini avtomatik göndərir. Sessiya kukisi etibarlı olduğu müddətdə parolunuz qədər dəyərlidir, ona görə qorunmalıdır." } },
+            { "name": "User-Agent", "value": "Mozilla/5.0 …",
+              "info": { "en": "Describes your browser and system. Sites use it for compatibility, and trackers use it for fingerprinting.", "az": "Brauzerinizi və sisteminizi təsvir edir. Saytlar ondan uyğunluq üçün, izləyicilər isə barmaq izi (fingerprinting) üçün istifadə edir." } }
+          ]
+        },
+        {
+          "at": "server",
+          "label": { "en": "Find the page, check the session", "az": "Səhifəni tap, sessiyanı yoxla" },
+          "title": { "en": "The server works on it", "az": "Server onun üzərində işləyir" },
+          "text": {
+            "en": "The server reads the path, checks the session cookie to see who you are, and builds the page. Everything in the request came from the client, so the server must treat it as untrusted input.",
+            "az": "Server yolu oxuyur, kim olduğunuzu görmək üçün sessiya kukisini yoxlayır və səhifəni qurur. Sorğudakı hər şey müştəridən gəlib, ona görə server onu etibarsız giriş kimi qəbul etməlidir."
+          }
+        },
+        {
+          "from": "server", "to": "client",
+          "label": "200 OK + HTML",
+          "title": { "en": "The response", "az": "Cavab" },
+          "text": {
+            "en": "The server answers with a status code, headers and the page itself. Several headers exist only to protect you.",
+            "az": "Server status kodu, başlıqlar və səhifənin özü ilə cavab verir. Bir neçə başlıq yalnız sizi qorumaq üçün mövcuddur."
+          },
+          "terms": ["http-status-codes"],
+          "fields": [
+            { "name": "Status", "value": "200 OK", "term": "http-status-codes",
+              "info": { "en": "2xx success, 3xx redirect, 4xx your request was wrong (404 not found, 403 forbidden), 5xx the server failed.", "az": "2xx uğur, 3xx yönləndirmə, 4xx sorğunuz səhv idi (404 tapılmadı, 403 qadağandır), 5xx server uğursuz oldu." } },
+            { "name": "Set-Cookie", "value": "session=…; Secure; HttpOnly; SameSite=Lax",
+              "info": { "en": "Secure: only sent over HTTPS. HttpOnly: page scripts can't read it, so XSS can't steal it. SameSite: not sent on most requests from other sites, which blocks CSRF.", "az": "Secure: yalnız HTTPS ilə göndərilir. HttpOnly: səhifə skriptləri onu oxuya bilmir, ona görə XSS onu oğurlaya bilməz. SameSite: digər saytlardan gələn əksər sorğularda göndərilmir, bu da CSRF-i bloklayır." } },
+            { "name": "Strict-Transport-Security", "value": "max-age=63072000",
+              "info": { "en": "HSTS: “Always use HTTPS for this site for the next two years.” It stops attackers from downgrading you to plain HTTP.", "az": "HSTS: “Növbəti iki il bu sayt üçün həmişə HTTPS istifadə et.” Hücumçuların sizi adi HTTP-yə endirməsinin qarşısını alır." } },
+            { "name": "Content-Security-Policy", "value": "script-src 'self' …",
+              "info": { "en": "Tells the browser which scripts, styles and images may load. Even if an attacker injects a script tag, the browser refuses to run it. SyntaxSec itself uses a CSP.", "az": "Brauzerə hansı skriptlərin, stillərin və şəkillərin yüklənə biləcəyini bildirir. Hücumçu skript teqi yerləşdirsə belə, brauzer onu işə salmaqdan imtina edir. SyntaxSec özü də CSP istifadə edir." } }
+          ]
+        },
+        {
+          "from": "client", "to": "server",
+          "label": "GET /style.css",
+          "title": { "en": "The page needs more files", "az": "Səhifəyə daha çox fayl lazımdır" },
+          "text": {
+            "en": "The HTML mentions a stylesheet, so the browser asks for it. It already has an older copy, so it says which version it has.",
+            "az": "HTML-də stil faylı qeyd olunub, ona görə brauzer onu istəyir. Onda artıq köhnə nüsxə var, ona görə hansı versiyanın olduğunu bildirir."
+          },
+          "fields": [
+            { "name": "If-None-Match", "value": "\"v42\"",
+              "info": { "en": "“Only send the file if it's no longer version v42.” This tag is called an ETag.", "az": "“Faylı yalnız artıq v42 versiyası deyilsə göndər.” Bu etiket ETag adlanır." } }
+          ]
+        },
+        {
+          "from": "server", "to": "client",
+          "label": "304 Not Modified",
+          "title": { "en": "“You already have it”", "az": "“Bu sizdə artıq var”" },
+          "text": {
+            "en": "Nothing changed, so the server sends no body at all and the browser uses its cached copy. That saves time and data. Pages with private data should send Cache-Control: no-store, so they aren't left in shared caches.",
+            "az": "Heç nə dəyişməyib, ona görə server ümumiyyətlə məzmun göndərmir və brauzer keşdəki nüsxədən istifadə edir. Bu, vaxta və məlumata qənaət edir. Şəxsi məlumatlı səhifələr Cache-Control: no-store göndərməlidir ki, ortaq keşlərdə qalmasınlar."
+          },
+          "terms": ["http-status-codes"],
+          "fields": [
+            { "name": "Status", "value": "304 Not Modified", "term": "http-status-codes",
+              "info": { "en": "A 3xx code: use the copy you have.", "az": "3xx kodu: sizdə olan nüsxədən istifadə edin." } }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Protocol Walkthroughs | SyntaxSec</title>
+    <meta name="description" content="Protocol walkthroughs: step-by-step animated views of DNS, TCP, TLS 1.3 and HTTP, with every packet field explained.">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+    <script>
+        /* Apply the saved theme and language before first paint (no flash, no reload needed later). */
+        (function () {
+            var d = document.documentElement;
+            try {
+                d.setAttribute('data-theme', localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
+                d.lang = localStorage.getItem('lang') === 'az' ? 'az' : 'en';
+                d.classList.add('auth-pending');
+            } catch (e) { d.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="protocols" data-access="user" data-title="wt.title">
+    <main>
+        <div class="wrap">
+            <section class="page-head">
+                <h1 data-i18n="wt.h1">How protocols talk</h1>
+                <p class="lead" data-i18n="wt.lead">Step through real network conversations one message at a time. Click any packet field to see what it means and why it matters for security.</p>
+            </section>
+
+            <p class="form-msg bad" id="wt-err" role="alert"></p>
+
+            <!-- List of walkthroughs -->
+            <section class="section" id="wt-list-view">
+                <div class="grid two" id="wt-list"><p class="dim" data-i18n="wt.loading">Loading…</p></div>
+            </section>
+
+            <!-- Player -->
+            <section class="section" id="wt-player" hidden>
+                <p><a href="#" id="wt-back">← <span data-i18n="wt.all">All walkthroughs</span></a></p>
+                <div class="row between wt-head">
+                    <h2 id="wt-title"></h2>
+                    <span id="wt-done-badge"></span>
+                </div>
+                <p class="dim" id="wt-summary"></p>
+                <div class="panel">
+                    <div class="wt-diagram" id="wt-diagram"></div>
+                    <div class="wt-controls">
+                        <button class="btn ghost sm" type="button" id="wt-prev">← <span data-i18n="wt.prev">Back</span></button>
+                        <button class="btn sm" type="button" id="wt-play" aria-pressed="false"></button>
+                        <button class="btn ghost sm" type="button" id="wt-next"><span data-i18n="wt.next">Next</span> →</button>
+                        <span class="small dim" id="wt-count" aria-live="polite"></span>
+                    </div>
+                    <div class="wt-step" id="wt-step" aria-live="polite"></div>
+                    <p class="small dim wt-keys" data-i18n="wt.keys">Keys: ← and → move between steps, Space plays or pauses.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- Pinned version + SRI fingerprint. To update: change the version AND the integrity hash together, or the browser will refuse the file. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="script.js"></script>
+    <script src="js/walkthrough.js"></script>
+</body>
+</html>

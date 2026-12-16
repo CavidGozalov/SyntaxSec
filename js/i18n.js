@@ -86,7 +86,7 @@
 
   SS.addStrings({
     en: {
-      "nav.home": "Home", "nav.learn": "Learn", "nav.roadmaps": "Roadmaps", "nav.terms": "Terms", "nav.tools": "Tools",
+      "nav.home": "Home", "nav.learn": "Learn", "nav.roadmaps": "Roadmaps", "nav.terms": "Terms", "nav.protocols": "Protocols", "nav.tools": "Tools",
       "nav.password": "Password Audit", "nav.phishing": "Phishing Mail Checker", "nav.link": "Link Inspector",
       "nav.hash": "Hash & Encoding Playground", "nav.totp": "2FA Guide & TOTP Simulator", "nav.jwt": "JWT Inspector", "nav.cipher": "Cipher Lab", "nav.reveals": "What Your Browser Reveals", "nav.subnet": "Subnet Trainer", "nav.alltools": "All tools",
       "nav.quiz": "Quiz", "nav.daily": "Daily", "nav.blog": "Blog", "nav.security": "Security", "nav.admin": "Admin", "nav.login": "Log in", "nav.logout": "Log out",
@@ -137,7 +137,7 @@
       "common.masteredOf": "{done}/{total} mastered"
     },
     az: {
-      "nav.home": "Ana səhifə", "nav.learn": "Öyrən", "nav.roadmaps": "Yol xəritələri", "nav.terms": "Terminlər", "nav.tools": "Alətlər",
+      "nav.home": "Ana səhifə", "nav.learn": "Öyrən", "nav.roadmaps": "Yol xəritələri", "nav.terms": "Terminlər", "nav.protocols": "Protokollar", "nav.tools": "Alətlər",
       "nav.password": "Parol Auditi", "nav.phishing": "Fişinq Məktub Yoxlayıcısı", "nav.link": "Keçid Müfəttişi",
       "nav.hash": "Heş və Kodlaşdırma Laboratoriyası", "nav.totp": "2FA Bələdçisi və TOTP Simulyatoru", "nav.jwt": "JWT Müfəttişi", "nav.cipher": "Şifr Laboratoriyası", "nav.reveals": "Brauzeriniz nəyi açır", "nav.subnet": "Alt şəbəkə məşqçisi", "nav.alltools": "Bütün alətlər",
       "nav.quiz": "Viktorina", "nav.daily": "Gündəlik", "nav.blog": "Bloq", "nav.security": "Təhlükəsizlik", "nav.admin": "Admin", "nav.login": "Daxil ol", "nav.logout": "Çıxış",
